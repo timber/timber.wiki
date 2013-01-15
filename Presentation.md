@@ -1,3 +1,5 @@
+[[Description]]
+
 WordPress templating is broken. I say this not as a WordPress hater -- but as a lover of (almost) everything. It's simple, it's flexible and you don't have to be an advanced user to make something really powerful and advanced.
 
 The admin gives writers and editors a clean and sensibly organized interface to focus on their writing and content. The conventions provide (which could use improvement) developers a sensible framework to make really powerful plugins (for the counter example: Drupal). 
