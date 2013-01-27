@@ -28,6 +28,7 @@ example of array query
 ```php
 $posts = PostMaster::get_posts_info(array(3, 34, 762, 6737));
 ```
+
 ### get_post_info($post_id);
 
 ### get_posts_by_meta($key, $value);
