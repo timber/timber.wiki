@@ -1,5 +1,5 @@
 ## Using Twig vars in live type
-* Imagine this scenario, I let the users set this in the Admin panel:
+Imagine this scenario, I let the users set this in the Admin panel:
 ```
 Copyright {{year}} by Upstatement, LLC. All Rights Reserved
 ```
