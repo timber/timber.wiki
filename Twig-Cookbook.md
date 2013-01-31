@@ -20,7 +20,7 @@ Then in my **footer.html** file:
 
 ## Includes
 ### Simple include
-```html
+```
 {% include "footer.html" %}
 ```
 #### Notes
