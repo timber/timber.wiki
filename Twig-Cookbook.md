@@ -9,12 +9,13 @@ Copyright 2013 by Upstatement, LLC. All Rights Reserved
 ```
 Ready? There are a bunch of ways, but my favorite is:
 
-* Set a the above type into:
+#### In your PHP file
 ```php
 $data['year'] = date('Y');
 $data['copyright] = "Copyright {{year}} by Upstatement, LLC. All Rights Reserved";
 ```
-Then in my **footer.html** file:
+
+#### In your HTML file (let's say **footer.html**)
 ```
 {% include template_from_string(copyright) %}
 ```
