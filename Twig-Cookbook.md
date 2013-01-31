@@ -13,10 +13,11 @@ Ready? There are a bunch of ways, but my favorite is:
 ```php
 $data['year'] = date('Y');
 $data['copyright] = "Copyright {{year}} by Upstatement, LLC. All Rights Reserved";
+render_twig('footer.html', $data);
 ```
 
 #### In your HTML file (let's say **footer.html**)
-```
+```html
 {% include template_from_string(copyright) %}
 ```
 
