@@ -8,6 +8,7 @@ But on the site I want it to render as:
 Copyright 2013 by Upstatement, LLC. All Rights Reserved
 ```
 Ready? There are a bunch of ways, but my favorite is:
+
 * Set a the above type into:
 ```php
 $data['year'] = date('Y');
