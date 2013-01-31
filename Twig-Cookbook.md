@@ -1,3 +1,23 @@
+## Using Twig vars in live type
+* Imagine this scenario, I let the users set this in the Admin panel:
+```
+Copyright {{year}} by Upstatement, LLC. All Rights Reserved
+```
+But on the site I want it to render as:
+```
+Copyright 2013 by Upstatement, LLC. All Rights Reserved
+```
+Ready? There are a bunch of ways, but my favorite is:
+* Set a the above type into:
+```php
+$data['year'] = date('Y');
+$data['copyright] = "Copyright {{year}} by Upstatement, LLC. All Rights Reserved";
+```
+Then in my **footer.html** file:
+```
+{% include template_from_string(copyright) %}
+```
+
 ## Includes
 ### Simple include
 ```html
