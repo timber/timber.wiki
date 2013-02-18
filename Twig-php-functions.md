@@ -6,5 +6,6 @@
 * **$render:** boolean. Whether to output the result or return it
 
 #### Examples:
-*```render_twig('index.html', $data);```
-*```render_twig(array('tease-portfolio.html', 'tease.html'), $data, false);```
+* ```render_twig('index.html', $data);```
+
+* ```render_twig(array('tease-portfolio.html', 'tease.html'), $data, false);```
