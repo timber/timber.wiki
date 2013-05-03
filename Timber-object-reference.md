@@ -14,7 +14,7 @@ Takes the WordPress loop and translates it into post IDS
 ``` array(3214, 3200, 3199, 3197, 3188); ```
 
 #### get_context
-Returns a basic context object with:
+Returns a basic context array with:
 * ['http_host'] = 'http://mywordpresssite.com';
 * ['wp_title'] = "Jared's Site";
 * ['wp_head'] = the output from wp_head();
