@@ -6,4 +6,4 @@
 * [[Twig Cookbook]]
 
 ## Helpful Classes
-* [[PostMaster]]
+* [[Timber Object Reference]]
