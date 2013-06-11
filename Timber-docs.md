@@ -62,31 +62,34 @@ What to do with the $class argument? This is what class the returned posts will 
 Say you're doing an events site, you might add this to your theme:
 
 ```php
-class MyEvent extends TimberPost {
+	class MyEvent extends TimberPost {
 
-function is_upcoming(){
-if ($this->event_date > time()){
-return true;
-}
-return false;
-}
+	function is_upcoming(){
+		if ($this->event_date > time()){
+			return true;
+		}
+		return false;
+	}
 ```
 
 Now in your archive-events.php file you might do this to get the results of the WordPress Loop Query returned to you as MyEvents:
 
 ```php
 
-$context = Timber::get_context();
-$context['events'] = get_posts(false, 'MyEvent');
-Timber::render('archive-events.twig', $context);
+	$context = Timber::get_context();
+	$context['events'] = get_posts(false, 'MyEvent');
+	Timber::render('archive-events.twig', $context);
 ```
 
-#### Render
+### Timber::render($file, $context = array(), $echo = true);
+This is going to send your `$context` object to a twig file inside your `views/` directory.
 
 ```php
-Timber::render('index.twig', $context);
+	Timber::render('index.twig', $context);
 ```
 We're now telling Twig to grab **index.twig** and send it our data object. 
+
+### Timber::get_sidebar($sidebar_file = 'sidebar.php');
 
 #### You want a sidebar?
 
