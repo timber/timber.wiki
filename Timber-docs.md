@@ -1,6 +1,6 @@
 ## Timber
 
-### Timber::get_context();
+### `Timber::get_context();`
 This is going to return an object with a lot of the common things we need across the site. Things like your nav, wp_head and wp_footer you'll want to start with each time (even if you over-write them later). You can do a ```print_r($context);``` to see what's inside or open-up **timber.php** to inspect for yourself.
 
 #### Usage:
@@ -10,7 +10,7 @@ $context['foo'] = 'bar';
 Timber::render('single.twig', $context);
 ```
 
-### Timber::get_posts($query = false, $class = 'TimberPost');
+### `Timber::get_posts($query = false, $class = 'TimberPost');`
 This is going to be your most-used method. It provides a myriad ways to get posts to use in your php files, you can...
 
 #### Grab posts from the_loop
@@ -81,7 +81,7 @@ Now in your archive-events.php file you might do this to get the results of the 
 	Timber::render('archive-events.twig', $context);
 ```
 
-### Timber::render($file, $context = array(), $echo = true);
+### `Timber::render($file, $context = array(), $echo = true);`
 This is going to send your `$context` object to a twig file inside your `views/` directory.
 
 ```php
@@ -89,9 +89,7 @@ This is going to send your `$context` object to a twig file inside your `views/`
 ```
 We're now telling Twig to grab **index.twig** and send it our data object. 
 
-### Timber::get_sidebar($sidebar_file = 'sidebar.php');
-
-#### You want a sidebar?
+### `Timber::get_sidebar($sidebar_file = 'sidebar.php');`
 
 ##### Method 1: PHP file
 Let's say you've got the same contents going into your sidebar across the site you would
