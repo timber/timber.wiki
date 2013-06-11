@@ -1,9 +1,9 @@
 ## These are the Docs You're looking for
-* [[Twig PHP Functions]]
-* [[Twig Cookbook]]
+* [[Timber Docs]]
+* [Twig Docs](http://twig.sensiolabs.org/documentation)
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
 
-## Helpful Classes
+## Deprectated
 * [[Timber Object Reference]]
