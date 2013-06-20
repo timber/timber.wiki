@@ -29,7 +29,7 @@ Timber::render('single.twig', $context);
 It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{post.whatever}}
 
 ```
-ID					// ID of the post
+ID				// ID of the post
 post_author    		// ID of the post author
 post_date      		// timestamp in local time
 post_date_gmt  		// timestamp in gmt time
@@ -64,27 +64,42 @@ Yum!
 
 ### Methods
 
-#### Extending `Model`
+#### Introduction
+This is where the fun starts. You notice in this example from earlier:
 
-You can extend a `Model` like you would any PHP class. When extending a model there are a few variables you might be interested in.
+##### `single.twig`
+```html
+<article>
+	<h1 class="headline">{{post.post_title}}</h1>
+	<div class="body">
+		{{post.get_content}}
+	</div>
+</article>
+```
 
-	class MyModel extends Model {
-	    // Default model data used when a new model is created
-	    public $defaults             = array();
-	    // Attributes that are OK to send over the wire
-	    public $json_fields          = array();
-	    // Attributes that can be updated over the wire
-	    public $editable_json_fields = array();
-	}
+... when it came to the body of the post, I didn't use `{{post.post_content}}`. Why? The properties allow you access data **exactly as WordPress stores it**. So why not? Because you're probably used to a post's content coming over with `<p>` tags automatically added, shortcodes processed, etc. (via `the_content()` in php). To make this happen we need WordPress to run a method to actually make all of those things HTML-friendly. Thus, we use `{{post.get_content}}` to trigger this process. 
 
-### \mtv\models\Collection
+Here's the list of the (built-in) methods you can run on a TimberPost
 
-A `Collection` represents a bunch of models. It has only a few functions but it acts as the gateway to retrieving models. You can treat a `Collection` object as an array.
+#### Definitions
+For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
-**Constructor** `$collection = new Collection( [$attributes] )`
+##### `get_content($length = 0, $page = 0)`
+The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop). 
 
-**add** `$collection->add( $model )`
+** `$length = 0`
+This allows you to define the number of words you want to return (like if you're using it for an introduction or a preview of a post before a paywall). `0` is analogous to "all"
 
-**clear** `$collection->clear()`
+** `$page = 0`
+For paginated content (anywhere you have `<!--nextpage-->` tags), this allows you to fetch a certain page (note: this is 1-based). `0` is analogus to 'all', where `1` will return the first page, `2` will return just the second page, etc.
 
-**to_json** `$collection->to_json()`
+###### Usage:
+A `single.twig` where I want to display all text from the first page of content:
+
+```
+	<h1>{{post.post_title}}</h1>
+	<div>{{post.get_content(0, 1)}}</div>
+```
+
+##### `get_comments($ct = -1, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
+Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
