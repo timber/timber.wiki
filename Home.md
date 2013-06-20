@@ -2,6 +2,10 @@
 * [[Timber Docs]]
 * [Twig Docs](http://twig.sensiolabs.org/documentation)
 
+### Object Documentation
+* [Timber](wiki/Timber-docs)
+* [TimberPost](wiki/TimberPost)
+
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
 
