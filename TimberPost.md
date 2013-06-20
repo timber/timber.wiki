@@ -84,7 +84,7 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 ### Definitions
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
-#### `get_content($length = 0, $page = 0)`
+#### get_content `get_content($length = 0, $page = 0)`
 The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop). 
 
 ##### `$length = 0`
@@ -101,5 +101,33 @@ A `single.twig` where I want to display all text from the first page of content:
 	<div>{{post.get_content(0, 1)}}</div>
 ```
 
-#### `get_comments($ct = -1, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
+#### get_comments `get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
 Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
+
+##### `$ct = 0`
+Set the number of comments you want to get. `0` is analogous to "all"
+
+##### `type = 'comment'`
+For when other plugins use the comments table for their own special purposes, might be set to 'liveblog' or other depending on what's stored in yr comments table
+
+##### `status = 'approve'`
+Could be 'pending', etc.
+
+##### `$CommentClass = 'TimberComment'`
+What class to use when returning Comment objects. As you become a Timber pro, you might find yourself extending TimberComment for your site or app (obviously, totally optional)
+
+###### Usage:
+A `single.twig` where I want to display the comments that people have left me:
+
+```
+	<h4>Comments:</h4>
+	{% for comment in post.get_comments %}
+		<div class="comment-{{comment.ID}}">
+			<p>{{comment.author.name}} said:</p>
+			<p>{{comment.comment_content|wpautop}}</p>
+		</div>
+	{% endfor %}
+```
+
+There's some cool stuff going on here. You might want to read Twig's documentation on [for loops](http://twig.sensiolabs.org/doc/tags/for.html#for). What's that `wpautop` thing? It's a custom [filter](http://twig.sensiolabs.org/doc/templates.html#filters) available in Timber that will add the `<p>` tags if one of my commenters has a lot to say. 
+
