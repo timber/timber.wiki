@@ -146,7 +146,8 @@ What class to use when returning Comment objects. As you become a Timber pro, yo
 ***
 
 #### get_display_date
-```get_display_date($use = 'post_date')```
+
+###### `get_display_date($use = 'post_date')`
 
 Here we take whatever date formatting you've set in the WordPress admin and apply it to the post_date.
 
