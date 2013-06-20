@@ -112,7 +112,7 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 * * *
 
 #### get_children
-###### `get_children($post_type = 'any', $ChildPostClass = 'TimberPost');
+###### `get_children($post_type = 'any', $ChildPostClass = 'TimberPost');`
 Returns an array of children on the post as TimberPosts (or other claass as you define).
 
 ###### Usage:
@@ -189,12 +189,60 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 *** 
 
-function get_children(){
-			if (isset($this->children)){
-				return $this->children;
-			}
-			$this->children = get_children('post_parent='.$this->ID.'&post_type='.$this->post_type);
-			return $this->children;
-		}
+#### get_preview
 
+###### `get_preview($len = 50, $force = false, $readmore = 'Read More', $strip = true)`
 
+This is a method you'll fall in love with for smartly displaying a preview of your post in a tease.
+
+###### Usage:
+```
+<h2>{{post.post_title}}</h2>
+<div class="tease-text">{{post.get_preview(40)}}</div>
+```
+
+###### Arguments
+`$len = 50` The number of words that WP should use to make the tease. (Isn't this better than [this mess](http://wordpress.org/support/topic/changing-the-default-length-of-the_excerpt-1?replies=14)?). If you've set a post_excerpt on a post, we'll use that for the preview text; otherwise the first X words of the post_content
+
+`$force = false` What happens if your custom post excerpt is longer then the length requested? By default (`$force = false`) it will use the full `post_excerpt`. However, you can set this to true to *force* your excerpt to be of the desired length
+
+`$readmore = 'Read More'` The text you want to use on the 'readmore' link
+
+`$strip = true` Strip tags? yes or no.
+
+###### Returns
+String (of the post preview)
+
+*** 
+
+#### can_edit
+###### `can_edit()`
+Can the current user edit the post in question? let's find out.
+
+###### Usage:
+```
+<h2>{{post.post_title}}</h2>
+<p>{{post.get_preview(25)}}</p>
+{% if post.can_edit %}
+	<a href="{{post.get_edit_url}}">Edit me!</a>
+{% endif %}
+```
+
+###### Returns:
+True (user can edit) or false.
+
+#### get_edit_url
+###### `get_edit_url()`
+Gets the URL that will link an editor or admin to the WordPress backend to edit the post.
+
+###### Usage:
+```
+<h2>{{post.post_title}}</h2>
+<p>{{post.get_preview(25)}}</p>
+{% if post.can_edit %}
+	<a href="{{post.get_edit_url}}">Edit me!</a>
+{% endif %}
+```
+
+###### Returns:
+String of the URL (if the user can edit), false otherwise.
