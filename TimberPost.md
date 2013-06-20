@@ -82,6 +82,11 @@ This is where the fun starts. You notice in this example from earlier:
 Here's the list of the (built-in) methods you can run on a TimberPost
 
 ### Definitions
+
+- [get_content]
+- [get_comments]
+- [get_display_date]
+
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
 #### get_content `get_content($length = 0, $page = 0)`
@@ -105,7 +110,8 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 
 * * *
 
-#### get_comments `get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
+#### get_comments 
+`get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
 Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
 
 ###### Usage:
@@ -137,5 +143,21 @@ Could be 'pending', etc.
 ##### `$CommentClass = 'TimberComment'`
 What class to use when returning Comment objects. As you become a Timber pro, you might find yourself extending TimberComment for your site or app (obviously, totally optional)
 
+***
+
+#### get_display_date
+```get_display_date($use = 'post_date')```
+
+Here we take whatever date formatting you've set in the WordPress admin and apply it to the post_date.
+
+###### Usage:
+```
+<h1 class="headline">{{post.post_title}}</h1>
+<p class="dateline">Posted on {{post.get_display_date}}</p>
+```
+
+###### Arguments:
+`$use = 'post_date'`
+* What field do you want to use? 99% of the time, it's probably just post_date, but maybe you need post_date_gmt, post_modified or post_modified_gmt -- and who am I to judge?
 
 
