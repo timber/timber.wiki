@@ -62,7 +62,7 @@ You notice that last one? Because Timber loves you it also adds any custom field
 
 Yum!
 
-### Methods
+## Methods
 
 #### Introduction
 This is where the fun starts. You notice in this example from earlier:
@@ -81,16 +81,16 @@ This is where the fun starts. You notice in this example from earlier:
 
 Here's the list of the (built-in) methods you can run on a TimberPost
 
-#### Definitions
+### Definitions
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
-##### `get_content($length = 0, $page = 0)`
+#### `get_content($length = 0, $page = 0)`
 The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop). 
 
-** `$length = 0`
+** `$length = 0` **
 This allows you to define the number of words you want to return (like if you're using it for an introduction or a preview of a post before a paywall). `0` is analogous to "all"
 
-** `$page = 0`
+** `$page = 0` **
 For paginated content (anywhere you have `<!--nextpage-->` tags), this allows you to fetch a certain page (note: this is 1-based). `0` is analogus to 'all', where `1` will return the first page, `2` will return just the second page, etc.
 
 ###### Usage:
@@ -101,5 +101,5 @@ A `single.twig` where I want to display all text from the first page of content:
 	<div>{{post.get_content(0, 1)}}</div>
 ```
 
-##### `get_comments($ct = -1, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
+#### `get_comments($ct = -1, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
 Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
