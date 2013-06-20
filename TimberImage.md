@@ -49,7 +49,8 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 ## Methods
 
 ### Definitions
-- [get_src](#get_src)
+- [get_src](TimberImage#get_src)
+- [get_path](TimberImage#get_path)
 
 #### get_src
 
@@ -113,7 +114,13 @@ Desired height of the image (required)
 `$fillColor = '#000000'`
 Fill color to use, defaults to true black.
 
+* * * 
 
+#### get_path
+
+###### `get_path`
+
+Gets the path of the image's *permalink page.* If you want to get the path of the image's source, you should use `[get_src](TimberImage#get_src)`
 
 
 
