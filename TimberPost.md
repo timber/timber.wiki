@@ -1,4 +1,7 @@
-### TimberPost
+- [Overview](wiki/TimberPost#overview)
+- [Properties](wiki/TimberPost#properties)
+
+### Overview
 This is used throughout Timber to represent posts retrived from WordPress, when working with Timber, it might be represented with something like this:
 
 ##### `single.php`
@@ -19,6 +22,8 @@ Timber::render('single.twig', $context);
 	</div>
 </article>
 ```
+
+### Properties
 
 It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{post.whatever}}
 
