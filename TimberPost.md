@@ -256,6 +256,31 @@ String (of the post preview)
 
 * * * 
 
+#### get_terms()
+###### `get_terms($tax = 'any', $merge = true)`
+
+###### Usage:
+```
+<h2>{{post.post_title}}</h2>
+<div class="tags">Tagged with:
+	<ul class="tag-list">
+	{% for term in post.get_terms('tags') %}
+		<li><a href="{{term.get_path}}">{{term.name}}</a></li>
+	{% endfor %}
+	</ul>
+</div>
+
+###### Arguments
+
+`$tax = 'any'` What taxonomy to pull from, defaults to all of 'em. You can use custom ones, or built-in WordPress taxonomies (category, tag). Timber plays nice and figures out that tag/tags/post_tag are all the same (and categories/category), for custom taxonomies you're on your own.
+
+`$merge = true` Should the resulting array be one big one? Or should it be an array of sub-arrays for each taxonomy? You tell me.
+
+###### Returns:
+**Array** of [TimberTerm](TimberTerms)s for you to use as you will.
+
+* * * 
+
 #### get_thumbnail
 
 ###### `get_thumbnail()`
