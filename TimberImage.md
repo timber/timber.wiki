@@ -1,7 +1,8 @@
-- [Overview](#overview)
-- [Properties](#properties)
-- [Methods](#methods)
-- [Filters](#relevant-filters)
+- [Overview](TimberImage#overview)
+- [Initialize](TimberImage#initialize)
+- [Properties](TimberImage#properties)
+- [Methods](TimberImage#methods)
+- [Filters](TimberImage#relevant-filters)
 
 ### Overview
 This is used throughout Timber to represent images retrived from WordPress, when working with Timber, it might be represented with something like this:
