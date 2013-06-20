@@ -87,7 +87,9 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 - [get_content](TimberPost#get_content)
 - [get_comments](TimberPost#get_comments)
 - [get_display_date](TimberPost#get_display_date)
+- [get_parent](TimberPost#get_parent)
 - [get_preview](TimberPost#get_preview)
+- [get_terms](TimberPost#get_terms)
 - [get_thumbnail](TimberPost#get_thumbnail)
 
 - [can_edit](TimberPost#can_edit)
@@ -141,7 +143,7 @@ You might want to restrict to certain types of children in case other stuff gets
 What class to use when returning child post objects. As you become a Timber pro, you might find yourself extending TimberPost for your site or app (obviously, totally optional)
 
 ###### Returns
-Array of post objects
+**Array** of TimberPost objects
 
 * * *
 
@@ -179,7 +181,7 @@ Could be 'pending', etc.
 What class to use when returning Comment objects. As you become a Timber pro, you might find yourself extending TimberComment for your site or app (obviously, totally optional)
 
 ###### Returns
-Array of comment objects
+**Array** of [TimberComment](TimberComment) objects
 
 ***
 
@@ -200,7 +202,7 @@ Here we take whatever date formatting you've set in the WordPress admin and appl
 What field do you want to use? 99% of the time, it's probably just post_date, but maybe you need post_date_gmt, post_modified or post_modified_gmt -- and who am I to judge?
 
 ###### Returns
-String (of the date)
+**String** (of the date) -- something like "June 20, 2013"
 
 * * *
 
@@ -252,7 +254,7 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 `$strip = true` Strip tags? yes or no.
 
 ###### Returns
-String (of the post preview)
+**String** (of the post preview)
 
 * * * 
 
@@ -278,7 +280,7 @@ String (of the post preview)
 `$merge = true` Should the resulting array be one big one? Or should it be an array of sub-arrays for each taxonomy? You tell me.
 
 ###### Returns:
-**Array** of [TimberTerm](TimberTerms)s for you to use as you will.
+**Array** of [TimberTerms](TimberTerm) for you to use as you will.
 
 * * * 
 
@@ -295,7 +297,7 @@ This will return an image object of the thumbnail/featured image attached to a p
 ```
 
 ###### Returns
-[[TimberImage]]
+**[[TimberImage]]** of your thumbnail
 
 * * * 
 
@@ -313,7 +315,7 @@ Can the current user edit the post in question? let's find out.
 ```
 
 ###### Returns:
-True (user can edit) or false.
+**Boolean** true (user can edit) or false.
 
 #### get_edit_url
 ###### `get_edit_url()`
@@ -329,4 +331,4 @@ Gets the URL that will link an editor or admin to the WordPress backend to edit 
 ```
 
 ###### Returns:
-String of the URL (if the user can edit), false otherwise.
+**String** of the URL (if the user can edit), false otherwise.
