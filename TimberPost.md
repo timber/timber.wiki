@@ -83,13 +83,14 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 
 ### Definitions
 
-- [get_content]
-- [get_comments]
-- [get_display_date]
+- [get_content](TimberPost#get_content)
+- [get_comments](TimberPost#get_comments)
+- [get_display_date](TimberPost#get_display_date)
 
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
-#### get_content `get_content($length = 0, $page = 0)`
+#### get_content
+###### `get_content($length = 0, $page = 0)`
 The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop). 
 
 ###### Usage:
@@ -102,11 +103,33 @@ A `single.twig` where I want to display all text from the first page of content:
 
 ###### Arguments:
 
-##### `$length = 0`
+`$length = 0`
 This allows you to define the number of words you want to return (like if you're using it for an introduction or a preview of a post before a paywall). `0` is analogous to "all"
 
-#####`$page = 0`
+`$page = 0`
 For paginated content (anywhere you have `<!--nextpage-->` tags), this allows you to fetch a certain page (note: this is 1-based). `0` is analogus to 'all', where `1` will return the first page, `2` will return just the second page, etc.
+
+* * *
+
+#### get_children
+###### `get_children($ChildPostClass = 'TimberPost');
+Returns an array of children on the post as TimberPosts (or other claass as you define).
+
+###### Usage:
+```
+<h1>{{post.post_title}}</h1>
+<h4>Inside this section:</h4>
+<ul>
+	{% for child in post.get_children %}
+		<li><a href="{{child.get_path}}">{{child.post_title}}</a></li>
+	{% endfor %}
+</ul>
+```
+
+###### Arguments:
+
+`$childPostClass = 'TimberPost``
+What class to use when returning child post objects. As you become a Timber pro, you might find yourself extending TimberPost for your site or app (obviously, totally optional)
 
 * * *
 
@@ -160,5 +183,15 @@ Here we take whatever date formatting you've set in the WordPress admin and appl
 ###### Arguments:
 `$use = 'post_date'`
 What field do you want to use? 99% of the time, it's probably just post_date, but maybe you need post_date_gmt, post_modified or post_modified_gmt -- and who am I to judge?
+
+*** 
+
+function get_children(){
+			if (isset($this->children)){
+				return $this->children;
+			}
+			$this->children = get_children('post_parent='.$this->ID.'&post_type='.$this->post_type);
+			return $this->children;
+		}
 
 
