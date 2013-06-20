@@ -111,7 +111,7 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 * * *
 
 #### get_comments 
-`get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
+###### `get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
 Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
 
 ###### Usage:
@@ -131,16 +131,16 @@ There's some cool stuff going on here. You might want to read Twig's documentati
 
 ###### Arguments:
 
-##### `$ct = 0`
+`$ct = 0`
 Set the number of comments you want to get. `0` is analogous to "all"
 
-##### `type = 'comment'`
+`type = 'comment'`
 For when other plugins use the comments table for their own special purposes, might be set to 'liveblog' or other depending on what's stored in yr comments table
 
-##### `status = 'approve'`
+`status = 'approve'`
 Could be 'pending', etc.
 
-##### `$CommentClass = 'TimberComment'`
+`$CommentClass = 'TimberComment'`
 What class to use when returning Comment objects. As you become a Timber pro, you might find yourself extending TimberComment for your site or app (obviously, totally optional)
 
 ***
@@ -159,6 +159,6 @@ Here we take whatever date formatting you've set in the WordPress admin and appl
 
 ###### Arguments:
 `$use = 'post_date'`
-* What field do you want to use? 99% of the time, it's probably just post_date, but maybe you need post_date_gmt, post_modified or post_modified_gmt -- and who am I to judge?
+What field do you want to use? 99% of the time, it's probably just post_date, but maybe you need post_date_gmt, post_modified or post_modified_gmt -- and who am I to judge?
 
 
