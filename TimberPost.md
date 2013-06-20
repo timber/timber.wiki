@@ -112,7 +112,7 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 * * *
 
 #### get_children
-###### `get_children($ChildPostClass = 'TimberPost');
+###### `get_children($post_type = 'any', $ChildPostClass = 'TimberPost');
 Returns an array of children on the post as TimberPosts (or other claass as you define).
 
 ###### Usage:
@@ -127,6 +127,9 @@ Returns an array of children on the post as TimberPosts (or other claass as you 
 ```
 
 ###### Arguments:
+
+`$post_type = 'any'`
+You might want to restrict to certain types of children in case other stuff gets all mucked in there. You can use 'parent' to use the parent's post type
 
 `$childPostClass = 'TimberPost``
 What class to use when returning child post objects. As you become a Timber pro, you might find yourself extending TimberPost for your site or app (obviously, totally optional)
