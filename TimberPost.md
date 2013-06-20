@@ -83,9 +83,15 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 
 ### Definitions
 
+- [get_children](TimberPost#get_children)
 - [get_content](TimberPost#get_content)
 - [get_comments](TimberPost#get_comments)
 - [get_display_date](TimberPost#get_display_date)
+- [get_preview](TimberPost#get_preview)
+- [get_thumbnail](TimberPost#get_thumbnail)
+
+- [can_edit](TimberPost#can_edit)
+- [get_edit_url](TimberPost#get_edit_url)
 
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
@@ -134,6 +140,9 @@ You might want to restrict to certain types of children in case other stuff gets
 `$childPostClass = 'TimberPost``
 What class to use when returning child post objects. As you become a Timber pro, you might find yourself extending TimberPost for your site or app (obviously, totally optional)
 
+###### Returns
+Array of post objects
+
 * * *
 
 #### get_comments 
@@ -169,6 +178,9 @@ Could be 'pending', etc.
 `$CommentClass = 'TimberComment'`
 What class to use when returning Comment objects. As you become a Timber pro, you might find yourself extending TimberComment for your site or app (obviously, totally optional)
 
+###### Returns
+Array of comment objects
+
 ***
 
 #### get_display_date
@@ -187,7 +199,36 @@ Here we take whatever date formatting you've set in the WordPress admin and appl
 `$use = 'post_date'`
 What field do you want to use? 99% of the time, it's probably just post_date, but maybe you need post_date_gmt, post_modified or post_modified_gmt -- and who am I to judge?
 
-*** 
+###### Returns
+String (of the date)
+
+* * *
+
+#### get_parent
+###### `get_parent`
+
+###### Returns
+**TimberPost** the post object of the post's parent.
+**False** if the post doesn't have a parent
+
+* * *
+
+#### get_permalink
+###### `get_permalink`
+
+###### Returns
+**String** the permalink of the post in question -- whatever WordPress has in its database.
+
+* * *
+
+#### get_path
+###### `get_path`
+
+###### Returns
+**String** the **relative** path of the post in question.
+
+
+* * * 
 
 #### get_preview
 
@@ -213,7 +254,24 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 ###### Returns
 String (of the post preview)
 
-*** 
+* * * 
+
+#### get_thumbnail
+
+###### `get_thumbnail()`
+
+This will return an image object of the thumbnail/featured image attached to a post
+
+###### Usage:
+```
+<h2>{{post.post_title}}</h2>
+<img src="{{post.get_thumbnail.get_url}}" class="post-thumb"/>
+```
+
+###### Returns
+[[TimberImage]]
+
+* * * 
 
 #### can_edit
 ###### `can_edit()`
