@@ -1,6 +1,7 @@
-- [Overview](TimberImage#overview)
-- [Properties](TimberImage#properties)
-- [Methods](TimberImage#methods)
+- [Overview](#overview)
+- [Properties](#properties)
+- [Methods](#methods)
+- [Filters](#relevant-filters)
 
 ### Overview
 This is used throughout Timber to represent images retrived from WordPress, when working with Timber, it might be represented with something like this:
@@ -54,7 +55,7 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 ###### Usage
 ```
 <h1>{{post.post_title}}</h1>
-<img src="{{post.get_thumbnail.get_src" />
+<img src="{{post.get_thumbnail.get_src}}" />
 ```
 
 ###### Returns:
