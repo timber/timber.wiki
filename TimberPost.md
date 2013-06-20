@@ -103,7 +103,7 @@ This allows you to define the number of words you want to return (like if you're
 #####`$page = 0`
 For paginated content (anywhere you have `<!--nextpage-->` tags), this allows you to fetch a certain page (note: this is 1-based). `0` is analogus to 'all', where `1` will return the first page, `2` will return just the second page, etc.
 
-
+* * *
 
 #### get_comments `get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
 Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
