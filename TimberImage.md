@@ -44,6 +44,19 @@ Or send it a URL to an image
 
 It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{my_image.whatever}}
 
+```
+ID 					// ID of the attachment
+caption 			// text of caption
+width				// width of image file, in pixels
+height				// height of image file, in pixels
+post_author    		// ID of the post author
+post_date      		// timestamp in local time
+post_date_gmt  		// timestamp in gmt time
+post_parent    		// ID of the post that uses this image
+post_modified  		// timestamp in local time
+post_modified_gmt 	// timestatmp in gmt time
+```
+
 A handy way to see what's stored is to do `{{my_image|print_r}}` which will give you a print_r on that object
 
 ## Methods

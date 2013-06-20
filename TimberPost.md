@@ -51,7 +51,7 @@ post_password  		// password of the post
 post_name      		// post slug, string to use in the URL
 post_modified  		// timestamp in local time
 post_modified_gmt 	// timestatmp in gmt time
-post_parent    		// id of the parent post. If attachment, id of the post that uses this image
+post_parent    		// id of the parent post. 
 guid           		// global unique id of the post
 menu_order     		// menu order
 post_type      		// type of post: post, page, attachment, or custom string
