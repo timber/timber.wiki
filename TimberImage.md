@@ -1,0 +1,95 @@
+- [Overview](TimberImage#overview)
+- [Properties](TimberImage#properties)
+- [Methods](TimberImage#methods)
+
+### Overview
+This is used throughout Timber to represent images retrived from WordPress, when working with Timber, it might be represented with something like this:
+
+##### `single.php`
+
+```php
+$context = Timber::get_context();
+$post = new TimberPost();
+$context['post'] = $post;
+
+/* lets say you have an alternate large 'cover image' for your post stored in a custom field which returns an image ID */
+$cover_image_id = $post->cover_image;
+$context['cover_image'] = new TimberImage($cover_image_id);
+Timber::render('single.twig', $context);
+```
+
+##### `single.twig`
+```html
+<article>
+	<img src="{{cover_image.get_url}}" class="cover-image" />
+	<h1 class="headline">{{post.post_title}}</h1>
+	<div class="body">
+		{{post.get_content}}
+	</div>
+</article>
+```
+
+## Initialize
+#### new TimberImage();
+###### `$myImage = new TimberImage(552)`
+You can pass it an ID number
+
+###### `$myImage = new TimberImage('http://google.com/logo.jpg')`
+Or send it a URL to an image
+
+## Properties
+
+It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{my_image.whatever}}
+
+A handy way to see what's stored is to do `{{my_image|print_r}}` which will give you a print_r on that object
+
+## Methods
+
+### Definitions
+- [get_src](#get_src)
+
+#### get_src
+
+###### Usage
+
+###### Returns:
+**String** the src of the image
+
+### Relevant Filters
+
+These filters will help you get the most mileage out of TimberImage (though they can be performed on any valid image src). They use WordPress's built-in image resizing which will save the resulting image to your uploads directory. These are only processed once; subsequently the resize filter will see that the file exists in /uploads and use that file directly.
+
+#### |resize
+##### `get_src|resize(width, height)`
+This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
+
+###### Usage:
+```
+<img src="{{post.get_thumbnail.get_src|resize(600, 400)" />
+```
+This will resize the image to 600 x 400 pixels.
+
+```
+<img src="{{post.get_thumbnail.get_src|resize(600)" />
+```
+This will resize the image to 600 pixels wide. The height will be determined natually based on preserving the image's aspect ratio.
+
+#### |letterbox
+##### `get_src|letterbox(width, height, fillColor = '#000000')`
+This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
+
+###### Usage:
+```
+<img src="{{post.get_thumbnail.get_src|letterbox(600, 400)" />
+```
+This will resize the image to 600 x 400 pixels. No cropping on the image will be be performed. Instead it will fit into a 600x400 pixel canvas and fill the background in with #000000 (the default).
+
+```
+<img src="{{post.get_thumbnail.get_src|resize(600, 600, '#FFFFFF')" />
+```
+This will resize the image to 600 pixels wide and tall. Similar to above
+
+
+
+
+

@@ -5,6 +5,7 @@
 ### Object Documentation
 * [Timber](wiki/Timber-docs)
 * [TimberPost](wiki/TimberPost)
+* [TimberImage](wiki/TimberPost)
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)

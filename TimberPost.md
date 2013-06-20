@@ -293,7 +293,7 @@ This will return an image object of the thumbnail/featured image attached to a p
 ###### Usage:
 ```
 <h2>{{post.post_title}}</h2>
-<img src="{{post.get_thumbnail.get_url}}" class="post-thumb"/>
+<img src="{{post.get_thumbnail.get_src}}" class="post-thumb"/>
 ```
 
 ###### Returns
