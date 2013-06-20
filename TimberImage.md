@@ -31,11 +31,12 @@ Timber::render('single.twig', $context);
 
 ## Initialize
 #### new TimberImage();
-###### `$myImage = new TimberImage(552)`
 You can pass it an ID number
+###### `$myImage = new TimberImage(552)`
 
-###### `$myImage = new TimberImage('http://google.com/logo.jpg')`
 Or send it a URL to an image
+###### `$myImage = new TimberImage('http://google.com/logo.jpg')`
+
 
 ## Properties
 
@@ -51,6 +52,10 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 #### get_src
 
 ###### Usage
+```
+<h1>{{post.post_title}}</h1>
+<img src="{{post.get_thumbnail.get_src" />
+```
 
 ###### Returns:
 **String** the src of the image
@@ -59,7 +64,7 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 
 These filters will help you get the most mileage out of TimberImage (though they can be performed on any valid image src). They use WordPress's built-in image resizing which will save the resulting image to your uploads directory. These are only processed once; subsequently the resize filter will see that the file exists in /uploads and use that file directly.
 
-#### |resize
+#### resize
 ##### `get_src|resize(width, height)`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
@@ -74,7 +79,7 @@ This will resize the image to 600 x 400 pixels.
 ```
 This will resize the image to 600 pixels wide. The height will be determined natually based on preserving the image's aspect ratio.
 
-#### |letterbox
+#### letterbox
 ##### `get_src|letterbox(width, height, fillColor = '#000000')`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
