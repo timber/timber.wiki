@@ -67,7 +67,7 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 These filters will help you get the most mileage out of TimberImage (though they can be performed on any valid image src). They use WordPress's built-in image resizing which will save the resulting image to your uploads directory. These are only processed once; subsequently the resize filter will see that the file exists in /uploads and use that file directly.
 
 #### resize
-##### `get_src|resize(width, height)`
+##### `get_src|resize($width, $height = 0)`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
 ###### Usage:
@@ -81,8 +81,15 @@ This will resize the image to 600 x 400 pixels.
 ```
 This will resize the image to 600 pixels wide. The height will be determined natually based on preserving the image's aspect ratio.
 
+###### Arguments
+`$width` 
+Desired width of the image (required)
+
+`$height`
+Desired height of the image. Defaults to '0' which tells Timber to ignore and just resize based on width.
+
 #### letterbox
-##### `get_src|letterbox(width, height, fillColor = '#000000')`
+##### `get_src|letterbox($width, $height, $fillColor = '#000000')`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
 ###### Usage:
@@ -92,9 +99,20 @@ This will resize your image to whatever you define. If you give it values that d
 This will resize the image to 600 x 400 pixels. No cropping on the image will be be performed. Instead it will fit into a 600x400 pixel canvas and fill the background in with #000000 (the default).
 
 ```
-<img src="{{post.get_thumbnail.get_src|resize(600, 600, '#FFFFFF')" />
+<img src="{{cover_image.get_src|resize(600, 600, '#FFFFFF')" />
 ```
-This will resize the image to 600 pixels wide and tall. Similar to above
+This will resize the image to 600 pixels wide and tall. Similar to above, no cropping is preformed. The image will be set inside of a 600x600 box and scaled to be as large as possible without cropping. This time the background will be white (3rd argument)
+
+###### Arguments
+`$width` 
+Desired width of the image (required)
+
+`$height`
+Desired height of the image (required)
+
+`$fillColor = '#000000'`
+Fill color to use, defaults to true black.
+
 
 
 
