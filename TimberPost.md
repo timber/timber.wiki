@@ -1,5 +1,6 @@
-- [Overview](wiki/TimberPost#overview)
-- [Properties](wiki/TimberPost#properties)
+- [Overview](TimberPost#overview)
+- [Properties](TimberPost#properties)
+- [Methods](TimberPost#methods)
 
 ### Overview
 This is used throughout Timber to represent posts retrived from WordPress, when working with Timber, it might be represented with something like this:
@@ -28,31 +29,30 @@ Timber::render('single.twig', $context);
 It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{post.whatever}}
 
 ```
-ID             // ID of the post
-post_author    // ID of the post author
-post_date      // timestamp in local time
-post_date_gmt  // timestamp in gmt time
-post_content   // Full body of the post
-post_title     // title of the post
-post_excerpt   // excerpt field of the post, caption if attachment
-post_status    // post status: publish, new, pending, draft, auto-draft, future, private, inherit, trash
-comment_status // comment status: open, closed
-ping_status    // ping/trackback status
-post_password  // password of the post
-post_name      // post slug, string to use in the URL
-to_ping        // to ping ??
-pinged         // pinged ??
-post_modified  // timestamp in local time
-post_modified_gmt // timestatmp in gmt time
-post_parent    // id of the parent post. If attachment, id of the post that uses this image
-guid           // global unique id of the post
-menu_order     // menu order
-post_type      // type of post: post, page, attachment, or custom string
-post_mime_type // mime type for attachment posts
-comment_count  // number of comments
+ID					// ID of the post
+post_author    		// ID of the post author
+post_date      		// timestamp in local time
+post_date_gmt  		// timestamp in gmt time
+post_content   		// Full (unprocessed) body of the post
+post_title     		// title of the post
+post_excerpt   		// excerpt field of the post, caption if attachment
+post_status    		// post status: publish, new, pending, draft, auto-draft, future, private, inherit, trash
+comment_status 		// comment status: open, closed
+ping_status    		// ping/trackback status
+post_password  		// password of the post
+post_name      		// post slug, string to use in the URL
+post_modified  		// timestamp in local time
+post_modified_gmt 	// timestatmp in gmt time
+post_parent    		// id of the parent post. If attachment, id of the post that uses this image
+guid           		// global unique id of the post
+menu_order     		// menu order
+post_type      		// type of post: post, page, attachment, or custom string
+post_mime_type 		// mime type for attachment posts
+comment_count  		// number of comments
+{{custom_field}}	// whatever custom field you've added (in the post_meta table)
 ```
 
-Because Timber loves you it also adds any custom fields in finds in the post meta table. So if I'm making a Cooking blog and I have `prep_time` set as a custom field, I can retrive it in my template like so:
+You notice that last one? Because Timber loves you it also adds any custom fields in finds in the post meta table. So if I'm making a Cooking blog and I have `prep_time` set as a custom field, I can retrive it in my template like so:
 
 ##### `single.twig`
 ```
@@ -61,6 +61,8 @@ Because Timber loves you it also adds any custom fields in finds in the post met
 ```
 
 Yum!
+
+### Methods
 
 #### Extending `Model`
 
