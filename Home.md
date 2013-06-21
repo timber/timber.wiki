@@ -2,6 +2,10 @@
 * [[Timber Docs]]
 * [Twig Docs](http://twig.sensiolabs.org/documentation)
 
+### How to...
+* [Getting Started](wiki/getting-started)
+* [Add a Sidebar](wiki/sidebar)
+
 ### Object Documentation
 * [Timber](wiki/Timber-docs)
 * [TimberPost](wiki/TimberPost)
