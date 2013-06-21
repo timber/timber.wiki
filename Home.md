@@ -6,9 +6,7 @@
 * [Timber](wiki/Timber-docs)
 * [TimberPost](wiki/TimberPost)
 * [TimberImage](wiki/TimberImage)
+* [TimberMenu](wiki/TimberMenu)
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
-
-## Deprectated
-* [[Timber Object Reference]]

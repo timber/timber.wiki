@@ -5,7 +5,7 @@
 - [Filters](TimberImage#relevant-filters)
 
 ### Overview
-This is used throughout Timber to represent images retrived from WordPress, when working with Timber, it might be represented with something like this:
+This is used throughout Timber to represent images retrived from WordPress. When working with Timber, it might be represented with something like this:
 
 ##### `single.php`
 
@@ -133,7 +133,7 @@ Fill color to use, defaults to true black.
 
 ###### `get_path`
 
-Gets the path of the image's *permalink page.* If you want to get the path of the image's source, you should use `[get_src](TimberImage#get_src)`
+Gets the path of the image's *permalink page.* If you want to get the path of the image's source, you should use [`get_src`](TimberImage#get_src)
 
 
 
