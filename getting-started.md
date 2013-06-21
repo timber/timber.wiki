@@ -1,11 +1,6 @@
-
-# Get started
-
-## Setup
-
 ### Watch the [Getting Started Lesson on YouTube](http://www.youtube.com/watch?v=_y3VFE1JogQ)
 
-### Download Timber + Twig
+## Download Timber + Twig
 
 #### 1) Navigate to your WordPress plugins directory
 	cd ~/Sites/mywordpress/wp-content/plugins
@@ -24,7 +19,8 @@ We'll also need to grab [Twig](https://github.com/fabpot/Twig). Download the zip
 	/wp-content/plugins/timber-framework/Twig/composer.json
 	/wp-content/plugins/timber-framework/Twig/lib
 
-### Use the starter theme
+## Use the starter theme
+You can also [[use Timber in an existing theme]].
 
 #### Navigate to your WordPress themes directory
 Like where twentyeleven and twentytwelve live. Timber will live at the same level.
