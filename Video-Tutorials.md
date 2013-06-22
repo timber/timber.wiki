@@ -2,7 +2,8 @@ I'm in the midst of an install and walk-through on Timber, here are the screncas
 
 ### Installing Timber
 [![Installing Timber](http://img.youtube.com/vi/_y3VFE1JogQ/0.jpg)](http://www.youtube.com/watch?v=_y3VFE1JogQ)
-In which we install Timber from GitHub, here's the relevant code:
+
+* In which we install Timber from GitHub, here's the relevant code:
 
 ```
 $ cd /my-wordpress-install/wp-content/plugins/
@@ -12,7 +13,7 @@ $ git clone --recursive git@github.com:jarednova/timber.git
 Now just activate in your WordPress admin screen
 
 ### Including a Twig template and sending data
-![First timber lesson](http://i.ytimg.com/vi/SlMonnwVi5M/maxresdefault.jpg)
+[![Installing Timber](http://img.youtube.com/vi/SlMonnwVi5M/0.jpg)](http://www.youtube.com/watch?v=SlMonnwVi5M)
 
 In which we use an existing WordPress template and implement a very simple Timber usage.
 
