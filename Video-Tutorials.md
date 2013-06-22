@@ -1,8 +1,7 @@
 I'm in the midst of an install and walk-through on Timber, here are the screncasts thus far:
 
 ### Installing Timber
-http://www.youtube.com/watch?v=_y3VFE1JogQ
-![Installing Timber](http://i.ytimg.com/vi/_y3VFE1JogQ/maxresdefault.jpg)
+[![Installing Timber](http://img.youtube.com/vi/_y3VFE1JogQ/0.jpg)](http://www.youtube.com/watch?v=_y3VFE1JogQ)
 In which we install Timber from GitHub, here's the relevant code:
 
 ```
