@@ -3,6 +3,7 @@
 * [Twig Docs](http://twig.sensiolabs.org/documentation)
 
 ### How to...
+* **[Video Tutorials](wiki/Video-Tutorials)**
 * [Getting Started](wiki/getting-started)
 * [Add a Sidebar](wiki/sidebar)
 
