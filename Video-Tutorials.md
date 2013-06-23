@@ -58,5 +58,9 @@ Timber::render('welcome.twig', $context);
 ### 4. Converting HTML to Twig Templates
 [![Connecting HTML Templates](http://img.youtube.com/vi/BxazrNBLK-0/0.jpg)](http://www.youtube.com/watch?v=BxazrNBLK-0)
 
+```php
+$context['posts'] = Timber::get_posts();
+Timber::render('home-main.twig', $context);
+```
 
 http://www.youtube.com/watch?v=BxazrNBLK-0
