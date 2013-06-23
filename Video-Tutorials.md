@@ -12,6 +12,8 @@ $ git clone --recursive git@github.com:jarednova/timber.git
 
 Now just activate in your WordPress admin screen
 
+* * * 
+
 ### 2. Including a Twig template and sending data
 [![Installing Timber](http://img.youtube.com/vi/SlMonnwVi5M/0.jpg)](http://www.youtube.com/watch?v=SlMonnwVi5M)
 
@@ -35,7 +37,7 @@ Timber::render('welcome.twig', $context);
 	</div>
 </section>
 ```
-
+* * * 
 ### 3. Connecting Twig to your WordPress Admin
 [![Connecting Timber](http://img.youtube.com/vi/C7HtYkaG2DQ/0.jpg)](http://www.youtube.com/watch?v=C7HtYkaG2DQ)
 
@@ -54,7 +56,7 @@ Timber::render('welcome.twig', $context);
 	</div>
 </section>
 ```
-
+* * * 
 ### 4. Converting HTML to Twig Templates
 [![Connecting HTML Templates](http://img.youtube.com/vi/BxazrNBLK-0/0.jpg)](http://www.youtube.com/watch?v=BxazrNBLK-0)
 
@@ -62,5 +64,11 @@ Timber::render('welcome.twig', $context);
 $context['posts'] = Timber::get_posts();
 Timber::render('home-main.twig', $context);
 ```
+
+```html
+{# home-main.twig #}
+    {% for post in posts %}
+    {% include "tz-post.twig" %}
+{% endfor %}
 
 http://www.youtube.com/watch?v=BxazrNBLK-0
