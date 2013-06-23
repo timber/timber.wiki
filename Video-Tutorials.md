@@ -35,3 +35,6 @@ Timber::render('welcome.twig', $context);
 	</div>
 </section>
 ```
+
+### Connecting Twig to your WordPress Admin
+[![Connecting Timber](http://img.youtube.com/vi/C7HtYkaG2DQ/0.jpg)](http://www.youtube.com/watch?v=C7HtYkaG2DQ)
