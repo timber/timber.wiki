@@ -39,6 +39,22 @@ Timber::render('welcome.twig', $context);
 ### 3. Connecting Twig to your WordPress Admin
 [![Connecting Timber](http://img.youtube.com/vi/C7HtYkaG2DQ/0.jpg)](http://www.youtube.com/watch?v=C7HtYkaG2DQ)
 
+```php
+$context = array();
+$context['welcome'] = Timber::get_post(56);
+Timber::render('welcome.twig', $context);
+```
+
+```html
+<section class="welcome-block">
+	<div class="inner">
+		<h3>{{welcome.post_title}}</h3>
+		<p>{{welcome.get_content}}</p>
+		<p>Follow me on <a href="https://twitter.com/{{welcome.twitter_handle}}" target="_blank">Twitter!</a></p>
+	</div>
+</section>
+```
+
 ### 4. Converting HTML to Twig Templates
 [![Connecting HTML Templates](http://img.youtube.com/vi/BxazrNBLK-0/0.jpg)](http://www.youtube.com/watch?v=BxazrNBLK-0)
 
