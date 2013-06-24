@@ -1,0 +1,74 @@
+I'm in the midst of an install and walk-through on Timber, here are the screncasts thus far:
+
+### 1. Installing Timber
+[![Installing Timber](http://img.youtube.com/vi/_y3VFE1JogQ/0.jpg)](http://www.youtube.com/watch?v=_y3VFE1JogQ)
+
+* In which we install Timber from GitHub, here's the relevant code:
+
+```
+$ cd /my-wordpress-install/wp-content/plugins/
+$ git clone --recursive git@github.com:jarednova/timber.git
+```
+
+Now just activate in your WordPress admin screen
+
+* * * 
+
+### 2. Including a Twig template and sending data
+[![Installing Timber](http://img.youtube.com/vi/SlMonnwVi5M/0.jpg)](http://www.youtube.com/watch?v=SlMonnwVi5M)
+
+In which we use an existing WordPress template and implement a very simple Timber usage.
+
+Here's the relevant code:
+
+```php
+/* index.php */
+$context = array();
+$context['headline'] = 'Welcome to my new Timber Blog!';
+Timber::render('welcome.twig', $context);
+```
+
+```html
+{# welcome.twig #}
+<section class="welcome-block">
+	<div class="inner">
+		<h3>{{headline}}</h3>
+		<p>This will be a superb blog, I will inform you every day</p>
+	</div>
+</section>
+```
+* * * 
+### 3. Connecting Twig to your WordPress Admin
+[![Connecting Timber](http://img.youtube.com/vi/C7HtYkaG2DQ/0.jpg)](http://www.youtube.com/watch?v=C7HtYkaG2DQ)
+
+```php
+$context = array();
+$context['welcome'] = Timber::get_post(56);
+Timber::render('welcome.twig', $context);
+```
+
+```html
+<section class="welcome-block">
+	<div class="inner">
+		<h3>{{welcome.post_title}}</h3>
+		<p>{{welcome.get_content}}</p>
+		<p>Follow me on <a href="https://twitter.com/{{welcome.twitter_handle}}" target="_blank">Twitter!</a></p>
+	</div>
+</section>
+```
+* * * 
+### 4. Converting HTML to Twig Templates
+[![Connecting HTML Templates](http://img.youtube.com/vi/BxazrNBLK-0/0.jpg)](http://www.youtube.com/watch?v=BxazrNBLK-0)
+
+```php
+$context['posts'] = Timber::get_posts();
+Timber::render('home-main.twig', $context);
+```
+
+```html
+{# home-main.twig #}
+    {% for post in posts %}
+    {% include "tz-post.twig" %}
+{% endfor %}
+
+http://www.youtube.com/watch?v=BxazrNBLK-0
