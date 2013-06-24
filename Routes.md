@@ -40,12 +40,12 @@ A `functions.php` where I want to display custom paginated content:
 `$pattern` (required)
 Set a pattern for Timber to match on, by default everything is handled as a string. Any segment that begins with a `:` is handled as a variable, for example:
 
-####### To paginate:
+**To paginate:**
 ```
 page/:pagenum
 ```
 
-####### To edit a user:
+**To edit a user:**
 ```
 my-users/:userid/edit
 ```
