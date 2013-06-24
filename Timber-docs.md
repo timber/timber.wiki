@@ -1,27 +1,47 @@
 ## Timber
+- [Overview](Timber#overview)
+- [Methods](Timber#methods)
 
-### `Timber::get_context();`
-This is going to return an object with a lot of the common things we need across the site. Things like your nav, wp_head and wp_footer you'll want to start with each time (even if you over-write them later). You can do a ```print_r($context);``` to see what's inside or open-up **timber.php** to inspect for yourself.
+### Overview
+This is the granddaddy of objects. It's going to supply the big stuff for the smaller stuff ([Timber Posts](wiki/TimberPost), [TimberImages](wiki/TimberImage), [TimberTerms](wiki/TimberTerm), etc.) to operate.
 
-#### Usage:
+## Methods
+
+### Definitions
+
+- [get_context](Timber#get_context)
+- [get_posts](Timber#get_posts)
+- [get_post](Timber#get_post)
+- [get_sidebar](Timber#get_sidebar)
+- [render](Timber#render)
+
+#### get_context
+###### `Timber::get_context();`
+This is going to return an object with a lot of the common things we need across the site. Things like your nav, wp_head and wp_footer you'll want to start with each time (even if you over-write them later). You can do a ```$context = Timber::get_context; print_r($context);``` to see what's inside or open-up **timber.php** to inspect for yourself.
+
+###### Usage:
 ```php
 $context = Timber::get_context();
 $context['foo'] = 'bar';
+/* for testing: */
+//print_r($context);
 Timber::render('single.twig', $context);
 ```
 
-### `Timber::get_posts($query = false, $class = 'TimberPost');`
+#### get_posts
+
+###### `Timber::get_posts($query = false, $class = 'TimberPost');`
 This is going to be your most-used method. It provides a myriad ways to get posts to use in your php files, you can...
 
-#### Grab posts from the_loop
+###### Grab posts from the_loop
 By not sending any arguments, get_posts will look in the current loop
 ```php
-# home.php #
+/* home.php */
 $context['posts'] = Timber::get_posts();
 Timber::render('home.twig', $context);
 ```
 
-#### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) Array
+###### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) Array
 ```php
 	$args = array(
 		'post_type' => 'post',
@@ -43,13 +63,13 @@ Timber::render('home.twig', $context);
 	$context['posts'] = Timber::get_posts($args);
 ```
 
-#### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) String
+###### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) String
 ```php
 	$args = 'post_type=movies&numberposts=8&orderby=rand';
 	$context['posts'] = Timber::get_posts($args);
 ```
 
-#### Use Post ID numbers
+###### Use Post ID numbers
 ```php
 	$ids = array(14, 123, 234, 421, 811, 6);
 	$context['posts'] = Timber::get_posts($ids);
@@ -89,14 +109,20 @@ This is going to send your `$context` object to a twig file inside your `views/`
 ```
 We're now telling Twig to grab **index.twig** and send it our data object. 
 
-### `Timber::get_sidebar($sidebar_file = 'sidebar.php');`
+#### get_post
+###### Timber::get_post($query, $PostClass = 'TimberPost');
 
-##### Method 1: PHP file
+Works the same as [get_posts](Timber#get_posts) but limited to one post as the return object.
+
+#### get_sidebar
+###### `Timber::get_sidebar($sidebar_file = 'sidebar.php');`
+
+###### Method 1: PHP file
 Let's say you've got the same contents going into your sidebar across the site you would
 * Create a `sidebar.php` file in your theme directory (so `wp-content/themes/mytheme/sidebar.php`)
 
 ```php
-# sidebar.php #
+/* sidebar.php */
 $context = array();
 $context['widget'] = my_function_to_get_widget();
 $context['ad'] = my_function_to_get_an_ad();
@@ -106,7 +132,7 @@ Timber::render('sidebar.twig', $context);
 * Use that php file in your main php file (home.php, single.php, archive.php, etc):
 
 ```php
-# single.php #
+/* single.php */
 $context = Timber::get_context();
 $context['sidebar'] = Timber::get_sidebar('sidebar.php');
 Timber::render('single.twig', $context);
@@ -115,7 +141,7 @@ Timber::render('single.twig', $context);
 * In the final twig file make sure you have spot for your sidebar
 
 ```html
-# single.twig #
+{# single.twig #}
 <aside class="sidebar">
 	{{sidebar}}
 </aside>
@@ -157,3 +183,47 @@ Timber::render('single.twig', $context);
 	{{sidebar}}
 </aside>
 ```
+* * *
+
+#### render
+###### render($twig_file, $data = null, $echo = true);
+
+###### Usage:
+```php
+	$context = Timber::get_context();
+	Timber::render('home.twig', $context);
+```
+
+```php
+	$context = Timber::get_context();
+	$data = some_custom_fuction();
+	$context['databoard'] = Timber::render('inc/dashboard.twig', $data, false);
+```
+
+###### Arguments
+`$twig_file`
+The file inside of your `views` directory (located in your theme) you want to send to. You can of course, send this to subfolders inside of views.
+
+Just to be super-clear:
+```
+/wp-content/themes/mytheme/views/whatever.twig
+```
+
+`$data = null`
+**Array** of data the Twig file can use. The child properties will be available at the top level. For example:
+```php
+$context = Timber::get_context();
+$context['thing'] = 'My Thang';
+Timber::render('test.twig', $context);
+```
+
+```html
+{# test.twig #}
+{{thing}} <!-- will output "My Thang" -->
+{{context}} <!-- will output nothing (throw silent error) -->
+```
+
+`$echo = true`
+You wanna echo this out? or just return it (`$echo = false`)
+
+

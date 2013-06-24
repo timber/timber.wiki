@@ -77,20 +77,21 @@ Timber::render('home-main.twig', $context);
 ### 5. Using Custom Post Types with Twig
 ```html
 {# home-main.twig #}
-    {% for post in posts %}
-    {% include ["tz-"~post.post_type~".twig", "tz-post.twig"] %}
+{% for post in posts %}
+	{# you can send includes an array, in order of precedence #}
+	{% include ["tz-"~post.post_type~".twig", "tz-post.twig"] %}
 {% endfor %}
 ```
 
 ```html
 {# tz-recipe.twig #}
 <article id="post-{{post.ID}}" class="post-{{post.ID}} {{post.post_type}} type-{{post.post_type}} status-publish hentry">
-{% if post.get_thumbnail %}
-<img src="{{post.get_thumbnail.get_url|resize(600, 300)}}" />
-{% endif %}
-<h2>{{post.post_title}}</h2>
-<div class="post-body">
-{{post.get_content}}
-</div>
+	{% if post.get_thumbnail %}
+		<img src="{{post.get_thumbnail.get_url|resize(600, 300)}}" />
+	{% endif %}
+	<h2>{{post.post_title}}</h2>
+	<div class="post-body">
+		{{post.get_content}}
+	</div>
 </article>
 ```
