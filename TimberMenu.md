@@ -1,8 +1,7 @@
-- [Overview](TimberImage#overview)
-- [Initialize](TimberImage#initialize)
-- [Properties](TimberImage#properties)
-- [Methods](TimberImage#methods)
-- [Filters](TimberImage#relevant-filters)
+- [Overview](TimberMenu#overview)
+- [Initialize](TimberMenu#initialize)
+- [Properties](TimberMenu#properties)
+- [Methods](TimberMenu#methods)
 
 ### Overview
 This is used in Timber to represent menus retrived from WordPress using the built-in Menus tool. When working with Timber, it might be represented with something like this: (this is a pretty advanced example, but it gives you a peak into how frakkin' powerful this is).
@@ -28,6 +27,8 @@ class MyTheme extends Timber {
 
 ##### `index.php` (or any file)
 ```php
+/* instead of retrieving the default context for Timber, 
+we're substituting our own which extends it */
 $context = MyTheme::get_context();
 $context['posts'] = Timber::get_posts();
 Timber::render('index.twig', $context);
@@ -58,8 +59,8 @@ You pass it the slug of the menu you want to use.
 ## Methods
 
 ### Definitions
-- [get_items](TimberMenu#get_src)
-- [{item}.get_children](TimberMenu#get_path)
+- [get_items](TimberMenu#get_items)
+- [{item}.get_children](TimberMenu#get_children)
 
 #### get_items
 
