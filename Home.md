@@ -6,6 +6,7 @@
 * **[Video Tutorials](wiki/Video-Tutorials)**
 * [Getting Started](wiki/getting-started)
 * [Add a Sidebar](wiki/sidebar)
+* [Do Custom Routing](wiki/routes)
 
 ### Object Documentation
 * [Timber](wiki/Timber-docs)
