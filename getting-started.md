@@ -6,18 +6,10 @@
 	cd ~/Sites/mywordpress/wp-content/plugins
 
 #### 2) Use git to grab the repo
-	git clone --recursive git@github.com:jarednova/timber.git
-
-This is important! **--recursive** is needed so that the **Twig** submodule is also downloaded. Having trouble with the recursive stuff? Skip to step #4 to download Twig.
+	git clone git@github.com:jarednova/timber.git
 
 #### 3) Don't know git?
-That's cool, you should, but developer lectures are lame. Grab the zip and stick it in the plugins directory (so **timber** lives in the same folder as other plugins you may have). You should also rename it to "timber-framework" or you'll get an incorrect upgrade warning from WordPress.
-
-#### 4) Don't know git? (part 2)
-We'll also need to grab [Twig](https://github.com/fabpot/Twig). Download the zip and replace the Twig folder inside of timber (please note: cAsE sEnSeTiVe). Confirm this file structure:
-	
-	/wp-content/plugins/timber-framework/Twig/composer.json
-	/wp-content/plugins/timber-framework/Twig/lib
+That's cool, you should, but developer lectures are lame. Grab the zip and stick it in the plugins directory (so **timber** lives in the same folder as other plugins you may have). 
 
 ## Use the starter theme
 You can also [[use Timber in an existing theme]].
@@ -33,13 +25,13 @@ You should now have
 
 	/wp-content/themes/timber-starter-theme
 	
-Feel free to rename this to something ... cool
+Feel free to rename this to something better
 
 ### Activate Timber
 It will be in wp-admin/plugins.php
 
 ### Select your theme in WordPress
-Use the **timber-starter-theme** theme from the step above.
+Use the **timber-starter-theme** theme from the step above (or whatever you renamed it).
 
 ## Your first Timber project
 ### Let's start with your single post
