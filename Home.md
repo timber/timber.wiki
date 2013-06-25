@@ -13,6 +13,7 @@
 * [TimberPost](wiki/TimberPost)
 * [TimberImage](wiki/TimberImage)
 * [TimberMenu](wiki/TimberMenu)
+* [TimberUser](wiki/TimberUser)
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
