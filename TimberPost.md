@@ -91,10 +91,12 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 
 ### Definitions
 
+- [get_author](TimberPost#get_author)
 - [get_children](TimberPost#get_children)
 - [get_content](TimberPost#get_content)
 - [get_comments](TimberPost#get_comments)
 - [get_display_date](TimberPost#get_display_date)
+- [get_link](TimberPost#get_link)
 - [get_parent](TimberPost#get_parent)
 - [get_preview](TimberPost#get_preview)
 - [get_terms](TimberPost#get_terms)
@@ -104,6 +106,23 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 - [get_edit_url](TimberPost#get_edit_url)
 
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
+
+#### get_author
+###### `get_author()`
+Gets you info on the author of the post
+
+###### Usage:
+```
+	<h1>{{post.post_title}}</h1>
+	<p class="byline">
+		<a href="{{post.get_author.get_link}}">{{post.get_author.name}}</a>
+	</p>
+```
+
+###### Returns:
+[TimberUser](wiki/TimberUser) object
+
+* * *
 
 #### get_content
 ###### `get_content($length = 0, $page = 0)`
@@ -211,6 +230,20 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 ###### Returns
 **String** (of the date) -- something like "June 20, 2013"
+
+* * *
+
+#### get_link
+
+###### `get_link`
+
+###### Usage
+```
+<h2><a href="{{post.get_link}}">{{post.post_title}}</a></h2>
+```
+
+###### Returns
+**String** relative link to the post (so something like `/13/06/my-blog-post` NOT `http://mywebsite.com/13/06/my-blog-post`).
 
 * * *
 
