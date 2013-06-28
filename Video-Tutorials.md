@@ -74,6 +74,7 @@ Timber::render('home-main.twig', $context);
 * * * 
 
 ### 5. Using Custom Post Types with Twig
+_Todo: Record Screencast showing this_
 ```html
 {# home-main.twig #}
 {% for post in posts %}
@@ -86,7 +87,7 @@ Timber::render('home-main.twig', $context);
 {# tz-recipe.twig #}
 <article id="post-{{post.ID}}" class="post-{{post.ID}} {{post.post_type}} type-{{post.post_type}} status-publish hentry">
 	{% if post.get_thumbnail %}
-		<img src="{{post.get_thumbnail.get_url|resize(600, 300)}}" />
+		<img src="{{post.get_thumbnail.get_src|resize(600, 300)}}" />
 	{% endif %}
 	<h2>{{post.post_title}}</h2>
 	<div class="post-body">
