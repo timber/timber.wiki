@@ -1,6 +1,6 @@
 ## Timber
-- [Overview](#overview)
-- [Methods](#methods)
+- [Overview](Timber-docs/#overview)
+- [Methods](Timber-docs/#methods)
 
 ### Overview
 This is the granddaddy of objects. It's going to supply the big stuff for the smaller stuff ([Timber Posts](wiki/TimberPost), [TimberImages](wiki/TimberImage), [TimberTerms](wiki/TimberTerm), etc.) to operate.
@@ -9,11 +9,11 @@ This is the granddaddy of objects. It's going to supply the big stuff for the sm
 
 ### Definitions
 
-- [get_context](#get_context)
-- [get_posts](#get_posts)
-- [get_post](Timber#get_post)
-- [get_sidebar](Timber#get_sidebar)
-- [render](Timber#render)
+- [get_context](Timber-docs/#get_context)
+- [get_posts](Timber-docs/#get_posts)
+- [get_post](Timber-docs/#get_post)
+- [get_sidebar](Timber-docs/#get_sidebar)
+- [render](Timber-docs/#render)
 
 #### get_context
 ###### `Timber::get_context();`
@@ -225,5 +225,4 @@ Timber::render('test.twig', $context);
 
 `$echo = true`
 You wanna echo this out? or just return it (`$echo = false`)
-
 
