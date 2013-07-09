@@ -112,7 +112,7 @@ We're now telling Twig to grab **index.twig** and send it our data object.
 #### get_post
 ###### Timber::get_post($query, $PostClass = 'TimberPost');
 
-Works the same as [get_posts](Timber#get_posts) but limited to one post as the return object.
+Works the same as [get_posts](Timber-docs#get_posts) but limited to one post as the return object.
 
 #### get_sidebar
 ###### `Timber::get_sidebar($sidebar_file = 'sidebar.php');`
