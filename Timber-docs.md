@@ -9,11 +9,11 @@ This is the granddaddy of objects. It's going to supply the big stuff for the sm
 
 ### Definitions
 
-- [get_context](Timber-docs/#get_context)
-- [get_posts](Timber-docs/#get_posts)
-- [get_post](Timber-docs/#get_post)
-- [get_sidebar](Timber-docs/#get_sidebar)
-- [render](Timber-docs/#render)
+- [get_context](Timber-docs#get_context)
+- [get_posts](Timber-docs#get_posts)
+- [get_post](Timber-docs#get_post)
+- [get_sidebar](Timber-docs#get_sidebar)
+- [render](Timber-docs#render)
 
 #### get_context
 ###### `Timber::get_context();`
