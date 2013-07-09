@@ -1,6 +1,6 @@
 ## Timber
-- [Overview](Timber-docs/#overview)
-- [Methods](Timber-docs/#methods)
+- [Overview](Timber-docs#overview)
+- [Methods](Timber-docs#methods)
 
 ### Overview
 This is the granddaddy of objects. It's going to supply the big stuff for the smaller stuff ([Timber Posts](wiki/TimberPost), [TimberImages](wiki/TimberImage), [TimberTerms](wiki/TimberTerm), etc.) to operate.
