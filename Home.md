@@ -17,3 +17,36 @@
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
+
+### Index
+
+##### Timber
+- [Timber::get_context](wiki/Timber-docs/#get_context)
+Get the starter object to build a template in PHP
+- [Timber::get_posts](wiki/Timber-docs/#get_posts)
+Get an array of [TimberPosts](wiki/TimberPost)
+- [Timber::get_post](wiki/Timber-docs/#get_post)
+Get a WordPress Post as a [TimberPost](wiki/TimberPost)
+- [Timber::get_sidebar](wiki/Timber-docs/#get_sidebar)
+Get a sidebar and display it
+- [Timber::render](wiki/Timber-docs/#render)
+Render out a template into HTML
+
+##### TimberPost
+- [get_author](wiki/TimberPost#get_author)
+Get a [TimberUser](wiki/TimberUser) object of the post's author
+- [get_children](wiki/TimberPost#get_children)
+Get any children of the post as an array of [TimberPosts](wiki/TimberPost)
+- [get_content](wiki/TimberPost#get_content)
+Get the content of the post with shortcodes automatic paragraph breaks processed.
+- [get_comments](wiki/TimberPost#get_comments)
+Get an array of the comments from a post as [TimberComments]
+- [get_display_date](wiki/TimberPost#get_display_date)
+- [get_link](wiki/TimberPost#get_link)
+- [get_parent](wiki/TimberPost#get_parent)
+- [get_preview](wiki/TimberPost#get_preview)
+- [get_terms](wiki/TimberPost#get_terms)
+- [get_thumbnail](wiki/TimberPost#get_thumbnail)
+
+
+
