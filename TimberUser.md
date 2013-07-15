@@ -4,7 +4,7 @@
 - [Methods](TimberUser#methods)
 
 ### Overview
-This is used in Timber to represent users retrived from WordPress. You can call `$my_user = new TimberUser(123);` directly, or access it through the [get_author](TimberPost#get_author) method of [TimberPost](wiki/TimberPost).
+This is used in Timber to represent users retrived from WordPress. You can call `$my_user = new TimberUser(123);` directly, or access it through the [get_author](TimberPost#get_author) method of [TimberPost](TimberPost).
 
 ##### `single.twig`
 
