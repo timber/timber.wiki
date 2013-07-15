@@ -6,14 +6,12 @@ Timber implements Express-style Routing to make it easy for you to do custom pag
 	function add_routes(){
 		Timber::add_route('info/:name', function($params){
 			$query = 'posts_per_page=3&post_type='.$params['name'];
-			query_posts($query);
-			Timber::load_template('archive.php');
+			Timber::load_template('archive.php', $query);
 		});
 
 		Timber::add_route('info/:name/page/:pg', function($params){
 			$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
-			query_posts($query);
-			Timber::load_template('archive.php');
+			Timber::load_template('archive.php', $query);
 		});
 	}
 ```
