@@ -50,8 +50,9 @@ my-users/:userid/edit
 A function that should fire when the pattern matches the request. Callback takes one argument which is an array of the parameters passed in the URL.
 
 So in this example: `'info/:name/page/:pg'`, $params would have data for:
-* $data['name']
-* $data['pg']
+* `$data['name']`
+* `$data['pg']`
+
 ... which you can use in the callback funciton as a part of your query
 
 * * *
