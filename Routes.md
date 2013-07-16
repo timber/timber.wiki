@@ -4,15 +4,15 @@ Timber implements Express-style Routing to make it easy for you to do custom pag
 ```php
 /* functions.php */
 /* this can be called anywhere, don't hook it to init or other actions or it might be called to late */	
-		Timber::add_route('info/:name', function($params){
-			$query = 'posts_per_page=3&post_type='.$params['name'];
-			Timber::load_template('archive.php', $query);
-		});
+	Timber::add_route('blog/:name', function($params){
+		$query = 'posts_per_page=3&post_type='.$params['name'];
+		Timber::load_template('archive.php', $query);
+	});
 
-		Timber::add_route('info/:name/page/:pg', function($params){
-			$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
-			Timber::load_template('archive.php', $query);
-		});
+	Timber::add_route('blog/:name/page/:pg', function($params){
+		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
+		Timber::load_template('archive.php', $query);
+	});
 	
 ```
 
@@ -22,14 +22,13 @@ Timber implements Express-style Routing to make it easy for you to do custom pag
 ###### Usage:
 A `functions.php` where I want to display custom paginated content:
 
-```php
+```
 	Timber::add_route('info/:name/page/:pg', function($params){
 		//make a custom query based on incoming path and run it...
 		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
-		query_posts($query);
-
+		
 		//load up a template which will use that query
-		Timber::load_template('archive.php');
+		Timber::load_template('archive.php', $query);
 	});
 ```
 
@@ -51,4 +50,20 @@ my-users/:userid/edit
 `$callback`
 A function that should fire when the pattern matches the request. Callback takes one argument which is an array of the parameters passed in the URL.
 
+So in this example: `'info/:name/page/:pg'`, $params would have data for:
+* $data['name']
+* $data['pg']
+... which you can use in the callback funciton as a part of your query
+
 * * *
+
+#### load_template
+###### `load_template($php_file, $query = null)`
+
+###### Arguments:
+
+`$php_file` (required)
+A PHP file to load, in my experience this is usually your archive.php or a generic listing page (but don't worry it can be anything!)
+
+`$query`
+The query you want to use, it can accept a string or array just like Timber::get_posts -- use the standard WP_Query syntax
