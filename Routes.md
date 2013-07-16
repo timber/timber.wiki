@@ -1,7 +1,7 @@
 Timber implements Express-style Routing to make it easy for you to do custom pagination and anything else you might dream up. OMG so easy!
 
 #### Some examples
-```php
+```
 /* functions.php */
 /* this can be called anywhere, don't hook it to init or other actions or it might be called to late */	
 	Timber::add_route('blog/:name', function($params){
