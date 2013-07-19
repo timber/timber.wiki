@@ -41,7 +41,7 @@ Find this file:
 
 Brilliant! Open it up.
 
-```html
+```
 {% extends "base.twig" %}
 {% block content %}
 	<div class="content-wrapper">
@@ -55,16 +55,17 @@ Brilliant! Open it up.
 		</article>
 	</div> <!-- /content-wrapper -->
 {% endblock %}
-```	
+```
 
 #### This is the fun part. 
 
-```php	
+```	
 <h1 class="article-h1">{{post.post_title}}</h1>
 ```
 
-This is now how we now call stuff from the WordPress API. Instaed of this familiar face:
-```php	
+This is now how we now call stuff from the WordPress API. Instead of this familiar face:
+
+```	
 <h1 class="article-h1"><?php the_title(); ?></h1>
 ```
 This is how WordPress wants you to interact with its API. Which sucks. Because soon you get things like:
