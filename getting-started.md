@@ -75,13 +75,13 @@ Timber::render('index.twig', $context);
 This is where we are going to handle the logic that powers our index file. Let's go step-by-step
 
 #### Get the starter
-```php
+```
 $context = Timber::get_context();
 ```
 This is going to return an object with a lot of the common things we need across the site. Things like your nav, wp_head and wp_footer you'll want to start with each time (even if you over-write them later). You can do a ```print_r($context);``` to see what's inside or open-up **timber.php** to inspect for yourself
 
 #### Grab your posts
-```php
+```
 $context['posts'] = Timber::get_posts();
 ```
 We're now going to grab the posts that are inside the loop and stick them inside our data object under the **posts** key. 
@@ -89,7 +89,7 @@ We're now going to grab the posts that are inside the loop and stick them inside
 ##### Timber::get_posts() usage
 
 ###### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) array
-```php
+```
 	$args = array(
 		'post_type' => 'post',
 		'tax_query' => array(
@@ -111,20 +111,20 @@ We're now going to grab the posts that are inside the loop and stick them inside
 ```
 
 ##### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) string
-```php
+```
 	$args = 'post_type=movies&numberposts=8&orderby=rand';
 	$context['posts'] = Timber::get_posts($args);
 ```
 
 ##### Use Post ID numbers
-```php
+```
 	$ids = array(14, 123, 234, 421, 811, 6);
 	$context['posts'] = Timber::get_posts($ids);
 ```
 
 #### Render
 
-```php
+```
 Timber::render('index.twig', $context);
 ```
 We're now telling Twig to grab **index.twig** and send it our data object. 
