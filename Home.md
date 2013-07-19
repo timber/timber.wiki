@@ -1,3 +1,5 @@
+<a href="http://imgur.com/gy169Po"><img src="http://i.imgur.com/gy169Po.jpg" title="Hosted by imgur.com"/></a>
+
 ### How to...
 * **[Video Tutorials](wiki/Video-Tutorials)**
 * [Getting Started](wiki/getting-started)
@@ -44,6 +46,5 @@ Get an array of the comments from a post as [TimberComments]
 - [get_preview](wiki/TimberPost#get_preview)
 - [get_terms](wiki/TimberPost#get_terms)
 - [get_thumbnail](wiki/TimberPost#get_thumbnail)
-
 
 
