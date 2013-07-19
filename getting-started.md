@@ -6,8 +6,9 @@
 ## Your first Timber project
 ### Let's start with your single post
 Find this file: (btw if you have no idea what I'm talking about you should go to the [setup article](Getting-Started:-Setup)
-	
+```
 	wp-content/themes/[timber-starter-theme]/views/single.twig
+```
 
 Brilliant! Open it up.
 
@@ -29,21 +30,22 @@ Brilliant! Open it up.
 
 #### This is the fun part. 
 
-```	
+```
 <h1 class="article-h1">{{post.post_title}}</h1>
 ```
 
 This is now how we now call stuff from the WordPress API. Instead of this familiar face:
 
-```	
+```
 <h1 class="article-h1"><?php the_title(); ?></h1>
 ```
 This is how WordPress wants you to interact with its API. Which sucks. Because soon you get things like:
-```php
+
+```
 <h1 class="article-h1"><a href="<?php get_permalink(); ?>"><?php the_title(); ?></a></h1>
 ```
 Okay, not _too_ terrible, but doesn't this (Timber) way look so much nicer:
-```php	
+```
 <h1 class="article-h1"><a href="{{post.permalink}}">{{post.post_title}}</a></h1>
 ```
 
