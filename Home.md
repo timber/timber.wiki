@@ -5,7 +5,7 @@
 * [Do Custom Routing](wiki/routes)
 
 ### Reference Documentation
-* [Twig Docs](http://twig.sensiolabs.org/documentation)
+* [Twig Docs (offsite)](http://twig.sensiolabs.org/documentation)
 * [Timber](wiki/Timber-docs)
 * [TimberPost](wiki/TimberPost)
 * [TimberImage](wiki/TimberImage)
