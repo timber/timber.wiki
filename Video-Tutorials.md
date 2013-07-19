@@ -100,12 +100,38 @@ _Todo: Record Screencast showing this_
 _Todo: Record Screencast showing this_
 
 This is a **really** important concept for DRY. I'll show how to create a base template that can power your site:
+
+##### Create a `base.twig` file:
+
 ```
 {# base.twig #}
 {% include "html-header.twig" %}
 {% block head %}
+	<!-- This is where you'll put template-specific stuff that needs to go in the head tags like custom meta tags, etc. -->
+{% endblock %}
+</head>
+<body class="{{body_class}}">
+{% block content %}
+	<!-- The template's main content will go here. -->
+{% endblock %}
+{% include "footer.twig" %}
+{{wp_footer}}
+</body>
+</html>
+```
 
+##### You can use this in a custom `single.twig` file:
+
+```
+{# single.twig #
+{% extends "base.twig" %}
+{% block head %}
+	<meta property="og:title" value="{{post.title}}" />
 {% endblock %}
 {% block content %}
-
+	<div class="main">
+		<h1>{{post.title}}</h1>
+		<p>{{post.get_content}}</p>
+	</div>
 {% endblock %}
+```
