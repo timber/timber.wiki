@@ -75,16 +75,19 @@ This is how WordPress wants you to interact with its API. Which sucks. Because s
 Okay, not _too_ terrible, but doesn't this (Timber) way look so much nicer:
 ```php	
 <h1 class="article-h1"><a href="{{post.permalink}}">{{post.post_title}}</a></h1>
-```	
+```
+
 It gets better. Let's explain some other concepts.
-```php
+```
 {% extends "base.twig" %}
 ```
-This means that **single.twig** is using **base.twig** as its parent template. That's why you don't see any ```<head>```, ```<header>```, or ```<footer>``` tags, those site-wide (usually) things are all controlled in base.twig. If they're not? no prob, you can make single extend **base-single.twig** or just include _all_ the markup inside of single.twig.
-```php
+
+This means that **single.twig** is using **base.twig** as its parent template. That's why you don't see any `<head>`, `<header>`, or `<footer>` tags, those site-wide (usually) things are all controlled in base.twig. If they're not? no prob, you can make single extend **base-single.twig** or just include _all_ the markup inside of single.twig.
+
+```
 {% block content %} / {% endblock %}
 ```
-If you were to peak into **base.twig** you would see a matching set of ```{% block content %} / {% endblock %}``` tags. **single.twig** is replacing the content of base's ```{% block content %}``` with its own.
+If you were to peak into **base.twig** you would see a matching set of `{% block content %} / {% endblock %}` tags. **single.twig** is replacing the content of base's `{% block content %}` with its own.
 
 Yeah baby!
 
@@ -92,7 +95,7 @@ Yeah baby!
 
 Let's crack open **index.php** and see what's inside:
 
-```php
+```
 $context = Timber::get_context();
 $context['posts'] = Timber::get_posts();
 Timber::render('index.twig', $context);
