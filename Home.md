@@ -2,7 +2,8 @@
 
 ### How to...
 * **[Video Tutorials](wiki/Video-Tutorials)**
-* [Getting Started](wiki/getting-started)
+* [Getting Started Pt. 1: Setup](wiki/Getting-Started:-Setup)
+* [Getting Started Pt. 2: Themeing](wiki/getting-started)
 * [Add a Sidebar](wiki/sidebar)
 * [Do Custom Routing](wiki/routes)
 
@@ -46,5 +47,4 @@ Get an array of the comments from a post as [TimberComments]
 - [get_preview](wiki/TimberPost#get_preview)
 - [get_terms](wiki/TimberPost#get_terms)
 - [get_thumbnail](wiki/TimberPost#get_thumbnail)
-
 
