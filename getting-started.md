@@ -58,9 +58,11 @@ Brilliant! Open it up.
 ```	
 
 #### This is the fun part. 
+
 ```php	
 <h1 class="article-h1">{{post.post_title}}</h1>
 ```
+
 This is now how we now call stuff from the WordPress API. Instaed of this familiar face:
 ```php	
 <h1 class="article-h1"><?php the_title(); ?></h1>
