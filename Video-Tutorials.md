@@ -95,3 +95,17 @@ _Todo: Record Screencast showing this_
 	</div>
 </article>
 ```
+* * * 
+### 6. Extending Templates
+_Todo: Record Screencast showing this_
+
+This is a **really** important concept for DRY. I'll show how to create a base template that can power your site:
+```
+{# base.twig #}
+{% include "html-header.twig" %}
+{% block head %}
+
+{% endblock %}
+{% block content %}
+
+{% endblock %}
