@@ -20,14 +20,14 @@ In which we use an existing WordPress template and implement a very simple Timbe
 
 Here's the relevant code:
 
-```php
+```
 /* index.php */
 $context = array();
 $context['headline'] = 'Welcome to my new Timber Blog!';
 Timber::render('welcome.twig', $context);
 ```
 
-```html
+```
 {# welcome.twig #}
 <section class="welcome-block">
 	<div class="inner">
@@ -40,13 +40,13 @@ Timber::render('welcome.twig', $context);
 ### 3. Connecting Twig to your WordPress Admin
 [![Connecting Timber](http://img.youtube.com/vi/C7HtYkaG2DQ/0.jpg)](http://www.youtube.com/watch?v=C7HtYkaG2DQ)
 
-```php
+```
 $context = array();
 $context['welcome'] = Timber::get_post(56);
 Timber::render('welcome.twig', $context);
 ```
 
-```html
+```
 <section class="welcome-block">
 	<div class="inner">
 		<h3>{{welcome.post_title}}</h3>
@@ -59,12 +59,12 @@ Timber::render('welcome.twig', $context);
 ### 4. Converting HTML to Twig Templates
 [![Connecting HTML Templates](http://img.youtube.com/vi/BxazrNBLK-0/0.jpg)](http://www.youtube.com/watch?v=BxazrNBLK-0)
 
-```php
+```
 $context['posts'] = Timber::get_posts();
 Timber::render('home-main.twig', $context);
 ```
 
-```html
+```
 {# home-main.twig #}
     {% for post in posts %}
     {% include "tz-post.twig" %}
@@ -75,7 +75,7 @@ Timber::render('home-main.twig', $context);
 
 ### 5. Using Custom Post Types with Twig
 _Todo: Record Screencast showing this_
-```html
+```
 {# home-main.twig #}
 {% for post in posts %}
 	{# you can send includes an array, in order of precedence #}
@@ -83,7 +83,7 @@ _Todo: Record Screencast showing this_
 {% endfor %}
 ```
 
-```html
+```
 {# tz-recipe.twig #}
 <article id="post-{{post.ID}}" class="post-{{post.ID}} {{post.post_type}} type-{{post.post_type}} status-publish hentry">
 	{% if post.get_thumbnail %}
