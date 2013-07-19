@@ -2,36 +2,8 @@
 
 ## Download Timber + Twig
 
-#### 1) Navigate to your WordPress plugins directory
-	cd ~/Sites/mywordpress/wp-content/plugins
 
-#### 2) Use git to grab the repo
-	git clone git@github.com:jarednova/timber.git
 
-#### 3) Don't know git?
-That's cool, you should, but developer lectures are lame. Grab the zip and stick it in the plugins directory (so **timber** lives in the same folder as other plugins you may have). 
-
-## Use the starter theme
-You can also [[use Timber in an existing theme]].
-
-#### Navigate to your WordPress themes directory
-Like where twentyeleven and twentytwelve live. Timber will live at the same level.
-
-	/wp-content/themes	/twentyeleven
-						/twentytwelve
-						/timber-starter-theme
-
-You should now have
-
-	/wp-content/themes/timber-starter-theme
-	
-Feel free to rename this to something better
-
-### Activate Timber
-It will be in wp-admin/plugins.php
-
-### Select your theme in WordPress
-Use the **timber-starter-theme** theme from the step above (or whatever you renamed it).
 
 ## Your first Timber project
 ### Let's start with your single post
