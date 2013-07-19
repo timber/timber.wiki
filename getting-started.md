@@ -5,7 +5,7 @@
 
 ## Your first Timber project
 ### Let's start with your single post
-Find this file:
+Find this file: (btw if you have no idea what I'm talking about you should go to the [setup article](Getting-Started:-Setup)
 	
 	wp-content/themes/[timber-starter-theme]/views/single.twig
 
