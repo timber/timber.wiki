@@ -1,8 +1,6 @@
-### Watch the [Getting Started Lesson on YouTube](http://www.youtube.com/watch?v=_y3VFE1JogQ)
-
-## Download Timber + Twig
-
-
+### Other Getting Started Articles
+1. [Setup](Getting-Started:-Setup)
+2. This one.
 
 
 ## Your first Timber project
