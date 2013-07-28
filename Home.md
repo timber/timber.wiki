@@ -6,6 +6,8 @@
 * [Getting Started Pt. 2: Themeing](wiki/getting-started)
 * [Add a Sidebar](wiki/sidebar)
 * [Do Custom Routing](wiki/routes)
+* [Do Stuff with Images](wiki/image-cookbook)
+
 
 ### Reference Documentation
 * [Twig Docs (offsite)](http://twig.sensiolabs.org/documentation)
