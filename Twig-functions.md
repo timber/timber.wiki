@@ -18,9 +18,9 @@ $data['sidebar'] = render_twig('sidebar.html', $sidebar_data, false);
 ```
 This is a good example of when you might want to have the sidebar rendered independently with its own batch of data. It's then returned to the data object so it can be sent to the final template for display. Here's a full example imagining a more complex use-case:
 ```php
-$post = PostMaster::loop_to_post();
+$post = new TimberPost();
 $data['post'] = $post;
-$sidebar_data['events'] = PostMaster::get_posts_info('post_type=events');
+$sidebar_data['events'] = Timber::get_posts('post_type=events');
 $data['sidebar'] = render_twig(array('sidebar-'.$post->post_name.'.html','sidebar.html'), $sidebar_data, false);
 render_twig(array('single-portfolio.html', 'single.html'), $data);
 ```
