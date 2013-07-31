@@ -1,19 +1,19 @@
 ### Getting Started
-* **[Video Tutorials](Video-Tutorials)**
-* [Getting Started Pt. 1: Setup](Getting-Started:-Setup)
-* [Getting Started Pt. 2: Themeing](getting-started)
+* **[[Video Tutorials|Video-Tutorials]]**
+* [[Getting Started Pt. 1: Setup|Getting-Started:-Setup]]
+* [[Getting Started Pt. 2: Themeing|getting-started]]
 
 ### Cookbooks
-* [Do Custom Routing](routes)
-* [Add a Sidebar](sidebar)
-* [Do Stuff with Images](image-cookbook)
+* [[Do Custom Routing|routes]]
+* [[Add a Sidebar|sidebar]]
+* [[Do Stuff with Images|image-cookbook]]
 
 ### Object Reference
 * [[Timber|Timber-docs]]
-* [TimberPost](TimberPost)
-* [TimberImage](TimberImage)
-* [TimberMenu](TimberMenu)
-* [TimberUser](TimberUser)
+* [[TimberPost|TimberPost]]
+* [[TimberImage|TimberImage]]
+* [[TimberMenu|TimberMenu]]
+* [[TimberUser|TimberUser]]
 
 ### Twig
 * [Twig Docs (offsite)](http://twig.sensiolabs.org/documentation)
