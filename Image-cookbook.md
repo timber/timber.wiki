@@ -14,26 +14,28 @@ To use an image in a tag, it's pretty damn easy:
 
 #### Resizing Images
 
-Want to resize an image? Easy!
+Want to resize an image? Easy! Here we're going to use [Twig Filters](http://twig.sensiolabs.org/doc/filters/index.html).
 ```
-<img src="{{post.thumbnail.src|resize(300, 200)" />
+<img src="{{post.thumbnail.src|resize(300, 200)}}" />
 ```
 
 The first parameter is `width` the second is `height` (but it's optional) so if you don't know the height but just want to scale proportionally:
 ```
-<img src="{{post.thumbnail.src|resize(640)" />
+<img src="{{post.thumbnail.src|resize(640)}}" />
 ```
+
+All of these filters are written to specifically interact with WordPress's image API. (So don't worry, no weird TimThumb stuff going on -- this is all using WP's internal image sizing stuff).
 
 #### Letterboxing Images
 Let's say you have an image that you want to contain to a certain size without any cropping. If the proportions don't fit you'll letterbox the extra space. I find this is really useful when getting logos to all appear next to eachother. You can do this with:
 
 ```
-<img src="{{post.thumbnail.src|letterbox(400, 400, '#FFFFFF')" />
+<img src="{{post.thumbnail.src|letterbox(400, 400, '#FFFFFF')}}" />
 ```
 Here `width` and `height` are required. The third argument is the background color in hex format (default is #000000)
 
 #### Converting images
-Let's say your client or editor can be a bit lazy (no!) and use PNGs where only JPGs are really required. I've seen this a lot where people will just upload screenshots that are saved by default as PNGs. No problemo!
+Let's say your client or editor can be a bit lazy (no!) and uses PNGs where only JPGs are really required. I've seen this a lot where people will just upload screenshots that are saved by default as PNGs. No problemo!
 
 ```
 <img src="{{post.thumbnail.src|tojpg}}" />
@@ -45,7 +47,7 @@ You can use this in conjunction with other filters
 <img src="{{post.thumbnail.src|tojpg|resize(300, 300)}}" />
 ```
 
-Filters are exectued from left to right. You'll probably want to convert to JPG before running the resizing, etc. 
+Filters are executed from left to right. You'll probably want to convert to JPG before running the resizing, etc. 
 
 * * * 
 
@@ -63,10 +65,12 @@ $data['post'] = $post;
 Timber::render('single.twig', $data);
 ```
 
+`TimberImage` should be initialized using a WordPress attachment ID#. It can also take URLs and image objects, but that requires extra processing.
+
 You can now use all the above functions to transform your custom images in the same way, the format will be:
 
 ```
-<img src="{{post.hero_image.src|resize(500, 300)" />
+<img src="{{post.hero_image.src|resize(500, 300)}}" />
 ```
 
 ...etc
