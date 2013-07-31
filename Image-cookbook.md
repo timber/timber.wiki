@@ -53,7 +53,7 @@ Filters are executed from left to right. You'll probably want to convert to JPG 
 
 * * * 
 
-#### Using custom images:
+#### Using images in custom fields:
 Let's say you're using a custom field plugin (like the amazing [Advanced Custom Fields](http://www.advancedcustomfields.com/)). You can use the resulting images in your Twig templates very easily. Start in PHP:
 
 ```
