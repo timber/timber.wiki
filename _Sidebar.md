@@ -6,7 +6,7 @@
 ### Cookbooks
 * [[Do Custom Routing|routes]]
 * [[Add a Sidebar|sidebar]]
-* [[Do Stuff with Images|image-cookbook]]
+* [[Do Stuff with Images|Image-cookbook]]
 
 ### Object Reference
 * [[Timber|Timber-docs]]
