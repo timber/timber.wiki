@@ -9,7 +9,7 @@
 * [Do Stuff with Images](image-cookbook)
 
 ### Object Reference
-* [Timber](Timber-docs)
+* [[Timber|Timber-docs]]
 * [TimberPost](TimberPost)
 * [TimberImage](TimberImage)
 * [TimberMenu](TimberMenu)
