@@ -1,4 +1,4 @@
-With Timber, images attached to a post's thumbnail field ("Featured Image" in the admin) will automatically get interpreted as TimberImages. In your templates you can access them via:
+With Timber, images attached to a post's thumbnail field ("Featured Image" in the admin) will automatically get interpreted as [TimberImages](TimberImage). In your templates you can access them via:
 
 ```
 {{post.thumbnail}}
@@ -70,4 +70,3 @@ You can now use all the above functions to transform your custom images in the s
 ```
 
 ...etc
-
