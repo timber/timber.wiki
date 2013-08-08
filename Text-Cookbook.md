@@ -6,6 +6,8 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 {{post|print_a}}
 ```
 
+* * * 
+
 #### Dates
 
 ##### Timber does bylines like a boss:
@@ -23,8 +25,10 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 <footer>
 	<p class="copyright">&copy; {{null|date('Y')}} by {{bloginfo('name')}}</p>
 </footer>
-
 ```
+
+* * * 
+
 #### Standard transforms
 
 ##### Automatically link URLs, email addresses, twitter @s and #s
@@ -57,6 +61,8 @@ Timber-fied template:
 ```
 <p class="entry-meta">{{'twentytwelve_entry_meta'|function}}</p>
 ```
+
+* * * 
 
 ### Debugging
 
