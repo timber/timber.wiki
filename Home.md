@@ -7,6 +7,7 @@
 * [Add a Sidebar](wiki/sidebar)
 * [Do Custom Routing](wiki/routes)
 * [Do Stuff with Images](wiki/image-cookbook)
+* [Do Stuff with Text](wiki/Text-Cookbook)
 
 
 ### Reference Documentation
@@ -49,4 +50,3 @@ Get an array of the comments from a post as [TimberComments]
 - [get_preview](wiki/TimberPost#get_preview)
 - [get_terms](wiki/TimberPost#get_terms)
 - [get_thumbnail](wiki/TimberPost#get_thumbnail)
-
