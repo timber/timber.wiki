@@ -18,10 +18,10 @@ Brilliant! Open it up.
 	<div class="content-wrapper">
 		<article class="post-type-{{post.post_type}}" id="post-{{ID}}">
 			<section class="article-content">
-				<h1 class="article-h1">{{post.post_title}}</h1>
+				<h1 class="article-h1">{{post.title}}</h1>
 				<h2 class="article-h2">{{post.subtitle}}</h2>
 				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.display_date }}</p>
-				{{post.post_content|wpautop|raw}}
+				{{post.content}}
 			</section>
 		</article>
 	</div> <!-- /content-wrapper -->
@@ -31,7 +31,7 @@ Brilliant! Open it up.
 #### This is the fun part. 
 
 ```
-<h1 class="article-h1">{{post.post_title}}</h1>
+<h1 class="article-h1">{{post.title}}</h1>
 ```
 
 This is now how we now call stuff from the WordPress API. Instead of this familiar face:
@@ -46,7 +46,7 @@ This is how WordPress wants you to interact with its API. Which sucks. Because s
 ```
 Okay, not _too_ terrible, but doesn't this (Timber) way look so much nicer:
 ```
-<h1 class="article-h1"><a href="{{post.permalink}}">{{post.post_title}}</a></h1>
+<h1 class="article-h1"><a href="{{post.permalink}}">{{post.title}}</a></h1>
 ```
 
 It gets better. Let's explain some other concepts.
