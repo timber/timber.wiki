@@ -54,7 +54,19 @@ Filters are executed from left to right. You'll probably want to convert to JPG 
 * * * 
 
 #### Using images in custom fields:
-Let's say you're using a custom field plugin (like the amazing [Advanced Custom Fields](http://www.advancedcustomfields.com/)). You can use the resulting images in your Twig templates very easily. Start in PHP:
+Let's say you're using a custom field plugin (like the amazing [Advanced Custom Fields](http://www.advancedcustomfields.com/)). You can use the resulting images in your Twig templates very easily. 
+
+When setting up your custom fields you'll want to save the `image_id` to the field. The image object, url, etc. _will_ work but it's not as fool-proof.
+
+### The quick way (for most situations)
+
+```
+<img src="{{post.get_image('hero_image').src}}" />
+```
+
+### The long way (for some special situations)
+
+This is where we'll start in PHP.
 
 ```
 /* single.php */
@@ -67,7 +79,7 @@ $data['post'] = $post;
 Timber::render('single.twig', $data);
 ```
 
-`TimberImage` should be initialized using a WordPress attachment ID#. It can also take URLs and image objects, but that requires extra processing.
+`TimberImage` should be initialized using a WordPress image ID#. It can also take URLs and image objects, but that requires extra processing.
 
 You can now use all the above functions to transform your custom images in the same way, the format will be:
 
