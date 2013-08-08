@@ -58,13 +58,13 @@ Let's say you're using a custom field plugin (like the amazing [Advanced Custom 
 
 When setting up your custom fields you'll want to save the `image_id` to the field. The image object, url, etc. _will_ work but it's not as fool-proof.
 
-### The quick way (for most situations)
+##### The quick way (for most situations)
 
 ```
 <img src="{{post.get_image('hero_image').src}}" />
 ```
 
-### The long way (for some special situations)
+##### The long way (for some special situations)
 
 This is where we'll start in PHP.
 
