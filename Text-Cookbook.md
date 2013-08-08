@@ -1,0 +1,79 @@
+There's tons of stuff you can do with Twig and Timber filters to make complex transformations easy (and fun!)
+
+If you want to see what's inside your TimberPost object (inside of `single.twig` or alike) you can run a:
+
+```
+{{post|print_a}}
+```
+
+#### Dates
+
+##### Timber does bylines like a boss:
+
+```
+<p class="byline">
+	<span class="name">By {{post.author.name}}</span>
+	<span class="date">{{post.post_date|date('F j, Y')}}</span>
+</p>
+```
+
+##### Nothing is worse than an out-of-date copyright year in the footer. Nothing.
+
+```
+<footer>
+	<p class="copyright">&copy; {{null|date('Y')}} by {{bloginfo('name')}}</p>
+</footer>
+
+```
+#### Standard transforms
+
+##### Automatically link URLs, email addresses, twitter @s and #s
+```
+<p class="tweet">{{post.content|twitterify}}</p>
+```
+
+##### Run WordPress's auto-paragraph filter
+```
+<p class="content">{{post.my_custom_text|wpauotp}}</p>
+```
+
+##### Run WordPress shortcodes over a block of text
+```
+<p class="content">{{post.my_custom_text|shortcodes}}</p>
+```
+
+##### Code samples? Lord knows I've got 'em:
+```
+<div class="code-sample">{{post.code_samples|pretags}}</div>
+```
+
+##### Functions inside of your templates, plugin calls:
+Old template:
+```
+<p class="entry-meta"><?php twentytwelve_entry_meta(); ?></p>
+```
+
+Timber-fied template:
+```
+<p class="entry-meta">{{'twentytwelve_entry_meta'|function}}</p>
+```
+
+### Debugging
+
+##### What properties are inside my object?
+```
+{{post|print_r}}
+```
+
+##### What properties and _methods_ are inside my object?
+```
+{{post|print_a}}
+```
+This outputs both the database stuff (like {{post.post_content}}) and the contents of methods (like {{post.get_thumbnail}})
+
+##### What type of object am I working with?
+```
+{{post|get_class}}
+```
+
+... will output something like `TimberPost` or your custom wrapper object
