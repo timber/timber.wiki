@@ -73,8 +73,10 @@ Timber::render('home-main.twig', $context);
 
 * * * 
 
-### 5. Using Custom Post Types with Twig
-_Todo: Record Screencast showing this_
+### 5. Using Custom Post Types with Timber + Twig
+
+[![Using Custom Post Types with Timber](http://img.youtube.com/vi/19T0MStDLSQ/0.jpg)](http://www.youtube.com/watch?v=19T0MStDLSQ)
+
 ```
 {# home-main.twig #}
 {% for post in posts %}
