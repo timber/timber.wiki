@@ -11,6 +11,7 @@
 * [Do Stuff with Images](wiki/image-cookbook)
 * [Do Stuff with Text](wiki/Text-Cookbook)
 * [Work with Advanced Custom Fields](wiki/ACF-Cookbook)
+* [Work with Other Plugins and WP Functions](wiki/WP-Integration)
 
 ### Reference Documentation
 * [Twig Docs (offsite)](http://twig.sensiolabs.org/documentation)
