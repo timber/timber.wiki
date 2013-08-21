@@ -15,20 +15,51 @@ Now in the corresponding Twig file:
 ```
 {# single.twig #}
 <html>
-<head>
-<!-- Add whatever you need in the head, and then...-->
-{{wp_head}}
-</head>
-<!-- etc... -->
+	<head>
+	<!-- Add whatever you need in the head, and then...-->
+	{{wp_head}}
+	</head>
 
-<footer>
-Copyright &copy; {{"now"|date('Y')}}
-</footer>
-{{wp_footer}}
-</body>
+	<!-- etc... -->
+
+	<footer>
+		Copyright &copy; {{"now"|date('Y')}}
+	</footer>
+	{{wp_footer}}
+	</body>
 </html>
 ```
 
 WordPress will inject whatever output had been loaded into `wp_head()` and `wp_footer()` through these variables.
 
+* * *
+
+### Functions
+But my theme/plugin has some functions I need! Do I really have to re-write all of them?
+
+No.
+
+Let's say you modified twentyeleven and need some of the functions back. Here's the quick-and-dirty way:
+
+```
+<div class="posted-on">{{"twentyeleven_posted_on"|function}}</div>
+```
+
+Oh. That's not so bad. What if there are arguments? Easy:
+
+```
+{# single.twig #}
+<div class="admin-tools">
+	{{'edit_post_link'|function('Edit', '<span class="edit-link">', '</span>')}}
+</div>
+```
+
+Nice! Any gotchas? Unfortuantly yes. While the above example will totally work in a single.twig file it will not in a loop. Why? Single.twig/single.php retain the context of the current post. Thus for a function like `edit_post_link` (which will try to guess the ID# of the post you want to edit, based on the current post in the loop), the same function requires some modification in a file like `archive.twig` or `index.twig`. There, you will need to explicitly set the post ID:
+
+```
+{# index.twig #}
+<div class="admin-tools">
+	{{'edit_post_link'|function('Edit', '<span class="edit-link">', '</span>', post.ID)}}
+</div>
+```
 
