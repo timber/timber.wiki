@@ -16,10 +16,10 @@ register_nav_menus(array(
 
 class MyTheme extends Timber {
 
-	function get_context(){
+	static function get_context(){
 		$context = parent::get_context();
 		$context['header'] = array();
-		$context['header']['nav'] = new TimberMenu('primary');
+		$context['header']['menu'] = new TimberMenu('primary');
 		return $context;
 	}
 }
