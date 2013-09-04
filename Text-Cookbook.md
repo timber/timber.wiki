@@ -62,6 +62,18 @@ Timber-fied template:
 <p class="entry-meta">{{'twentytwelve_entry_meta'|function}}</p>
 ```
 
+##### Functions "with params" inside of your templates, plugin calls:
+Old template:
+```
+<p class="entry-meta"><?php get_the_title('post.ID'); ?></p>
+```
+
+Timber-fied template:
+```
+<p class="entry-meta">{{'get_the_title'|function(post.ID)}}</p>
+```
+
+
 * * * 
 
 ### Debugging
