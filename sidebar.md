@@ -30,6 +30,8 @@ Timber::render('single.twig', $context);
 </aside>
 ```
 
+* * * 
+
 ### Method 2: Twig file
 In this example, you would populate your sidebar from your main PHP file (home.php, single.php, archive.php, etc).
 
@@ -66,6 +68,7 @@ Timber::render('single.twig', $context);
 	{{sidebar}}
 </aside>
 ```
+* * *
 
 ### Method 3: Dyanmic
 This is using WordPress's built-in dyanmic_sidebar tools (which, confusingly, are referred to as "Widgets" in the interface). Since sidebar is already used; I used widgets in the code to describe these:
