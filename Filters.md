@@ -3,6 +3,17 @@
 #### excerpt
 
 #### function
+Runs a function where you need. Really valuable for integrating plugins or existing themes
+
+###### Twig:
+```
+<div class="entry-meta">{{'twenty_ten_entry_meta'|function}}</div>
+```
+
+###### Output
+```
+<div class="entry-meta">Posted on September 6, 2013</div>
+```
 
 #### path
 
@@ -24,8 +35,37 @@ my-awesome-post
 
 #### shortcodes
 
+Runs text through WordPress's shortcodes filter. In this example imagine that you've added a shortcode to a custom field like `[gallery id="123" size="medium"]`
+
+###### Twig:
+```
+<section class="gallery">
+{{post.custom_shortcode_field|shortcodes}}
+</section>
+```
+
+###### Output
+```
+<section class="gallery">
+Here is my gallery <div class="gallery" id="gallery-123"><img src="...." />...</div>
+</section>
+```
+
 #### time_ago
 
+Displays a date in timeago format:
+
+###### Twig:
+
+```
+<p class="entry-meta">Posted: <time>{{post.post_date|time_ago}}</time></p>
+```
+
+###### Output:
+
+```
+<p class="entry-meta">Posted: <time>3 days ago</time></p>
+```
 #### twitterfy
 
 Adds links like a tweet for web links, emails, #tags and @names
@@ -64,7 +104,7 @@ Adds paragraph breaks to new lines
 <div class="body">
 	<p>Sinatra said, "What do you do?"</p>
 	<p>"I'm a plumber," Ellison said.</p>
-	"No, no, he's not," another young man quickly yelled from across the table. "He wrote The Oscar."</p>
+	<p>"No, no, he's not," another young man quickly yelled from across the table. "He wrote The Oscar."</p>
 	<p>"Oh, yeah," Sinatra said, "well I've seen it, and it's a piece of crap."</p>
 </div>
 ```
