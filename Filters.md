@@ -36,7 +36,7 @@ Converts an absolute URL into a relative one
 * * *
 
 ### pretags
-Converts tags like `<span>` into `&lt;span&gt;`, but only inside of <pre> tags. Great for code samples, but will preserve other formatting in the content.
+Converts tags like `<span>` into `&lt;span&gt;`, but only inside of `<pre>` tags. Great for code samples when you need to preserve other formatting in the non-code sample content.
 
 * * *
 
