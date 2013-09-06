@@ -9,6 +9,7 @@
 * [[Do Stuff with Images|Image-cookbook]]
 * [[Do Stuff with Text|Text-Cookbook]]
 * [[Work with Advanced Custom Fields|ACF-Cookbook]]
+* [[Pagination|Pagination]]
 
 ### Object Reference
 * [[Timber|Timber-docs]]

@@ -1,0 +1,34 @@
+Do you like pagination? Stupid question, of course you do. Well, here's how you do it.
+
+This will only work in a php file with an active query (like `archive.php` or `home.php`):
+
+```
+	$context = Timber::get_context();
+	$context['posts'] = Timber::get_posts();
+	$context['pagination'] = Timber::get_pagination();
+	Timber::render('archive.twig', $context);
+```
+
+You can then markup the output like so  (of course, the exact markup is up to YOU):
+
+```
+<div class="tool-pagination">
+	{% if pagination.prev %}
+		<a href="{{pagination.prev.link}}" class="prev {{pagination.prev.link|length ? '' : 'invisible'}}">Prev</a>
+    {% endif %}
+    <ul class="pages">
+        {% for page in pagination.pages %}
+            <li>
+                {% if page.link %}
+                    <a href="{{page.link}}" class="{{page.class}}">{{page.text}}</a>
+                {% else %}
+                    <span class="{{page.class}}">{{page.text}}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    {% if pagination.next %}
+    	<a href="{{pagination.next.link}}" class="next {{pagination.next.link|length ? '' : 'invisible'}}">Next</a>
+    {% endif %}
+</div>
+```
