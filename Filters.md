@@ -90,8 +90,9 @@ Displays a date in timeago format:
 
 ```
 <p class="entry-meta">Posted: <time>3 days ago</time></p>
+```
 
-* * *```
+* * *
 
 ### twitterfy
 
