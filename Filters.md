@@ -1,8 +1,8 @@
 ## General Filters
 
-#### excerpt
+### excerpt
 
-#### function
+### function
 Runs a function where you need. Really valuable for integrating plugins or existing themes
 
 ###### Twig:
@@ -15,11 +15,11 @@ Runs a function where you need. Really valuable for integrating plugins or exist
 <div class="entry-meta">Posted on September 6, 2013</div>
 ```
 
-#### path
+### path
 
-#### pretags
+### pretags
 
-#### sanitize
+### sanitize
 
 Converts Titles like this into `titles-like-this`
 
@@ -33,7 +33,7 @@ Converts Titles like this into `titles-like-this`
 my-awesome-post
 ```
 
-#### shortcodes
+### shortcodes
 
 Runs text through WordPress's shortcodes filter. In this example imagine that you've added a shortcode to a custom field like `[gallery id="123" size="medium"]`
 
@@ -51,7 +51,7 @@ Here is my gallery <div class="gallery" id="gallery-123"><img src="...." />...</
 </section>
 ```
 
-#### time_ago
+### time_ago
 
 Displays a date in timeago format:
 
@@ -66,7 +66,7 @@ Displays a date in timeago format:
 ```
 <p class="entry-meta">Posted: <time>3 days ago</time></p>
 ```
-#### twitterfy
+### twitterfy
 
 Adds links like a tweet for web links, emails, #tags and @names
 
@@ -85,11 +85,11 @@ Adds links like a tweet for web links, emails, #tags and @names
 </article>
 ```
 
-#### twitterify
+### twitterify
 Same thing, slight spelling variation
 
 
-#### wpautop
+### wpautop
 Adds paragraph breaks to new lines
 
 ###### Twig:
