@@ -17,6 +17,7 @@
 * [[TimberImage|TimberImage]]
 * [[TimberMenu|TimberMenu]]
 * [[TimberUser|TimberUser]]
+* [[Timber Filters|Filters]]
 
 ### Twig
 * [Twig Docs (offsite)](http://twig.sensiolabs.org/documentation)
