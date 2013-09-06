@@ -63,3 +63,22 @@ Nice! Any gotchas? Unfortuantly yes. While the above example will totally work i
 </div>
 ```
 
+* * *
+### Widgets! Everyone loves widgets!
+
+Of course they do...
+
+```
+$data['footer_widgets'] = Timber::get_widgets('footer_widgets');
+```
+
+...where 'footer_widgets' is the registered name of the widgets you want to get(in twentythirteen these are called `sidebar-1` and `sidebar-2` )
+
+Then use it in your template:
+
+```
+{# base.twig #}
+<footer>
+	{{footer_widgets}}
+</footer>
+```
