@@ -20,9 +20,9 @@ You can then markup the output like so  (of course, the exact markup is up to YO
         {% for page in pagination.pages %}
             <li>
                 {% if page.link %}
-                    <a href="{{page.link}}" class="{{page.class}}">{{page.text}}</a>
+                    <a href="{{page.link}}" class="{{page.class}}">{{page.title}}</a>
                 {% else %}
-                    <span class="{{page.class}}">{{page.text}}</span>
+                    <span class="{{page.class}}">{{page.title}}</span>
                 {% endif %}
             </li>
         {% endfor %}
