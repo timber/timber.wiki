@@ -1,6 +1,19 @@
 ## General Filters
 
 ### excerpt
+When you need to trim text to a desired length (in words)
+
+###### Twig:
+```
+<p class="intro">{{post.post_content|exceprt(30)}}...</p>
+```
+
+###### Output:
+```
+<p class="intro">Steve-O was born in London, England. His mother, Donna Gay (née Wauthier), was Canadian, and his father, Richard Glover, was American. His paternal grandfather was English and his maternal step-grandfather ...</p>
+```
+
+* * *
 
 ### function
 Runs a function where you need. Really valuable for integrating plugins or existing themes
@@ -15,9 +28,17 @@ Runs a function where you need. Really valuable for integrating plugins or exist
 <div class="entry-meta">Posted on September 6, 2013</div>
 ```
 
+* * *
+
 ### path
+Converts an absolute URL into a relative one
+
+* * *
 
 ### pretags
+Converts tags like `<span>` into `&lt;span&gt;`, but only inside of <pre> tags. Great for code samples, but will preserve other formatting in the content.
+
+* * *
 
 ### sanitize
 
@@ -32,6 +53,8 @@ Converts Titles like this into `titles-like-this`
 ```
 my-awesome-post
 ```
+
+* * *
 
 ### shortcodes
 
@@ -51,6 +74,8 @@ Here is my gallery <div class="gallery" id="gallery-123"><img src="...." />...</
 </section>
 ```
 
+* * *
+
 ### time_ago
 
 Displays a date in timeago format:
@@ -65,7 +90,9 @@ Displays a date in timeago format:
 
 ```
 <p class="entry-meta">Posted: <time>3 days ago</time></p>
-```
+
+* * *```
+
 ### twitterfy
 
 Adds links like a tweet for web links, emails, #tags and @names
@@ -88,6 +115,8 @@ Adds links like a tweet for web links, emails, #tags and @names
 ### twitterify
 Same thing, slight spelling variation
 
+
+* * *
 
 ### wpautop
 Adds paragraph breaks to new lines
