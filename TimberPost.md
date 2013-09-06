@@ -97,6 +97,7 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 - [get_comments](TimberPost#get_comments)
 - [get_display_date](TimberPost#get_display_date)
 - [get_link](TimberPost#get_link)
+- [get_permalink](TimberPost#get_permalink)
 - [get_parent](TimberPost#get_parent)
 - [get_preview](TimberPost#get_preview)
 - [get_terms](TimberPost#get_terms)

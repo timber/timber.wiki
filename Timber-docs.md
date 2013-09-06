@@ -17,7 +17,7 @@ This is the granddaddy of objects. It's going to supply the big stuff for the sm
 
 #### get_context
 ###### `Timber::get_context();`
-This is going to return an object with a lot of the common things we need across the site. Things like your nav, wp_head and wp_footer you'll want to start with each time (even if you over-write them later). You can do a ```$context = Timber::get_context; print_r($context);``` to see what's inside or open-up **timber.php** to inspect for yourself.
+This is going to return an object with a lot of the common things we need across the site. Things like your nav, wp_head and wp_footer you'll want to start with each time (even if you over-write them later). You can do a ```$context = Timber::get_context(); print_r($context);``` to see what's inside or open-up **timber.php** to inspect for yourself.
 
 ###### Usage:
 ```php
