@@ -42,7 +42,7 @@ No.
 Let's say you modified twentyeleven and need some of the functions back. Here's the quick-and-dirty way:
 
 ```
-<div class="posted-on">{{"twentyeleven_posted_on"|function}}</div>
+<div class="posted-on">{{function("twentyeleven_posted_on")}}</div>
 ```
 
 Oh. That's not so bad. What if there are arguments? Easy:
@@ -50,7 +50,7 @@ Oh. That's not so bad. What if there are arguments? Easy:
 ```
 {# single.twig #}
 <div class="admin-tools">
-	{{'edit_post_link'|function('Edit', '<span class="edit-link">', '</span>')}}
+	{{function('edit_post_link', 'Edit', '<span class="edit-link">', '</span>')}}
 </div>
 ```
 
@@ -59,11 +59,29 @@ Nice! Any gotchas? Unfortuantly yes. While the above example will totally work i
 ```
 {# index.twig #}
 <div class="admin-tools">
-	{{'edit_post_link'|function('Edit', '<span class="edit-link">', '</span>', post.ID)}}
+	{{function('edit_post_link', 'Edit', '<span class="edit-link">', '</span>', post.ID)}}
 </div>
 ```
 
+You can also use `fn('my_function')` as an alias.
+
+### Actions
+
+```
+{% do action('my_action') %}
+{% do action('my_action',param1,param2,...) %}
+```
+The `do` tag works just like `{{` but it will prevent any output.
+
+### Filters
+
+```
+{{ post.content|apply_filters('my_filter') }}
+{{ "my custom string"|apply_filters('my_filter',param1,param2,...) }}
+```
+
 * * *
+
 ### Widgets! Everyone loves widgets!
 
 Of course they do...
@@ -82,3 +100,5 @@ Then use it in your template:
 	{{footer_widgets}}
 </footer>
 ```
+
+
