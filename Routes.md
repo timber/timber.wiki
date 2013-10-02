@@ -53,7 +53,7 @@ So in this example: `'info/:name/page/:pg'`, $params would have data for:
 * `$data['name']`
 * `$data['pg']`
 
-... which you can use in the callback funciton as a part of your query
+... which you can use in the callback function as a part of your query
 
 * * *
 
