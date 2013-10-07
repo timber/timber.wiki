@@ -60,7 +60,7 @@ comment_count  		// number of comments
 {{custom_field}}	// whatever custom field you've added (in the post_meta table)
 ```
 
-You notice that last one? Because Timber loves you it also adds any custom fields in finds in the post meta table. So if I'm making a Cooking blog and I have `prep_time` set as a custom field, I can retrive it in my template like so:
+You notice that last one? Because Timber loves you, it also adds any custom fields in finds in the post meta table. So if I'm making a Cooking blog and I have `prep_time` set as a custom field, I can retrive it in my template like so:
 
 ##### `single.twig`
 ```
