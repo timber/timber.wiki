@@ -38,7 +38,7 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 
 ##### Run WordPress's auto-paragraph filter
 ```
-<p class="content">{{post.my_custom_text|wpauotp}}</p>
+<p class="content">{{post.my_custom_text|wpautop}}</p>
 ```
 
 ##### Run WordPress shortcodes over a block of text
