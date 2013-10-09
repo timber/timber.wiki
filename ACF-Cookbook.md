@@ -36,27 +36,16 @@ You can now use all the above functions to transform your custom images in the s
 
 ### Repeater field
 
-In order to grab a repeater field, you'll need to run it through PHP (for now).
+You can access repeater fields right in twig files now:
 
-```
-/* single.php */
-$post = new TimberPost();
-$post->my_repeater = get_field('my_repeater', $post->ID);
-$data = Timber::get_context();
-$data['post'] = $post;
-Timber::render('single.twig', $data);
-```
-
-And then you can use it in a loop:
-
-```
 {# single.twig #}
 <h2>{{post.title}}</h2>
 <div class="my-list">
-	{% for item in post.my_repeater %}
+	{% for item in post.get_field('my_repeater') %}
 		<div class="item">
 			<h4>{{item.name}}</h4>
-			<h4>{{item.info}}</h4>
+			<h6>{{item.info}}</h6>
+			<img src="{{TimberImage(item.picture).src}}" />    
 		</div>
 	{% endfor %}
 </div>
