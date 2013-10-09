@@ -6,7 +6,7 @@ You can use the resulting images from an image field in your Twig templates. Whe
 ##### The quick way (for most situations)
 
 ```
-<img src="{{post.get_image('hero_image').src}}" />
+<img src="{{TimberImage(post.get_field('hero_image')).src}}" />
 ```
 
 ##### The long way (for some special situations)
@@ -37,7 +37,7 @@ You can now use all the above functions to transform your custom images in the s
 ### Repeater field
 
 You can access repeater fields right in twig files now:
-
+```
 {# single.twig #}
 <h2>{{post.title}}</h2>
 <div class="my-list">
