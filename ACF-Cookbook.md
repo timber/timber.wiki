@@ -1,4 +1,4 @@
-Timber is designed to play nicely with (the amazing [Advanced Custom Fields](http://www.advancedcustomfields.com/)). It's not a requirement of course. But it's sorta like, come on! ya know?
+Timber is designed to play nicely with (the amazing) [Advanced Custom Fields](http://www.advancedcustomfields.com/). It's not a requirement, of course.
 
 ### Image field type:
 You can use the resulting images from an image field in your Twig templates. When setting up your custom fields you'll want to save the `image_id` to the field. The image object, url, etc. _will_ work but it's not as fool-proof.
