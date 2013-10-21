@@ -33,7 +33,7 @@ Timber::render('index.twig', $context);
 <nav>
 	<ul class="main-nav">
 		{% for item in menu.get_items %}
-            <li class="nav-main-item {{item.class}}"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
+            <li class="nav-main-item {{item.class}} {{item.current ? 'custom-current-item-class'}}"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
             {% if item.get_children %}
             	<ul class="nav-drop">
                 {% for child in item.get_children %}
