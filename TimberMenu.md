@@ -4,32 +4,26 @@
 - [Methods](TimberMenu#methods)
 
 ### Overview
-This is used in Timber to represent menus retrived from WordPress using the built-in Menus tool. When working with Timber, it might be represented with something like this: (this is a pretty advanced example, but it gives you a peak into how frakkin' powerful this is).
+This is used in Timber to represent menus retrived from WordPress using the built-in Menus tool. When working with Timber, it might be represented with something like this:
 
 ##### `functions.php`
 
 ```php
-register_nav_menus(array(
-				'primary' => 'Primary Navigation',
-				'site-tools' => 'Site Tools'
-			));
 
-class MyTheme extends Timber {
-
-	static function get_context(){
-		$context = parent::get_context();
-		$context['header'] = array();
-		$context['header']['menu'] = new TimberMenu('primary');
-		return $context;
-	}
+add_filter('timber_context', 'add_to_context');
+function add_to_context($data){
+	/* this is where you can add your own data to Timber's context object */
+	$data['qux'] = 'I am a value set in your functions.php file';
+	$data['menu'] = new TimberMenu();
+	return $data;
 }
 ```
 
 ##### `index.php` (or any file)
 ```php
-/* instead of retrieving the default context for Timber, 
-we're substituting our own which extends it */
-$context = MyTheme::get_context();
+/* Since you want a menu on every page, I added it to the universal Timber context
+via the functions.php file. But you could do it in each PHP file if you find that too confusing */
+$context = Timber::get_context();
 $context['posts'] = Timber::get_posts();
 Timber::render('index.twig', $context);
 ```
@@ -38,8 +32,8 @@ Timber::render('index.twig', $context);
 ```html
 <nav>
 	<ul class="main-nav">
-		{% for item in header.menu.get_items %}
-            <li class="nav-main-item"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
+		{% for item in menu.get_items %}
+            <li class="nav-main-item {{item.class}}"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
             {% if item.get_children %}
             	<ul class="nav-drop">
                 {% for child in item.get_children %}
@@ -53,8 +47,17 @@ Timber::render('index.twig', $context);
 ```
 
 ## Initialize
-#### new TimberMenu('site-tools');
+###### `new TimberMenu('site-tools');`
 You pass it the slug of the menu you want to use.
+
+###### `new TimberMenu(3);`
+... or the ID number of the menu
+
+###### `new TimberMenu("Primary Navigation");`
+... or the proper name from the admin
+
+###### `new TimberMenu('primary');`
+... or the slug of the registered location
 
 ## Methods
 
@@ -68,7 +71,7 @@ You pass it the slug of the menu you want to use.
 ```html
 <ul class="main-nav">
 {% for item in main_nav.get_items %}
-    <li class="nav-main-item"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a> 
+    <li class="nav-main-item"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
 {% endfor %}
 </ul>
 ```
