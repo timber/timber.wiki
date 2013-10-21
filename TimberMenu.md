@@ -28,7 +28,7 @@ $context['posts'] = Timber::get_posts();
 Timber::render('index.twig', $context);
 ```
 
-##### 'index.twig'
+##### `index.twig` (or maybe inside a common file like `base.twig` or `header.twig`)
 ```html
 <nav>
 	<ul class="main-nav">
