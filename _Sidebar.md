@@ -10,7 +10,7 @@
 * [[Do Stuff with Text|Text-Cookbook]]
 * [[Work with Advanced Custom Fields|ACF-Cookbook]]
 * [[Pagination|Pagination]]
-* [[Menus|Menus]]
+* [[Menus|TimberMenu]]
 * [[Integrating with WordPress|WP-Integration]]
 
 ### Object Reference

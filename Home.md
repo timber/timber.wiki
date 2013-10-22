@@ -1,25 +1,112 @@
 <a href="http://imgur.com/gy169Po"><img src="http://i.imgur.com/gy169Po.jpg" title="Hosted by imgur.com"/></a>
 
-### How to...
-* **[Video Tutorials](wiki/Video-Tutorials)**
-* [Getting Started Pt. 1: Setup](wiki/Getting-Started:-Setup)
-* [Getting Started Pt. 2: Themeing](wiki/getting-started)
+## PHP file basics
+Before sending data to the `.twig` file (where the fun happens), you need to setup the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.)
 
-### Cookbooks
-* [Add a Sidebar](wiki/sidebar)
-* [Do Custom Routing](wiki/routes)
-* [Do Stuff with Images](wiki/image-cookbook)
-* [Do Stuff with Text](wiki/Text-Cookbook)
-* [Work with Advanced Custom Fields](wiki/ACF-Cookbook)
-* [Work with Other Plugins and WP Functions](wiki/WP-Integration)
+```php
+	$data = Timber::get_context();
+	$data['posts'] = Timber::get_posts();
+	$data['foo'] = 'bar';
+	Timber::render('index.twig', $data);
+```
 
-### Reference Documentation
-* [Twig Docs (offsite)](http://twig.sensiolabs.org/documentation)
-* [Timber](wiki/Timber-docs)
-* [TimberPost](wiki/TimberPost)
-* [TimberImage](wiki/TimberImage)
-* [TimberMenu](wiki/TimberMenu)
-* [TimberUser](wiki/TimberUser)
+## Twig Basics
+This is where the good stuff happens.
+
+### Echo/print arbitrary variables
+
+**Normal**
+```php
+	<?php echo $foo ?>
+```
+
+**Twig**
+```php
+	{{ foo }}
+```
+
+### Echo/print properties/methods of a WordPres Post
+
+**Normal**
+```php
+	<?php the_title() ?>
+```
+
+**Twig**
+```html
+	{{ post.title }}
+```
+
+### If statement
+
+**Normal**
+```php
+	<?php if( has_post_thumbnail() ) : ?>
+	    <?php the_post_thumbnail() ?>
+	<?php else: ?>
+	    <img src="<?php bloginfo( 'stylesheet_directory' ) ?>/images/thumbnail-default.jpg" />
+	<?php endif; ?>
+```
+
+**Twig**
+```html
+
+{% if post.thumbnail %}
+	<img src="{{post.thumbnail.src | default(bloginfo('stylesheet_directory')~'/images/thumbnail-default.jpg')" />
+{% endif %}
+
+```
+
+
+### WordPress loop
+**Normal**
+```php
+
+<ul>
+	<?php $query = new WP_Query( array( 'post_type' => 'post' ) ); ?>
+	<?php if ( $query->have_posts() ) : ?>
+	        <?php while ( $query->have_posts() ) : $query->the_post(); ?>
+	        <li><a href="<?php the_permalink() ?>"> <?php the_title() ?> </a></li>
+	        <?php endwhile; ?>
+	<?php else : ?>
+	        <li><?php _e( 'Sorry, no posts matched your criteria.' ) ?></li>
+	<?php endif; wp_reset_postdata(); ?>
+</ul>
+```
+
+**Twig.** WordPress specific snippet
+```php
+<ul>
+	{% for post in posts %}
+		<li><a href="{{ post.permalink }}">{{ post.title }}</a></li>
+	{% endfor %}
+	{% if !posts|length %}
+		<li>Sorry, no posts matched your criteria</li>
+	{% endif% }
+</ul>
+```
+
+### Including files
+
+```html
+{% include 'my-map.twig' %}
+```
+
+If you need to include via a function (like `wp_head` or `wp_footer`):
+
+```html
+{{function('wp_footer')}}
+```
+
+## Documentation
+
+Check out the complete [Twig Documentation](http://three.laravel.com/docs/views/templating) for more examples.
+
+
+## Contributing
+
+Pull requests are highly appreciated. Feel free to report a bug, typo, enhancement or a feature you want to add to the plugin.
+
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
@@ -38,19 +125,3 @@ Get a WordPress Post as a [TimberPost](wiki/TimberPost)
 Get a sidebar and display it
 - [Timber::render](wiki/Timber-docs/#render)
 Render out a template into HTML
-
-##### TimberPost
-- [get_author](wiki/TimberPost#get_author)
-Get a [TimberUser](wiki/TimberUser) object of the post's author
-- [get_children](wiki/TimberPost#get_children)
-Get any children of the post as an array of [TimberPosts](wiki/TimberPost)
-- [get_content](wiki/TimberPost#get_content)
-Get the content of the post with shortcodes automatic paragraph breaks processed.
-- [get_comments](wiki/TimberPost#get_comments)
-Get an array of the comments from a post as [TimberComments]
-- [get_display_date](wiki/TimberPost#get_display_date)
-- [get_link](wiki/TimberPost#get_link)
-- [get_parent](wiki/TimberPost#get_parent)
-- [get_preview](wiki/TimberPost#get_preview)
-- [get_terms](wiki/TimberPost#get_terms)
-- [get_thumbnail](wiki/TimberPost#get_thumbnail)

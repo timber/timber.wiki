@@ -1,7 +1,7 @@
 With Timber, images attached to a post's thumbnail field ("Featured Image" in the admin) will automatically get interpreted as [TimberImages](TimberImage). In your templates you can access them via `{{post.thumbnail}}`. If you want to see what's inside the TimberImage object you can run a...
 
 ```
-{{post.thumbnail|print_a}}
+{{post.thumbnail|print_r}}
 ```
 
 ...inside one of your Twig templates.

@@ -3,7 +3,7 @@ There's tons of stuff you can do with Twig and Timber filters to make complex tr
 If you want to see what's inside your TimberPost object (inside of `single.twig` or alike) you can run a:
 
 ```
-{{post|print_a}}
+{{post|print_r}}
 ```
 
 * * * 
@@ -74,7 +74,7 @@ Timber-fied template:
 ```
 
 
-* * * 
+* * *
 
 ### Debugging
 
@@ -84,6 +84,8 @@ Timber-fied template:
 ```
 
 ##### What properties and _methods_ are inside my object?
+
+Warning: Experimental!
 ```
 {{post|print_a}}
 ```
