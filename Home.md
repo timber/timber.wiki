@@ -3,7 +3,7 @@
 ## PHP file basics
 Before sending data to the `.twig` file (where the fun happens), you need to setup the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.)
 
-```
+```php
 	$data = Timber::get_context();
 	$data['posts'] = Timber::get_posts();
 	$data['foo'] = 'bar';
@@ -21,7 +21,7 @@ This is where the good stuff happens.
 ```
 
 **Twig**
-```php
+```html
 	{{ foo }}
 ```
 
