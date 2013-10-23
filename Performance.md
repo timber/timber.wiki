@@ -1,0 +1,61 @@
+# Performance
+
+
+### Top-Level Caching
+
+When rendering, use the `$expires` argument in `Timber::render`. For example:
+
+```php
+$data['posts'] = Timber::get_posts();
+Timber::render('index.twig', $data, 600);
+```
+
+Timber will cache the template for 10 minutes (600 / 60 = 10). But here's the cool part. Timber hashes the fields in the view context. This means that as soon as the data changes, the cache is automatically invalidated (yay!).
+
+Full Parameters:
+
+```php
+Timber::render(
+    $filenames,
+    $data,
+    $expires, /** Default: false. False disables cache altogether. When passed an array, the first value is used for non-logged in visitors, the second for users **/
+    $cache_mode /** Any of the cache mode constants defined in TimberLoader **/
+);
+```
+
+The cache modes are:
+
+```
+TimberLoader::CACHE_NONE /** Disable caching **/
+TimberLoader::CACHE_OBJECT /** WP Object Cache **/
+TimberLoader::CACHE_TRANSIENT  /** Transients **/
+TimberLoader::CACHE_SITE_TRANSIENT /** Network wide transients **/
+TimberLoader::CACHE_USE_DEFAULT /** Use whatever caching mechanism is set as the default for TimberLoader, the default is transient **/
+```
+
+This method is very effective, but crude - the whole template is cached. So if you have any context dependent sub-views (eg. current user), this mode won't do.
+
+###  Template based caching
+
+This method implements the Twig Cache Extension. It adds the cache tag, for use in templates. Best shown by example:
+
+```
+{% cache 'index/content' posts %}
+    {% for post in posts %}
+        {% include ['tease-'~post.post_type~'.twig', 'tease.twig'] %}
+    {% endfor %}
+{% endcache %}
+```
+
+The mechanism behind it is the same as with render - the cache key is determined based on a hash of the object/array passed in (in the above example posts).
+
+The cache method used is always the default mode, set using the bespoke filter (by default, transient cache).
+
+This method allows for very fine-grained control over what parts of templates are being cached and which are not. When applied on resource-intensive sections, the performance difference is huge.
+
+### Extra: TimberKeyGeneratorInterface
+
+Instead of hashing a whole object, you can specify the cache key in the object itself. If the object implements TimberKeyGeneratorInterface, it can pass a unique key through the method get_cache_key. That way a class can for example simply pass last_updated as the unique key.
+If arrays contain the key _cache_key, that one is used as cache key.
+
+This may save yet another few processor cycles.

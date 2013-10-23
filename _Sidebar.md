@@ -12,6 +12,7 @@
 * [[Pagination|Pagination]]
 * [[Menus|TimberMenu]]
 * [[Integrating with WordPress|WP-Integration]]
+* [[Peformance & Caching|Performance]]
 
 ### Object Reference
 * [[Timber|Timber-docs]]
