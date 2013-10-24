@@ -186,7 +186,7 @@ Timber::render('single.twig', $context);
 * * *
 
 #### render
-###### render($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader);
+###### render($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader::CACHE_USE_DEFAULT);
 
 ###### Usage:
 ```php
