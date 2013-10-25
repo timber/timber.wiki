@@ -59,6 +59,9 @@ You pass it the slug of the menu you want to use.
 ###### `new TimberMenu('primary');`
 ... or the slug of the registered location
 
+###### `new TimberMenu();`
+... or pass _nothing_. This is good if you have only one menu; Timber will just grab what you got.
+
 ## Methods
 
 ### Definitions
