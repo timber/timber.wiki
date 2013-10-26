@@ -5,6 +5,7 @@ Here's some stuff you can do with terms in Timber
 Inside of your `.php` file, you can fetch terms with:
 
 ```
+<?php
 	$context['categories'] = Timber::get_terms('category');
 	Timber::render('index.twig', $context);
 ```
@@ -28,6 +29,7 @@ Then inside your `.twig` file, you can loop through these just like an array of 
 To add arguments using the properties available to WordPress core's [get_terms](http://codex.wordpress.org/Function_Reference/get_terms) function, send them as the 2nd argument. In this example we're going to display categories heiraricaly, so we only want the terms with '0' as the parent.
 
 ```
+<?php
 	$context['categories'] = Timber::get_terms('category', array('parent' => 0));
 	Timber::render('index.twig', $context);
 ```
