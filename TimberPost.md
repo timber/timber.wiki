@@ -20,7 +20,7 @@ Timber::render('single.twig', $context);
 <article>
 	<h1 class="headline">{{post.post_title}}</h1>
 	<div class="body">
-		{{post.get_content}}
+		{{post.content}}
 	</div>
 </article>
 ```
@@ -80,43 +80,43 @@ This is where the fun starts. You notice in this example from earlier:
 <article>
 	<h1 class="headline">{{post.post_title}}</h1>
 	<div class="body">
-		{{post.get_content}}
+		{{post.content}}
 	</div>
 </article>
 ```
 
-... when it came to the body of the post, I didn't use `{{post.post_content}}`. Why? The properties allow you access data **exactly as WordPress stores it**. So why not? Because you're probably used to a post's content coming over with `<p>` tags automatically added, shortcodes processed, etc. (via `the_content()` in php). To make this happen we need WordPress to run a method to actually make all of those things HTML-friendly. Thus, we use `{{post.get_content}}` to trigger this process. 
+... when it came to the body of the post, I didn't use `{{post.post_content}}`. Why? The properties allow you access data **exactly as WordPress stores it**. So why not? Because you're probably used to a post's content coming over with `<p>` tags automatically added, shortcodes processed, etc. (via `the_content()` in php). To make this happen we need WordPress to run a method to actually make all of those things HTML-friendly. Thus, we use `{{post.content}}` to trigger this process. 
 
 Here's the list of the (built-in) methods you can run on a TimberPost
 
 ### Definitions
 
-- [get_author](TimberPost#get_author)
-- [get_children](TimberPost#get_children)
-- [get_content](TimberPost#get_content)
-- [get_comments](TimberPost#get_comments)
-- [get_display_date](TimberPost#get_display_date)
-- [get_link](TimberPost#get_link)
-- [get_permalink](TimberPost#get_permalink)
-- [get_parent](TimberPost#get_parent)
-- [get_preview](TimberPost#get_preview)
-- [get_terms](TimberPost#get_terms)
-- [get_thumbnail](TimberPost#get_thumbnail)
+- [author](TimberPost#author)
+- [children](TimberPost#children)
+- [content](TimberPost#content)
+- [comments](TimberPost#comments)
+- [display_date](TimberPost#display_date)
+- [link](TimberPost#link)
+- [permalink](TimberPost#permalink)
+- [parent](TimberPost#parent)
+- [preview](TimberPost#preview)
+- [terms](TimberPost#terms)
+- [thumbnail](TimberPost#thumbnail)
 
 - [can_edit](TimberPost#can_edit)
-- [get_edit_url](TimberPost#get_edit_url)
+- [edit_url](TimberPost#edit_url)
 
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
-#### get_author
-###### `get_author()`
+#### author
+###### `author()`
 Gets you info on the author of the post
 
 ###### Usage:
 ```
 	<h1>{{post.post_title}}</h1>
 	<p class="byline">
-		<a href="{{post.get_author.get_link}}">{{post.get_author.name}}</a>
+		<a href="{{post.author.link}}">{{post.author.name}}</a>
 	</p>
 ```
 
@@ -125,16 +125,16 @@ Gets you info on the author of the post
 
 * * *
 
-#### get_content
-###### `get_content($length = 0, $page = 0)`
+#### content
+###### `content($length = 0, $page = 0)`
 The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop). 
 
 ###### Usage:
 A `single.twig` where I want to display all text from the first page of content:
 
 ```
-	<h1>{{post.post_title}}</h1>
-	<div>{{post.get_content(0, 1)}}</div>
+	<h1>{{post.title}}</h1>
+	<div>{{post.content(0, 1)}}</div>
 ```
 
 ###### Arguments:
@@ -147,17 +147,17 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 
 * * *
 
-#### get_children
-###### `get_children($post_type = 'any', $ChildPostClass = 'TimberPost');`
+#### children
+###### `children($post_type = 'any', $ChildPostClass = 'TimberPost');`
 Returns an array of children on the post as TimberPosts (or other claass as you define).
 
 ###### Usage:
 ```
-<h1>{{post.post_title}}</h1>
+<h1>{{post.title}}</h1>
 <h4>Inside this section:</h4>
 <ul>
-	{% for child in post.get_children %}
-		<li><a href="{{child.get_path}}">{{child.post_title}}</a></li>
+	{% for child in post.children %}
+		<li><a href="{{child.link}}">{{child.title}}</a></li>
 	{% endfor %}
 </ul>
 ```
@@ -175,8 +175,8 @@ What class to use when returning child post objects. As you become a Timber pro,
 
 * * *
 
-#### get_comments 
-###### `get_comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
+#### comments
+###### `comments($ct = 0, $type = 'comment', $status = 'approve', $CommentClass = 'TimberComment')`
 Gets the comments on a TimberPost and returns them as an array of TimberComments (or whatever comment class you set).
 
 ###### Usage:
@@ -184,7 +184,7 @@ A `single.twig` where I want to display the comments that people have left me:
 
 ```
 	<h4>Comments:</h4>
-	{% for comment in post.get_comments %}
+	{% for comment in post.comments %}
 		<div class="comment-{{comment.ID}}">
 			<p>{{comment.author.name}} said:</p>
 			<p>{{comment.comment_content|wpautop}}</p>
@@ -192,7 +192,7 @@ A `single.twig` where I want to display the comments that people have left me:
 	{% endfor %}
 ```
 
-There's some cool stuff going on here. You might want to read Twig's documentation on [for loops](http://twig.sensiolabs.org/doc/tags/for.html#for). What's that `wpautop` thing? It's a custom [filter](http://twig.sensiolabs.org/doc/templates.html#filters) available in Timber that will add the `<p>` tags if one of my commenters has a lot to say. 
+There's some cool stuff going on here. You might want to read Twig's documentation on [for loops](http://twig.sensiolabs.org/doc/tags/for.html#for). What's that `wpautop` thing? It's a custom [filter](http://twig.sensiolabs.org/doc/templates.html#filters) available in Timber that will add the `<p>` tags if one of my commenters has a lot to say.
 
 ###### Arguments:
 
@@ -213,16 +213,16 @@ What class to use when returning Comment objects. As you become a Timber pro, yo
 
 ***
 
-#### get_display_date
+#### display_date
 
-###### `get_display_date($use = 'post_date')`
+###### `display_date($use = 'post_date')`
 
 Here we take whatever date formatting you've set in the WordPress admin and apply it to the post_date.
 
 ###### Usage:
 ```
-<h1 class="headline">{{post.post_title}}</h1>
-<p class="dateline">Posted on {{post.get_display_date}}</p>
+<h1 class="headline">{{post.title}}</h1>
+<p class="dateline">Posted on {{post.display_date}}</p>
 ```
 
 ###### Arguments:
@@ -234,13 +234,13 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 * * *
 
-#### get_link
+#### link
 
-###### `get_link`
+###### `link`
 
 ###### Usage
 ```
-<h2><a href="{{post.get_link}}">{{post.post_title}}</a></h2>
+<h2><a href="{{post.link}}">{{post.title}}</a></h2>
 ```
 
 ###### Returns
@@ -248,8 +248,8 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 * * *
 
-#### get_parent
-###### `get_parent`
+#### parent
+###### `parent`
 
 ###### Returns
 **TimberPost** the post object of the post's parent.
@@ -257,33 +257,33 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 * * *
 
-#### get_permalink
-###### `get_permalink`
+#### permalink
+###### `permalink`
 
 ###### Returns
 **String** the permalink of the post in question -- whatever WordPress has in its database.
 
 * * *
 
-#### get_path
-###### `get_path`
+#### path
+###### `path`
 
 ###### Returns
 **String** the **relative** path of the post in question.
 
 
-* * * 
+* * *
 
-#### get_preview
+#### preview
 
-###### `get_preview($len = 50, $force = false, $readmore = 'Read More', $strip = true)`
+###### `preview($len = 50, $force = false, $readmore = 'Read More', $strip = true)`
 
 This is a method you'll fall in love with for smartly displaying a preview of your post in a tease.
 
 ###### Usage:
 ```
-<h2>{{post.post_title}}</h2>
-<div class="tease-text">{{post.get_preview(40)}}</div>
+<h2>{{post.title}}</h2>
+<div class="tease-text">{{post.preview(40)}}</div>
 ```
 
 ###### Arguments
@@ -293,23 +293,23 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 
 `$readmore = 'Read More'` The text you want to use on the 'readmore' link
 
-`$strip = true` Strip tags? yes or no.
+`$strip = true` Strip tags? yes or no. tell me!
 
 ###### Returns
 **String** (of the post preview)
 
-* * * 
+* * *
 
-#### get_terms()
-###### `get_terms($tax = 'any', $merge = true)`
+#### terms()
+###### `terms($tax = 'any', $merge = true)`
 
 ###### Usage:
 ```
 <h2>{{post.post_title}}</h2>
 <div class="tags">Tagged with:
 	<ul class="tag-list">
-	{% for term in post.get_terms('tags') %}
-		<li><a href="{{term.get_path}}">{{term.name}}</a></li>
+	{% for term in post.terms('tags') %}
+		<li><a href="{{term.link}}">{{term.name}}</a></li>
 	{% endfor %}
 	</ul>
 </div>
@@ -319,29 +319,29 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 
 `$tax = 'any'` What taxonomy to pull from, defaults to all of 'em. You can use custom ones, or built-in WordPress taxonomies (category, tag). Timber plays nice and figures out that tag/tags/post_tag are all the same (and categories/category), for custom taxonomies you're on your own.
 
-`$merge = true` Should the resulting array be one big one? Or should it be an array of sub-arrays for each taxonomy? You tell me.
+`$merge = true` Should the resulting array be one big one? Or should it be an array of sub-arrays for each taxonomy?
 
 ###### Returns:
 **Array** of [TimberTerms](TimberTerm) for you to use as you will.
 
-* * * 
+* * *
 
-#### get_thumbnail
+#### thumbnail
 
-###### `get_thumbnail()`
+###### `thumbnail()`
 
 This will return an image object of the thumbnail/featured image attached to a post
 
 ###### Usage:
 ```
-<h2>{{post.post_title}}</h2>
-<img src="{{post.get_thumbnail.get_src}}" class="post-thumb"/>
+<h2>{{post.title}}</h2>
+<img src="{{post.thumbnail.src}}" class="post-thumb"/>
 ```
 
 ###### Returns
 **[[TimberImage]]** of your thumbnail
 
-* * * 
+* * *
 
 #### can_edit
 ###### `can_edit()`
@@ -359,16 +359,16 @@ Can the current user edit the post in question? let's find out.
 ###### Returns:
 **Boolean** true (user can edit) or false.
 
-#### get_edit_url
-###### `get_edit_url()`
+#### edit_url
+###### `edit_url()`
 Gets the URL that will link an editor or admin to the WordPress backend to edit the post.
 
 ###### Usage:
 ```
-<h2>{{post.post_title}}</h2>
-<p>{{post.get_preview(25)}}</p>
+<h2>{{post.title}}</h2>
+<p>{{post.preview(25)}}</p>
 {% if post.can_edit %}
-	<a href="{{post.get_edit_url}}">Edit me!</a>
+	<a href="{{post.edit_url}}">Edit me!</a>
 {% endif %}
 ```
 
