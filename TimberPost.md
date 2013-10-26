@@ -114,7 +114,7 @@ Gets you info on the author of the post
 
 ###### Usage:
 ```
-	<h1>{{post.post_title}}</h1>
+	<h1>{{post.title}}</h1>
 	<p class="byline">
 		<a href="{{post.author.link}}">{{post.author.name}}</a>
 	</p>
