@@ -100,7 +100,7 @@ If you need to include via a function (like `wp_head` or `wp_footer`):
 
 ## Documentation
 
-Check out the complete [Twig Documentation](http://three.laravel.com/docs/views/templating) for more examples.
+Check out the complete [Twig Documentation](http://twig.sensiolabs.org/documentation) for more examples.
 
 
 ## Contributing
