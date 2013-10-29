@@ -25,7 +25,7 @@ This is where the good stuff happens.
 	{{ foo }}
 ```
 
-### Echo/print properties/methods of a WordPress Post
+### Echo/print properties / methods of a WordPress Post
 
 **Normal**
 ```php

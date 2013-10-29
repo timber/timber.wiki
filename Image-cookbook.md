@@ -49,12 +49,12 @@ You can use this in conjunction with other filters
 <img src="{{post.thumbnail.src|tojpg|resize(300, 300)}}" />
 ```
 
-Filters are executed from left to right. You'll probably want to convert to JPG before running the resizing, etc. 
+Filters are executed from left to right. You'll probably want to convert to JPG before running the resizing, etc.
 
-* * * 
+* * *
 
 #### Using images in custom fields:
-Let's say you're using a custom field plugin (like the amazing [Advanced Custom Fields](http://www.advancedcustomfields.com/)). You can use the resulting images in your Twig templates very easily. 
+Let's say you're using a custom field plugin (like the amazing [Advanced Custom Fields](http://www.advancedcustomfields.com/)). You can use the resulting images in your Twig templates very easily.
 
 When setting up your custom fields you'll want to save the `image_id` to the field. The image object, url, etc. _will_ work but it's not as fool-proof.
 

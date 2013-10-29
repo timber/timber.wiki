@@ -51,7 +51,7 @@ post_password  		// password of the post
 post_name      		// post slug, string to use in the URL
 post_modified  		// timestamp in local time
 post_modified_gmt 	// timestatmp in gmt time
-post_parent    		// id of the parent post. 
+post_parent    		// id of the parent post.
 guid           		// global unique id of the post
 menu_order     		// menu order
 post_type      		// type of post: post, page, attachment, or custom string
@@ -85,26 +85,32 @@ This is where the fun starts. You notice in this example from earlier:
 </article>
 ```
 
-... when it came to the body of the post, I didn't use `{{post.post_content}}`. Why? The properties allow you access data **exactly as WordPress stores it**. So why not? Because you're probably used to a post's content coming over with `<p>` tags automatically added, shortcodes processed, etc. (via `the_content()` in php). To make this happen we need WordPress to run a method to actually make all of those things HTML-friendly. Thus, we use `{{post.content}}` to trigger this process. 
+... when it came to the body of the post, I didn't use `{{post.post_content}}`. Why? The properties allow you access data **exactly as WordPress stores it**. So why not? Because you're probably used to a post's content coming over with `<p>` tags automatically added, shortcodes processed, etc. (via `the_content()` in php). To make this happen we need WordPress to run a method to actually make all of those things HTML-friendly. Thus, we use `{{post.content}}` to trigger this process.
 
 Here's the list of the (built-in) methods you can run on a TimberPost
 
 ### Definitions
 
 - [author](TimberPost#author)
+- [category](TimberPost#category) / [categories](TimberPost#categories)
 - [children](TimberPost#children)
-- [content](TimberPost#content)
 - [comments](TimberPost#comments)
+- [content](TimberPost#content)
 - [display_date](TimberPost#display_date)
+- [edit_link](TimberPost#edit_link)
 - [link](TimberPost#link)
+- [next](TimberPost#next)
+- [path](TimberPost#path)
 - [permalink](TimberPost#permalink)
 - [parent](TimberPost#parent)
+- [prev](TimberPost#prev)
 - [preview](TimberPost#preview)
+- [tags](TimberPost#tags)
 - [terms](TimberPost#terms)
+- [title](TimberPost#title)
 - [thumbnail](TimberPost#thumbnail)
 
 - [can_edit](TimberPost#can_edit)
-- [edit_url](TimberPost#edit_url)
 
 For the ease of definition, I'm assuming that the variable you're using in your Twig template is `post`. You don't have to of course, but I've found it's simple, clear (and easy to type).
 
@@ -123,27 +129,6 @@ Gets you info on the author of the post
 ###### Returns:
 [TimberUser](wiki/TimberUser) object
 
-* * *
-
-#### content
-###### `content($length = 0, $page = 0)`
-The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop). 
-
-###### Usage:
-A `single.twig` where I want to display all text from the first page of content:
-
-```
-	<h1>{{post.title}}</h1>
-	<div>{{post.content(0, 1)}}</div>
-```
-
-###### Arguments:
-
-`$length = 0`
-This allows you to define the number of words you want to return (like if you're using it for an introduction or a preview of a post before a paywall). `0` is analogous to "all"
-
-`$page = 0`
-For paginated content (anywhere you have `<!--nextpage-->` tags), this allows you to fetch a certain page (note: this is 1-based). `0` is analogus to 'all', where `1` will return the first page, `2` will return just the second page, etc.
 
 * * *
 
@@ -211,6 +196,28 @@ What class to use when returning Comment objects. As you become a Timber pro, yo
 ###### Returns
 **Array** of [TimberComment](TimberComment) objects
 
+* * *
+
+#### content
+###### `content($length = 0, $page = 0)`
+The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop).
+
+###### Usage:
+A `single.twig` where I want to display all text from the first page of content:
+
+```
+	<h1>{{post.title}}</h1>
+	<div>{{post.content(0, 1)}}</div>
+```
+
+###### Arguments:
+
+`$length = 0`
+This allows you to define the number of words you want to return (like if you're using it for an introduction or a preview of a post before a paywall). `0` is analogous to "all"
+
+`$page = 0`
+For paginated content (anywhere you have `<!--nextpage-->` tags), this allows you to fetch a certain page (note: this is 1-based). `0` is analogus to 'all', where `1` will return the first page, `2` will return just the second page, etc.
+
 ***
 
 #### display_date
@@ -248,6 +255,20 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 * * *
 
+#### next
+
+###### `next`
+
+###### Usage
+```
+<h4>Next Entry:</h4>
+<h3>{{post.next.title}}</h3>
+<p>{{post.next.preview(25)}}</p>
+```
+
+
+* * *
+
 #### parent
 ###### `parent`
 
@@ -270,6 +291,19 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 ###### Returns
 **String** the **relative** path of the post in question.
+
+* * *
+
+#### prev
+
+###### `prev`
+
+###### Usage
+```
+<h4>Prior Entry:</h4>
+<h3>{{post.prev.title}}</h3>
+<p>{{post.prev.preview(25)}}</p>
+```
 
 
 * * *
@@ -359,8 +393,8 @@ Can the current user edit the post in question? let's find out.
 ###### Returns:
 **Boolean** true (user can edit) or false.
 
-#### edit_url
-###### `edit_url()`
+#### edit_link
+###### `edit_link()`
 Gets the URL that will link an editor or admin to the WordPress backend to edit the post.
 
 ###### Usage:
@@ -368,7 +402,7 @@ Gets the URL that will link an editor or admin to the WordPress backend to edit 
 <h2>{{post.title}}</h2>
 <p>{{post.preview(25)}}</p>
 {% if post.can_edit %}
-	<a href="{{post.edit_url}}">Edit me!</a>
+	<a href="{{post.edit_link}}">Edit me!</a>
 {% endif %}
 ```
 
