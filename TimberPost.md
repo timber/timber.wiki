@@ -104,7 +104,7 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 - [permalink](TimberPost#permalink)
 - [parent](TimberPost#parent)
 - [prev](TimberPost#prev)
-- [preview](TimberPost#preview)
+- [get_preview](TimberPost#get_preview)
 - [tags](TimberPost#tags)
 - [terms](TimberPost#terms)
 - [title](TimberPost#title)
@@ -263,7 +263,7 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 ```
 <h4>Next Entry:</h4>
 <h3>{{post.next.title}}</h3>
-<p>{{post.next.preview(25)}}</p>
+<p>{{post.next.get_preview(25)}}</p>
 ```
 
 
@@ -302,22 +302,22 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 ```
 <h4>Prior Entry:</h4>
 <h3>{{post.prev.title}}</h3>
-<p>{{post.prev.preview(25)}}</p>
+<p>{{post.prev.get_preview(25)}}</p>
 ```
 
 
 * * *
 
-#### preview
+#### get_preview
 
-###### `preview($len = 50, $force = false, $readmore = 'Read More', $strip = true)`
+###### `get_preview($len = 50, $force = false, $readmore = 'Read More', $strip = true)`
 
 This is a method you'll fall in love with for smartly displaying a preview of your post in a tease.
 
 ###### Usage:
 ```
 <h2>{{post.title}}</h2>
-<div class="tease-text">{{post.preview(40)}}</div>
+<div class="tease-text">{{post.get_preview(40)}}</div>
 ```
 
 ###### Arguments
@@ -400,7 +400,7 @@ Gets the URL that will link an editor or admin to the WordPress backend to edit 
 ###### Usage:
 ```
 <h2>{{post.title}}</h2>
-<p>{{post.preview(25)}}</p>
+<p>{{post.get_preview(25)}}</p>
 {% if post.can_edit %}
 	<a href="{{post.edit_link}}">Edit me!</a>
 {% endif %}
