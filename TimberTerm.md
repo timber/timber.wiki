@@ -51,3 +51,26 @@ To add arguments using the properties available to WordPress core's [get_terms](
 </ul>
 ```
 
+## Posts with Terms
+
+### Displaying a term's associated posts
+You often have to find the posts that have been tagged with a certian term (be it a category, tag or custom taxonomy). Timber makes it easy:
+
+```
+<h2>Posts tagged with "{{term.name}}"</h2>
+{% for post in term.get_posts %}
+	<h3>{{post.title}}</h3>
+{% endfor %}
+```
+
+You can send an argument string to `get_posts` in the same way you do to WP_Query (or `Timber::get_posts`) like so:
+```
+{% for post in term.get_posts('numberposts=5') %}
+```
+
+Arrays are cool too, here's how Twig handles those:
+```
+{% for post in term.get_posts({'numberposts' : 5, 'orderby' : 'title'}) %}
+```
+
+

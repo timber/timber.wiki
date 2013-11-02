@@ -16,9 +16,10 @@
 
 ### Object Reference
 * [[Timber|Timber-docs]]
-* [[TimberPost|TimberPost]]
 * [[TimberImage|TimberImage]]
 * [[TimberMenu|TimberMenu]]
+* [[TimberPost|TimberPost]]
+* [[TimberTerm|TimberTerm]]
 * [[TimberUser|TimberUser]]
 * [[Timber Filters|Filters]]
 
