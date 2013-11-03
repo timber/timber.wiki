@@ -108,9 +108,6 @@ Check out the complete [Twig Documentation](http://twig.sensiolabs.org/documenta
 Pull requests are highly appreciated. Feel free to report a bug, typo, enhancement or a feature you want to add to the plugin.
 
 
-## Notes
-* [Boston WordPress Meetup Talk](wiki/Presentation)
-
 ### Index
 
 ##### Timber
