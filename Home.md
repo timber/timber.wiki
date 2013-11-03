@@ -110,7 +110,6 @@ Pull requests are highly appreciated. Feel free to report a bug, typo, enhanceme
 
 ## Notes
 * [Boston WordPress Meetup Talk](wiki/Presentation)
-* [[Unit Testing]]
 
 ### Index
 
