@@ -14,7 +14,15 @@ To use an image in a tag, it's pretty damn easy:
 <img src="{{post.thumbnail.src}}" class="my-thumb-class" alt="Image for {{post.title}}" />
 ```
 
-#### Resizing Images
+#### Use a WP image size
+
+You can use WP's image sizes (including ones you register with your theme/plugin) by passing the name of the size to `src` like so:
+
+```
+<img src="{{post.thumbnail.src('medium')}}" class="my-thumb-class" alt="Image for {{post.title}}" />
+```
+
+#### Arbitrary Resizing of Images
 
 Want to resize an image? Easy! Here we're going to use [Twig Filters](http://twig.sensiolabs.org/doc/filters/index.html).
 ```
@@ -61,7 +69,7 @@ When setting up your custom fields you'll want to save the `image_id` to the fie
 ##### The quick way (for most situations)
 
 ```
-<img src="{{post.get_image('hero_image').src}}" />
+<img src="{{TimberImage(post.hero_image).src}}" />
 ```
 
 ##### The long way (for some special situations)
