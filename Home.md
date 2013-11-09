@@ -106,22 +106,3 @@ Check out the complete [Twig Documentation](http://twig.sensiolabs.org/documenta
 ## Contributing
 
 Pull requests are highly appreciated. Feel free to report a bug, typo, enhancement or a feature you want to add to the plugin.
-
-
-## Notes
-* [Boston WordPress Meetup Talk](wiki/Presentation)
-* [[Unit Testing]]
-
-### Index
-
-##### Timber
-- [Timber::get_context](wiki/Timber-docs/#get_context)
-Get the starter object to build a template in PHP
-- [Timber::get_posts](wiki/Timber-docs/#get_posts)
-Get an array of [TimberPosts](wiki/TimberPost)
-- [Timber::get_post](wiki/Timber-docs/#get_post)
-Get a WordPress Post as a [TimberPost](wiki/TimberPost)
-- [Timber::get_sidebar](wiki/Timber-docs/#get_sidebar)
-Get a sidebar and display it
-- [Timber::render](wiki/Timber-docs/#render)
-Render out a template into HTML

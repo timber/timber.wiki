@@ -19,13 +19,25 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 </p>
 ```
 
+###### Renders:
+```
+<p class="byline"><span class="name">By Mr. WordPress</span><span class="date">September 28, 2013}}</span></p>
+```
+
 ##### Nothing is worse than an out-of-date copyright year in the footer. Nothing.
 
 ```
 <footer>
-	<p class="copyright">&copy; {{null|date('Y')}} by {{bloginfo('name')}}</p>
+	<p class="copyright">&copy; {{"now"|date('Y')}} by {{bloginfo('name')}}</p>
 </footer>
 ```
+
+###### Renders:
+
+```
+<footer><p class="copyright">&copy; 2013 by The Daily Orange</p></footer>
+```
+
 
 * * * 
 
@@ -59,7 +71,7 @@ Old template:
 
 Timber-fied template:
 ```
-<p class="entry-meta">{{'twentytwelve_entry_meta'|function}}</p>
+<p class="entry-meta">{{function('twentytwelve_entry_meta')}}</p>
 ```
 
 ##### Functions "with params" inside of your templates, plugin calls:
@@ -70,7 +82,7 @@ Old template:
 
 Timber-fied template:
 ```
-<p class="entry-meta">{{'get_the_title'|function(post.ID)}}</p>
+<p class="entry-meta">{{function('get_the_title', post.ID)}}</p>
 ```
 
 
@@ -89,7 +101,7 @@ Warning: Experimental!
 ```
 {{post|print_a}}
 ```
-This outputs both the database stuff (like {{post.post_content}}) and the contents of methods (like {{post.get_thumbnail}})
+This outputs both the database stuff (like {{post.post_content}}) and the contents of methods (like {{post.thumbnail}})
 
 ##### What type of object am I working with?
 ```
