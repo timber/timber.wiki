@@ -12,11 +12,11 @@ Ready? There are a bunch of ways, but my favorite is:
 #### In your PHP file
 ```php
 $data['year'] = date('Y');
-$data['copyright] = "Copyright {{year}} by Upstatement, LLC. All Rights Reserved";
-render_twig('footer.html', $data);
+$data['copyright'] = get_option("footer_message"); //"Copyright {{year}} by Upstatement, LLC. All Rights Reserved"
+render_twig('footer.twig', $data);
 ```
 
-#### In your HTML file (let's say **footer.html**)
+#### In your HTML file (let's say **footer.twig**)
 ```html
 {% include template_from_string(copyright) %}
 ```
@@ -24,7 +24,7 @@ render_twig('footer.html', $data);
 ## Includes
 ### Simple include
 ```
-{% include "footer.html" %}
+{% include "footer.twig" %}
 ```
 #### Notes
 * Make sure your file actually exists or you're going to have a bad time
@@ -34,12 +34,10 @@ render_twig('footer.html', $data);
 ### Dynamic includes
 Use a variable to determine the included file!
 ```html
-{% include ['blocks/block-'~block.slug~'.html', 'blank.html'] %}
+{% include ['blocks/block-'~block.slug~'.twig', 'blocks/blog.twig'] ignore missing %}
 ```
 
 #### Huh?
 * You're telling Twig to include an array of files
 * Same rules as above
 * ~ (tilda) is what twig uses to concatenate a string with your variable
-* **blank.html**? This is so that if Twig can't find your file ("block/block-undefined.html") it will fallback to a blank file (which is included in ```timber/views/blank.html```) instead of throwing an error.
-* Purists may scoff, but I like it. You can of course, omit and use another fallback or none at all 
