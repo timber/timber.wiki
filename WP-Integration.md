@@ -119,13 +119,14 @@ public function widget($args, $instance)
 ```
 The corresponding template file ```random-widget.twig``` looks like this:
 ```
-{{ args.before_widget }}
-{{ args.before_title }}{{ instance.title | apply_filters('widget_title') }}{{ args.after_title }}
+{{ args.before_widget | raw }}
+{{ args.before_title | raw }}{{ instance.title | apply_filters('widget_title') }}{{ args.after_title | raw }}
 
 <p>Your magic number is: <strong>{{ number }}</strong></p>
 
-{{ args.after_widget }}
+{{ args.after_widget | raw }}
 ```
+The raw filter is needed here to embed the widget properly.
 
 You may also want to check if the Timber plugin was loaded before using it:
 ```
@@ -157,7 +158,6 @@ function youtube_shorttag($atts) {
 	if(isset($atts['id'])) {
 		$id = sanitize_text_field($atts['id']);
 	} else {
-		// you can also set id to another video id here to show a default video
 		$id = false;
 	}
 	// this time we use Timber::compile since shorttags should return the code
@@ -167,6 +167,8 @@ function youtube_shorttag($atts) {
 
 In ```youtube-short.twig``` we have the following template:
 ```
+{% if id %}
 <iframe width="560" height="315" src="//www.youtube.com/embed/{{ id }}" frameborder="0" allowfullscreen></iframe>
+{% endif %}
 ```
 Now, when the embedding code changes, we only need to edit the ```youtube-short.twig``` template. No need to search the code files for this one particular line.
