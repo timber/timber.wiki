@@ -5,7 +5,7 @@ Timber plays nice with your existing WordPress setup. You can still use other pl
 - [Actions](WP-Integration#Actions)
 - [Filters](WP-Integration#Filters)
 - [Widgets](WP-Integration#Widgets)
-- [Shortcodes][Shortcodes]
+- [Shortcodes](WP-Integration#Shortcodes)
 
 
 #### Scripts + Stylesheets
