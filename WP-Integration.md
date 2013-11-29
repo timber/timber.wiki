@@ -101,4 +101,72 @@ Then use it in your template:
 </footer>
 ```
 
+* * *
 
+
+### Using Timber inside your own widgets
+
+You can also use twig templates for your widgets!
+Let's imagine we want a widget that shows a random number each time it is rendered.
+
+Inside the widget class, the widget function is used to show the widget:
+```
+public function widget($args, $instance)
+{
+	$number = rand();
+	Timber::render('random-widget.twig', array('args' => $args, 'instance' => $instance, 'number' => $number));
+}
+```
+The corresponding template file ```random-widget.twig``` looks like this:
+```
+{{ args.before_widget }}
+{{ args.before_title }}{{ instance.title | apply_filters('widget_title') }}{{ args.after_title }}
+
+<p>Your magic number is: <strong>{{ number }}</strong></p>
+
+{{ args.after_widget }}
+```
+
+You may also want to check if the Timber plugin was loaded before using it:
+```
+public function widget($args, $instance)
+{
+	if (!class_exists('Timber')) {
+		// if you want to show some error message, this is the right place
+		return;
+	}
+	$number = rand();
+	Timber::render('random-widget.twig', array('args' => $args, 'instance' => $instance, 'number' => $number));
+}
+```
+
+* * *
+
+### Shortcodes
+
+Well, if it works for widgets, why shouldn't it work for shortcodes ?
+Of course it does !
+
+Let's implement a ```[youtube]``` shorttag which embeds a youtube video.
+For the desired usage of ```[youtube id=xxxx]``` we only need a few lines of code:
+```
+// should be called from within an init action hook
+add_shortcode('youtube', 'youtube_shorttag');
+
+function youtube_shorttag($atts) {
+	if(isset($atts['id'])) {
+		$id = sanitize_text_field($atts['id']);
+	} else {
+		// you can also set id to another video id here to show a default video
+		$id = false;
+	}
+	// this time we use Timber::compile since shorttags should return the code
+	return Timber::compile('youtube-short.twig', array('id' => $id));
+}
+```
+
+In ```youtube-short.twig``` we have the following template:
+```
+<iframe width="560" height="315" src="//www.youtube.com/embed/{{ id }}" frameborder="0" allowfullscreen></iframe>
+```
+Now, when the embedding code changes, we only need to edit the ```youtube-short.twig``` template. No need to search the code files for this one particular line.
