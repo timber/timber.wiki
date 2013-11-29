@@ -8,7 +8,7 @@ Timber plays nice with your existing WordPress setup. You can still use other pl
 - [Shortcodes](WP-Integration#Shortcodes)
 
 
-### Scripts + Stylesheets
+#### Scripts + Stylesheets
 What happened to `wp_head()` and `wp_footer()`? Don't worry, they haven't gone away. In fact, they have a home now in the `Timber::get_context()` object. When you setup your PHP file, you should do something like this:
 
 ```
@@ -42,7 +42,7 @@ WordPress will inject whatever output had been loaded into `wp_head()` and `wp_f
 
 * * *
 
-### Functions
+#### Functions
 But my theme/plugin has some functions I need! Do I really have to re-write all of them?
 
 No.
@@ -73,7 +73,7 @@ Nice! Any gotchas? Unfortunately yes. While the above example will totally work 
 
 You can also use `fn('my_function')` as an alias.
 
-### Actions
+#### Actions
 
 ```
 {% do action('my_action') %}
@@ -81,7 +81,7 @@ You can also use `fn('my_function')` as an alias.
 ```
 The `do` tag works just like `{{` but it will prevent any output.
 
-### Filters
+#### Filters
 
 ```
 {{ post.content|apply_filters('my_filter') }}
@@ -90,7 +90,7 @@ The `do` tag works just like `{{` but it will prevent any output.
 
 * * *
 
-### Widgets
+#### Widgets
 
 Everyone loves widgets!
 Of course they do...
@@ -152,7 +152,7 @@ public function widget($args, $instance)
 
 * * *
 
-### Shortcodes
+#### Shortcodes
 
 Well, if it works for widgets, why shouldn't it work for shortcodes ?
 Of course it does !
