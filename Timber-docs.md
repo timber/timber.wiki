@@ -14,6 +14,7 @@ This is the granddaddy of objects. It's going to supply the big stuff for the sm
 - [get_post](Timber-docs#get_post)
 - [get_sidebar](Timber-docs#get_sidebar)
 - [render](Timber-docs#render)
+- [compile](Timber-docs#compile)
 
 #### get_context
 ###### `Timber::get_context();`
@@ -223,6 +224,9 @@ Timber::render('test.twig', $context);
 {{context}} <!-- will output nothing (throw silent error) -->
 ```
 
-`$echo = true`
-You wanna echo this out? or just return it (`$echo = false`)
+* * *
 
+#### compile
+###### compile($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader::CACHE_USE_DEFAULT, $via_render = false);
+
+same syntax as render(), but it returns the output instead of echoing it out
