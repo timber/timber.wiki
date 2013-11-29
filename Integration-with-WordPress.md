@@ -1,5 +1,13 @@
 Timber plays nice with your existing WordPress setup. You can still use other plugins, etc. Here's a rundown of the key points:
 
+- [Scripts + Stylesheets](WP-Integration#Scripts + Stylesheets)
+- [Functions](WP-Integration#Functions)
+- [Actions](WP-Integration#Actions)
+- [Filters](WP-Integration#Filters)
+- [Widgets](WP-Integration#Widgets)
+- [Shortcodes](WP-Integration#Shortcodes)
+
+
 ### Scripts + Stylesheets
 What happened to `wp_head()` and `wp_footer()`? Don't worry, they haven't gone away. In fact, they have a home now in the `Timber::get_context()` object. When you setup your PHP file, you should do something like this:
 
@@ -82,8 +90,9 @@ The `do` tag works just like `{{` but it will prevent any output.
 
 * * *
 
-### Widgets! Everyone loves widgets!
+### Widgets
 
+Everyone loves widgets!
 Of course they do...
 
 ```
