@@ -73,6 +73,44 @@ Nice! Any gotchas? Unfortunately yes. While the above example will totally work 
 
 You can also use `fn('my_function')` as an alias.
 
+For a less quick-and-dirty way, you can use the TimberFunctionWrapper. This class sets up your PHP functions as functions you can use in you Twig templates. It will execute them only when you actually call them in your template. You can quickly set up a TimberFunctionWrapper using WPHelper:
+
+```
+/**
+ * @param string $function_name
+ * @param array (optional) $defaults
+ * @param bool (optional) $return_output_buffer Return function output instead of return value (default: false)
+ * @return \TimberFunctionWrapper
+ */
+WPHelper::function_wrapper( $function_name, $defaults = array(), $return_output_buffer = false );
+```
+
+So if you want to add `edit_post_link` to your context, you can do something like this:
+
+```
+/* single.php */
+$data = Timber::get_context();
+$data['post'] = new TimberPost();
+$data['edit_post_link'] = WPHelper::function_wrapper( 'edit_post_link', array( __( 'Edit' ), '<span class="edit-link">', '</span>' ) );
+Timber::render('single.twig', $data);
+```
+
+Now you can use it like a 'normal' function:
+
+```
+{# single.twig #}
+<div class="admin-tools">
+    {{edit_post_link}}
+</div>
+{# Calls edit_post_link using default arguments #}
+
+{# single-my-post-type.twig #}
+<div class="admin-tools">
+    {{edit_post_link(null, '<span class="edit-my-post-type-link">')}}
+</div>
+{# Calls edit_post_link with all defaults, except for second argument #}
+```
+
 #### Actions
 
 ```
