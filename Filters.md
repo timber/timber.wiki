@@ -15,7 +15,21 @@ When you need to trim text to a desired length (in words)
 
 * * *
 
-### function
+### function 
+Runs a function where you need. Really valuable for integrating plugins or existing themes
+
+###### Twig:
+```
+<div class="entry-meta">{{function('twenty_ten_entry_meta')}}</div>
+```
+
+###### Output
+```
+<div class="entry-meta">Posted on September 6, 2013</div>
+```
+
+
+### function (deprecated)
 Runs a function where you need. Really valuable for integrating plugins or existing themes
 
 ###### Twig:
@@ -27,6 +41,9 @@ Runs a function where you need. Really valuable for integrating plugins or exist
 ```
 <div class="entry-meta">Posted on September 6, 2013</div>
 ```
+
+
+
 
 * * *
 
