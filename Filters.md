@@ -100,7 +100,7 @@ Displays a date in timeago format:
 ###### Twig:
 
 ```
-<p class="entry-meta">Posted: <time>{{post.post_date|time_ago}}</time></p>
+<p class="entry-meta">Posted: <time>{{post.post_date_gmt|time_ago}}</time></p>
 ```
 
 ###### Output:
