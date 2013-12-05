@@ -22,11 +22,12 @@ This will generate a new TimberUser based on a user with ID #123. You can safely
 
 ### Properties
 ```
-ID					// ID of user
-first_name			// First name of user
-last_name			// Last name of user
-{{custom_field}}	// whatever custom field you've added (in the user_meta table)
-name 				// name to display to users
+ID		    // ID of user
+first_name	    // First name of user
+last_name	    // Last name of user
+{{custom_field}}    // whatever custom field you've added (in the user_meta table)
+name 		    // name to display to users
+slug                // Slug of the user
 ```
 
 ## Methods
