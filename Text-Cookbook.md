@@ -104,7 +104,7 @@ Timber-fied template:
 
 #### sprintf notation
 
-You can even use sprintf-type placeholders, using the 'format' filter:
+You can even use sprintf-type placeholders, using the `format` filter:
 
 Old template:
 ```
@@ -113,7 +113,7 @@ Old template:
 
 Timber-fied template:
 ```
-<p class="entry-meta">{{__('Posted on %s', 'my-text-domain')|filter(posted_on_date)}}</p>
+<p class="entry-meta">{{__('Posted on %s', 'my-text-domain')|format(posted_on_date)}}</p>
 ```
 
 
