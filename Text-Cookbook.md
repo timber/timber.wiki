@@ -84,6 +84,37 @@ Timber-fied template:
 ```
 <p class="entry-meta">{{function('get_the_title', post.ID)}}</p>
 ```
+* * * 
+
+### Internationalization
+
+#### __()
+
+Timber comes built-in with your ordinary gettext function __() for l10n.
+
+Old template:
+```
+<p class="entry-meta"><?php _e('Posted on', 'my-text-domain') ?> [...]</p>
+```
+
+Timber-fied template:
+```
+<p class="entry-meta">{{__('Posted on', 'my-text-domain')}} [...]</p>
+```
+
+#### sprintf notation
+
+You can even use sprintf-type placeholders, using the 'format' filter:
+
+Old template:
+```
+<p class="entry-meta"><?php printf( __('Posted on %s', 'my-text-domain'), $posted_on_date ) ?></p>
+```
+
+Timber-fied template:
+```
+<p class="entry-meta">{{__('Posted on %s', 'my-text-domain')|filter(posted_on_date)}}</p>
+```
 
 
 * * *
