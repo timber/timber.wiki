@@ -119,7 +119,7 @@ Adds links like a tweet for web links, emails, #tags and @names
 
 ```
 <article class="tweet">
-	{{post.mytweet|wpautop}}
+	{{post.mytweet|twitterfy}}
 </article>
 ```
 
