@@ -1,11 +1,13 @@
 ## General Filters
 
+Twig offers a variety of [filters](http://twig.sensiolabs.org/doc/filters/index.html) to transform text and other information into the desired output. In addition, Timber has some valuable for your WP theme:
+
 ### excerpt
 When you need to trim text to a desired length (in words)
 
 ###### Twig:
 ```
-<p class="intro">{{post.post_content|exceprt(30)}}...</p>
+<p class="intro">{{post.post_content|excerpt(30)}}...</p>
 ```
 
 ###### Output:
