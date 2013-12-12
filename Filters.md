@@ -113,7 +113,7 @@ Displays a date in timeago format:
 
 * * *
 
-### twitterfy
+### twitterfy  (deprecated)
 
 Adds links like a tweet for web links, emails, #tags and @names
 
@@ -132,7 +132,7 @@ Adds links like a tweet for web links, emails, #tags and @names
 </article>
 ```
 
-### twitterify
+### twitterify  (deprecated)
 Same thing, slight spelling variation
 
 
