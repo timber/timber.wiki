@@ -12,8 +12,9 @@
 * [[Pagination|Pagination]]
 * [[Menus|TimberMenu]]
 * [[Integrating with WordPress|WP-Integration]]
-* [[Peformance & Caching|Performance]]
+* [[Performance & Caching|Performance]]
 * [[Extending Timber | ExtendingTimber]]
+* [[Configure Template Locations]]
 
 ### Object Reference
 * [[Timber|Timber-docs]]
