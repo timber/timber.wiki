@@ -32,3 +32,18 @@ You can then markup the output like so  (of course, the exact markup is up to YO
     {% endif %}
 </div>
 ```
+
+### What if I'm not using the default query?
+So let's say you want to paginate things on `page-events.php` where you list items from a custom post type of `event`. Because the default query is just the request for the page's info **pagination will not work**. You need to do thus:
+
+```
+    $context = Timber::get_context();
+    $args = array(
+        'post_type' => 'event',
+        'posts_per_page' => 5
+    );
+    query_posts($args);
+    $context['posts'] = Timber::get_posts();
+    $context['pagination'] = Timber::get_pagination();
+    Timber::render('page-events.twig', $context);
+```
