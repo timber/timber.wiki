@@ -1,6 +1,7 @@
 You can set arbitrary locations for your twig files with...
 
 ```
+<?php
 /* functions.php */
 Timber::$locations = '/Users/jared/Sandbox/templates';
 ```
@@ -8,8 +9,9 @@ Timber::$locations = '/Users/jared/Sandbox/templates';
 Use the full file path to make sure Timber knows what you're trying to draw from. You can also send an array for multiple locations..
 
 ```
+<?php
 /* functions.php */
-Timber::$locations = array('/Users/jared/Sandbox/templates', '~/Sites/timber-templates/`);
+Timber::$locations = array('/Users/jared/Sandbox/templates', '~/Sites/timber-templates/`, ABSPATH.'wp-content/templates');
 ```
 
 You only need to do this once in your project (like in `functions.php`) then when you call from a PHP file (say `single.php`) Timber will look for twig files in these locations before the child/parent theme.
@@ -21,6 +23,7 @@ You only need to do this once in your project (like in `functions.php`) then whe
 By default, Timber looks in your child and parent theme's `views` directory to pull `.twig` files. If you don't like the default `views` directory (which by default resides in your theme folder) you can change that to. Let's say I want to use `wp-content/themes/my-theme/twigs`...
 
 ```
+<?php
 /* functions.php */
 Timber::$dirname = `twigs`;
 ```
