@@ -34,7 +34,7 @@ You can then markup the output like so  (of course, the exact markup is up to YO
 ```
 
 ### What if I'm not using the default query?
-So let's say you want to paginate things on `page-events.php` where you list items from a custom post type of `event`. Because the default query is just the request for the page's info **pagination will not work**. You need to do thus:
+So let's say you want to paginate things on `page-events.php` where you list items from a custom post type of `event`. Because the default query is just the request for the page's info **pagination will not work**. You need to _make_ it the default query by using the dreaded `query_posts` like so:
 
 ```
     $context = Timber::get_context();
