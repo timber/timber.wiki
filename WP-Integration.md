@@ -8,6 +8,8 @@ Timber plays nice with your existing WordPress setup. You can still use other pl
 - [Widgets](WP-Integration#widgets)
 - [Shortcodes](WP-Integration#shortcodes)
 
+* * *
+
 ### the_content
 You're probably used to calling `the_content()` in your theme file. This is good. Before outputting, WordPress will run all the filters and actions that your plugins and themes are using. If you want to get this into your new Timber theme (and you probably do). Call it like this:
 
@@ -141,7 +143,7 @@ The `do` tag works just like `{{` but it will prevent any output.
 
 * * *
 
-#### Widgets
+### Widgets
 
 Everyone loves widgets!
 Of course they do...
