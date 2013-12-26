@@ -1,5 +1,6 @@
 Timber plays nice with your existing WordPress setup. You can still use other plugins, etc. Here's a rundown of the key points:
 
+- [the_content](WP-Integration#the_content)
 - [Scripts + Stylesheets](WP-Integration#scripts--stylesheets)
 - [Functions](WP-Integration#functions)
 - [Actions](WP-Integration#actions)
@@ -7,8 +8,20 @@ Timber plays nice with your existing WordPress setup. You can still use other pl
 - [Widgets](WP-Integration#widgets)
 - [Shortcodes](WP-Integration#shortcodes)
 
+### the_content
+You're probably used to calling `the_content()` in your theme file. This is good. Before outputting, WordPress will run all the filters and actions that your plugins and themes are using. If you want to get this into your new Timber theme (and you probably do). Call it like this:
 
-#### Scripts + Stylesheets
+```
+<div class="my-article">
+   {{post.content}}
+</div>
+```
+
+This differs from `{{post.post_content}}` which is the raw text stored in your database
+
+* * * 
+
+### Scripts + Stylesheets
 What happened to `wp_head()` and `wp_footer()`? Don't worry, they haven't gone away. In fact, they have a home now in the `Timber::get_context()` object. When you setup your PHP file, you should do something like this:
 
 ```
