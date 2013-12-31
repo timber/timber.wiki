@@ -32,16 +32,17 @@ Timber::render('index.twig', $context);
 ```html
 <nav>
 	<ul class="main-nav">
-		{% for item in menu.get_items %}
-            <li class="nav-main-item {{item.class}} {{item.current ? 'custom-current-item-class'}}"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
-            {% if item.get_children %}
-            	<ul class="nav-drop">
-                {% for child in item.get_children %}
-                    <li class="nav-drop-item"><a href="{{child.get_path}}">{{child.title}}</a></li>
-                {% endfor %}
-                </ul>
-            {% endif %}
-		{% endfor %}
+	    {% for item in menu.get_items %}
+                <li class="nav-main-item {{item.class}} {{item.current ? 'custom-current-item-class'}}"><a class="nav-main-link" href="{{item.get_path}}">{{item.title}}</a>
+                    {% if item.get_children %}
+            	        <ul class="nav-drop">
+                          {% for child in item.get_children %}
+                            <li class="nav-drop-item"><a href="{{child.get_path}}">{{child.title}}</a></li>
+                          {% endfor %}
+                        </ul>
+                     {% endif %}
+                </li>
+	    {% endfor %}
 	</ul>
 </nav>
 ```
