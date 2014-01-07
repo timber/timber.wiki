@@ -25,5 +25,5 @@ By default, Timber looks in your child and parent theme's `views` directory to p
 ```
 <?php
 /* functions.php */
-Timber::$dirname = `twigs`;
+Timber::$dirname = 'twigs';
 ```
