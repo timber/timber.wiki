@@ -1,7 +1,7 @@
 <a href="http://imgur.com/gy169Po"><img src="http://i.imgur.com/gy169Po.jpg" title="Hosted by imgur.com"/></a>
 
 ## PHP file basics
-Before sending data to the `.twig` file (where the fun happens), you need to setup the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.)
+Before sending Wordpress data to the `.twig` file (where the fun happens), you must set up the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.), which become configuration files for corresponding .twig templates.
 
 ```php
 	$data = Timber::get_context();
