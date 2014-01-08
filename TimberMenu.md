@@ -15,7 +15,7 @@ First, we write a Wordpress function to initialize the menu using TimberMenu().
 add_filter('timber_context', 'add_to_context');
 function add_to_context($data){
 	/* this is where you can add your own data to Timber's context object */
-	$data['qux'] = 'I am some other typical value set in your functions.php file, unrelated to the menu';
+	$data['foo'] = 'I am some other typical value set in your functions.php file, unrelated to the menu';
 	$data['menu'] = new TimberMenu(); // This is where you can also send a Wordpress menu slug or ID
 	return $data;
 }
