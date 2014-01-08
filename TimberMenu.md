@@ -4,7 +4,7 @@
 - [Methods](TimberMenu#methods)
 
 ### Overview
-In Timber, you can use TimberMenu() to make a standard Wordpress menu available to the Twig template as an object. Once it is made available to the Timber context, you can work with it like a regular OOP object, iterating or getting items as you see fit. Here's one way you might use TimberMenu to bring a Wordpress menu into Twig. 
+In Timber, you can use TimberMenu() to make a standard Wordpress menu available to the Twig template as an object. Once it is made available to the Timber context, you can work with it like a regular OOP object, iterating or getting items as you see fit. Here's one way you might use TimberMenu to bring a Wordpress menu into Twig, to work with the Timber way.
 
 First, we write a Wordpress function to initialize the menu using TimberMenu().
 
