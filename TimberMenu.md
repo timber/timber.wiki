@@ -4,7 +4,9 @@
 - [Methods](TimberMenu#methods)
 
 ### Overview
-This is used in Timber to represent menus retrived from WordPress using the built-in Menus tool. When working with Timber, it might be represented with something like this:
+In Timber, you can use TimberMenu() to make a standard Wordpress menu available to the Twig template as an object. Once it is made available to the Timber context, you can work with it like a regular OOP object, iterating or getting items as you see fit. Here's one way you might use TimberMenu to bring a Wordpress menu into Twig. 
+
+First, we write a Wordpress function to initialize the menu using TimberMenu().
 
 ##### `functions.php`
 
@@ -13,16 +15,16 @@ This is used in Timber to represent menus retrived from WordPress using the buil
 add_filter('timber_context', 'add_to_context');
 function add_to_context($data){
 	/* this is where you can add your own data to Timber's context object */
-	$data['qux'] = 'I am a value set in your functions.php file';
-	$data['menu'] = new TimberMenu();
+	$data['qux'] = 'I am some other typical value set in your functions.php file, unrelated to the menu';
+	$data['menu'] = new TimberMenu(); // This is where you can also send a Wordpress menu slug or ID
 	return $data;
 }
 ```
 
 ##### `index.php` (or any file)
 ```php
-/* Since you want a menu on every page, I added it to the universal Timber context
-via the functions.php file. But you could do it in each PHP file if you find that too confusing */
+/* Since you want a menu object available on every page, I added it to the universal Timber context
+via the functions.php file. You could also this in each PHP file if you find that too confusing. */
 $context = Timber::get_context();
 $context['posts'] = Timber::get_posts();
 Timber::render('index.twig', $context);
