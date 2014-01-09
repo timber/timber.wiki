@@ -1,4 +1,4 @@
-Among its other special powers, Timber implements modern routing in the Express.js/Ruby on Rails mold, making it easy for you to do custom pagination and anything else you might dream up in the world of URLs. OMG so easy!
+Among its other special powers, Timber implements modern routing in the Express.js/Ruby on Rails mold, making it easy for you to do custom pagination and anything else you might imagine in your wildest dreams of URLs and parameters. OMG so easy!
 
 #### Some examples
 In your functions.php file, this can be called anywhere (don't hook it to init or another action or it might be called too late)
