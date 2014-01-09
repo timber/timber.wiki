@@ -6,7 +6,7 @@
 ### Overview
 In Timber, you can use TimberMenu() to make a standard Wordpress menu available to the Twig template as an object. And once the menu becomes available to the context, you can get items from it in a way that is a little smoother and more versatile than Wordpress's wp_nav_menu. (You need never again rely on a crazy "Walker Function!")
 
-First, we write a Wordpress function to initialize the menu using TimberMenu(). (TimberMenu can include a Wordpress menu slug or ID, or it can be sent with no parameter--and guess the right menu.)
+The first thing to do is to initialize the menu using TimberMenu(). This will make the menu available as an object to work with in the context. (TimberMenu can include a Wordpress menu slug or ID, or it can be sent with no parameter--and guess the right menu.)
 
 ##### `functions.php`
 
