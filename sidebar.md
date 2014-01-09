@@ -1,7 +1,7 @@
 ## You want a sidebar?
 
 ### Method 1: PHP file
-Let's say you've got the same contents going into your sidebar across the site you would
+Let's say every page on the site has the same content going into its sidebar. If so, you would:
 * Create a `sidebar.php` file in your theme directory (so `wp-content/themes/mytheme/sidebar.php`)
 
 ```
