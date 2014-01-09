@@ -1,4 +1,4 @@
-## You want a sidebar?
+## So you want a sidebar?
 
 ### Method 1: PHP file
 Let's say every page on the site has the same content going into its sidebar. If so, you would:
