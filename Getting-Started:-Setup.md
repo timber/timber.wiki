@@ -1,4 +1,4 @@
-####_In which we download Timber and get it all setup_
+####_In which we download Timber and get it all set up_
 
 ### Download
 Firstivly, if any of this is weird you can just grab the plugin from [WordPress.org](http://wordpress.org/plugins/timber-library/) either through the WP site or your Plugins->Add New in wp-admin. Then skip ahead to [using the starter theme](#use-the-starter-theme).
