@@ -13,7 +13,7 @@ Firstivly, if any of this is weird you can just grab the plugin from [WordPress.
 That's cool, you should, but developer lectures are lame. Grab the zip and stick it in the plugins directory (so **timber** lives in the same folder as other plugins you may have). Or download from [WordPress.org](http://wordpress.org/plugins/timber-library/)
 
 ### Use the starter theme
-This is for starting a project from scratch, you can also use Timber in an existing theme.
+This is for starting a project from scratch. You can also use Timber in an existing theme.
 
 ##### Navigate to your WordPress themes directory
 Like where twentyeleven and twentytwelve live. The Timber Starter will live at the same level.
