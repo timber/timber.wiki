@@ -1,4 +1,4 @@
-With Timber, images attached to a post's thumbnail field ("Featured Image" in the admin) will automatically get interpreted as [TimberImages](TimberImage). In your templates you can access them via `{{post.thumbnail}}`. If you want to see what's inside the TimberImage object you can run a...
+Automatically, Timber will interpret images attached to a post's thumbnail field ("Featured Image" in the admin) and treat them as [TimberImages](TimberImage). Then, in your Twig templates, you can access them via `{{post.thumbnail}}`. If you want to see what's inside the TimberImage object you can run a...
 
 ```
 {{post.thumbnail|print_r}}
@@ -34,7 +34,7 @@ The first parameter is `width` the second is `height` (but it's optional) so if 
 <img src="{{post.thumbnail.src|resize(640)}}" />
 ```
 
-All of these filters are written to specifically interact with WordPress's image API. (So don't worry, no weird TimThumb stuff going on -- this is all using WP's internal image sizing stuff).
+All of these filters are written specifically to interact with WordPress's image API. (So don't worry, no weird TimThumb stuff going on -- this is all using WP's internal image sizing stuff).
 
 #### Letterboxing Images
 Let's say you have an image that you want to contain to a certain size without any cropping. If the proportions don't fit you'll letterbox the extra space. I find this is really useful when getting logos to all appear next to eachother. You can do this with:
@@ -45,7 +45,7 @@ Let's say you have an image that you want to contain to a certain size without a
 Here `width` and `height` are required. The third argument is the background color in hex format (default is #000000)
 
 #### Converting images
-Let's say your client or editor can be a bit lazy (no!) and uses PNGs where only JPGs are really required. I've seen this a lot where people will just upload screenshots that are saved by default as PNGs. No problemo!
+Let's say your client or editor can be a bit lazy (no!), resorting to PNGs where only JPGs are required. I've seen this a lot. People will just upload screenshots that are saved by default as PNGs. No problemo!
 
 ```
 <img src="{{post.thumbnail.src|tojpg}}" />
