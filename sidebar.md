@@ -12,7 +12,7 @@ $context['ad'] = my_function_to_get_an_ad();
 Timber::render('sidebar.twig', $context);
 ```
 
-* Use that php file in your main php file (home.php, single.php, archive.php, etc):
+* Use that php file within your main php file (home.php, single.php, archive.php, etc):
 
 ```
 # single.php #
@@ -21,7 +21,7 @@ $context['sidebar'] = Timber::get_sidebar('sidebar.php');
 Timber::render('single.twig', $context);
 ```
 
-* In the final twig file make sure you have spot for your sidebar
+* In the final twig file make sure you reserve a spot for your sidebar:
 
 ```
 # single.twig #
