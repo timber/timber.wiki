@@ -1,7 +1,7 @@
 ####_In which we download Timber and get it all set up_
 
 ### Download
-Firstivly, if any of this is weird you can just grab the plugin from [WordPress.org](http://wordpress.org/plugins/timber-library/) either through the WP site or your Plugins->Add New in wp-admin. Then skip ahead to [using the starter theme](#use-the-starter-theme).
+Firstivly, if any of this is weird and the entire concept of version control systems seems bizarre, you can just grab the one-stop Timber-enabling plugin from [WordPress.org](http://wordpress.org/plugins/timber-library/) either through the WP site or your Plugins->Add New in wp-admin. Then skip ahead to [using the starter theme](#use-the-starter-theme).
 
 #### 1) Navigate to your WordPress plugins directory
 	cd ~/Sites/mywordpress/wp-content/plugins
@@ -10,7 +10,7 @@ Firstivly, if any of this is weird you can just grab the plugin from [WordPress.
 	git clone git@github.com:jarednova/timber.git
 
 #### 3) Don't know git?
-That's cool, you should, but developer lectures are lame. Grab the zip and stick it in the plugins directory (so **timber** lives in the same folder as other plugins you may have). Or download from [WordPress.org](http://wordpress.org/plugins/timber-library/)
+That's cool, you should. But developer lectures are lame. Grab the zip and stick it in the plugins directory (so **timber** lives in the same folder as other plugins you may have). Or download from [WordPress.org](http://wordpress.org/plugins/timber-library/)
 
 ### Use the starter theme
 This is for starting a project from scratch. You can also use Timber in an existing theme.
