@@ -4,7 +4,7 @@
 - [Methods](TimberPost#methods)
 
 ### Overview
-This is used throughout Timber to represent posts retrived from WordPress, when working with Timber, it might be represented with something like this:
+This is used throughout Timber to represent posts retrieved from WordPress and make them available to Twig templates. When working with Timber, posts might be represented like this:
 
 ##### `single.php`
 
