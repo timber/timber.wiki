@@ -1,4 +1,4 @@
-Here's some stuff Timber will let you do with Wordpress taxonomy terms.
+Here's some stuff Timber lets you do with Wordpress taxonomy terms.
 
 ### Getting Terms
 
