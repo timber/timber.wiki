@@ -57,6 +57,7 @@ menu_order     		// menu order
 post_type      		// type of post: post, page, attachment, or custom string
 post_mime_type 		// mime type for attachment posts
 comment_count  		// number of comments
+terms                   // taxonomy terms
 {{custom_field}}	// whatever custom field you've added (in the post_meta table)
 ```
 
