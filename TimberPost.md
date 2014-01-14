@@ -10,7 +10,7 @@ This is used throughout Timber to represent posts retrieved from WordPress, maki
 
 ```php
 $context = Timber::get_context();
-$context['post'] = new TimberPost(); // It's a new TimberPost object, but an existing post from Wordpress.
+$context['post'] = new TimberPost(); // It's a new TimberPost object, but an existing post from WordPress.
 Timber::render('single.twig', $context);
 ```
 
@@ -27,14 +27,14 @@ Timber::render('single.twig', $context);
 
 ### Initialize
 #### `new TimberPost();`
-Create a new object to work with an existing Wordpress post. When inside the loop you can safely use no arguments. Timber will figure out what post you're talking about based on the magic of WordPress
+Create a new object to work with an existing WordPress post. When **inside the loop** you can safely use no arguments. Timber will figure out what post you're talking about based on the magic of WordPress
 
 #### `new TimberPost(6219);`
 This will generate a new TimberPost based on a post with ID #6219. You can safely use this in or out of the loop.
 
 ### Properties
 
-It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{post.whatever}}
+It comes with all the fields you would expect from the WordPress database, all of which can be retrieved in a twig template with {{post.whatever}}
 
 ```
 ID				// ID of the post
