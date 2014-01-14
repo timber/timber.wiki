@@ -27,7 +27,7 @@ Timber::render('single.twig', $context);
 
 ### Initialize
 #### `new TimberPost();`
-When inside the loop you can safely use no arguments. Timber will figure out what post you're talking about based on the magic of WordPress
+Create a new object to work with an existing Wordpress post. When inside the loop you can safely use no arguments. Timber will figure out what post you're talking about based on the magic of WordPress
 
 #### `new TimberPost(6219);`
 This will generate a new TimberPost based on a post with ID #6219. You can safely use this in or out of the loop.
