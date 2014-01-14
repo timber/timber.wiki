@@ -4,13 +4,13 @@
 - [Methods](TimberPost#methods)
 
 ### Overview
-This is used throughout Timber to represent posts retrieved from WordPress and make them available to Twig templates. When working with Timber, posts might be represented like this:
+This is used throughout Timber to represent posts retrieved from WordPress, making them available to Twig templates. When working with Timber, posts might be represented like this.
 
 ##### `single.php`
 
 ```php
 $context = Timber::get_context();
-$context['post'] = new TimberPost();
+$context['post'] = new TimberPost(); // It's a new TimberPost object, but an existing post from Wordpress.
 Timber::render('single.twig', $context);
 ```
 
