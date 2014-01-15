@@ -4,7 +4,7 @@
 * [[Getting Started Pt. 2: Themeing|getting-started]]
 
 ### Cookbooks
-* [[Do Custom Routing|routes]]
+* [[Route Custom URLs|routes]]
 * [[Add a Sidebar|sidebar]]
 * [[Do Stuff with Images|Image-cookbook]]
 * [[Do Stuff with Text|Text-Cookbook]]
