@@ -4,16 +4,16 @@
 * [[Getting Started Pt. 2: Themeing|getting-started]]
 
 ### Cookbooks
-* [[Do Custom Routing|routes]]
+* [[Route Custom URLs|routes]]
 * [[Add a Sidebar|sidebar]]
 * [[Do Stuff with Images|Image-cookbook]]
 * [[Do Stuff with Text|Text-Cookbook]]
 * [[Work with Advanced Custom Fields|ACF-Cookbook]]
-* [[Pagination|Pagination]]
-* [[Menus|TimberMenu]]
-* [[Integrating with WordPress|WP-Integration]]
-* [[Performance & Caching|Performance]]
-* [[Extending Timber | ExtendingTimber]]
+* [[Paginate|Pagination]]
+* [[Make Menus|TimberMenu]]
+* [[Integrate with WordPress|WP-Integration]]
+* [[Improve Performance & Caching|Performance]]
+* [[Extend Timber | ExtendingTimber]]
 * [[Configure Template Locations]]
 
 ### Object Reference
