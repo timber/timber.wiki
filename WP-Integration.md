@@ -191,9 +191,9 @@ The corresponding template file ```random-widget.twig``` looks like this:
 The raw filter is needed here to embed the widget properly.
 
 You may also want to check if the Timber plugin was loaded before using it:
-```
-public function widget($args, $instance)
-{
+
+```php
+public function widget($args, $instance) {
 	if (!class_exists('Timber')) {
 		// if you want to show some error message, this is the right place
 		return;
@@ -210,8 +210,8 @@ public function widget($args, $instance)
 Well, if it works for widgets, why shouldn't it work for shortcodes ?
 Of course it does !
 
-Let's implement a ```[youtube]``` shorttag which embeds a youtube video.
-For the desired usage of ```[youtube id=xxxx]``` we only need a few lines of code:
+Let's implement a `[youtube]` shorttag which embeds a youtube video.
+For the desired usage of `[youtube id=xxxx]` we only need a few lines of code:
 ```
 // should be called from within an init action hook
 add_shortcode('youtube', 'youtube_shorttag');
@@ -227,10 +227,10 @@ function youtube_shorttag($atts) {
 }
 ```
 
-In ```youtube-short.twig``` we have the following template:
+In `youtube-short.twig` we have the following template:
 ```
 {% if id %}
 <iframe width="560" height="315" src="//www.youtube.com/embed/{{ id }}" frameborder="0" allowfullscreen></iframe>
 {% endif %}
 ```
-Now, when the embedding code changes, we only need to edit the ```youtube-short.twig``` template. No need to search the code files for this one particular line.
+Now, when the YouTube embed code changes, we only need to edit the `youtube-short.twig` template. No need to search your PHP files for this one particular line.
