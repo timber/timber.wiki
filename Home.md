@@ -100,6 +100,8 @@ If you need to include the like of `wp_head` or `wp_footer`:
 {{function('wp_footer')}}
 ```
 
+See "Integrating With Wordpress" for more advanced usage.
+
 ## Documentation
 
 Check out the complete [Twig Documentation](http://twig.sensiolabs.org/documentation) for more examples.
