@@ -92,7 +92,7 @@ This is where the good stuff happens.
 {% include 'my-map.twig' %}
 ```
 
-## Including PHP or Wordpress functions
+### Including PHP or Wordpress functions
 
 If you need to include the like of `wp_head` or `wp_footer`:
 
