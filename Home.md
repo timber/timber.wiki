@@ -79,10 +79,9 @@ This is where the good stuff happens.
 <ul>
 	{% for post in posts %}
 		<li><a href="{{ post.permalink }}">{{ post.title }}</a></li>
-	{% endfor %}
-	{% if !posts|length %}
+	{% else %}
 		<li>Sorry, no posts matched your criteria</li>
-	{% endif% }
+	{% endfor % }
 </ul>
 ```
 
