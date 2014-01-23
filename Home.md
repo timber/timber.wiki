@@ -81,7 +81,7 @@ This is where the good stuff happens.
 		<li><a href="{{ post.permalink }}">{{ post.title }}</a></li>
 	{% else %}
 		<li>Sorry, no posts matched your criteria</li>
-	{% endfor % }
+	{% endfor %}
 </ul>
 ```
 
