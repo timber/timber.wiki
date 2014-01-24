@@ -93,13 +93,13 @@ This is where the good stuff happens.
 
 ### Including PHP or Wordpress functions
 
-If you need to include the like of `wp_head` or `wp_footer`:
+If you need to include functions like `wp_head` or `wp_footer`:
 
 ```html
 {{function('wp_footer')}}
 ```
 
-See "Integrating With Wordpress" for more advanced usage.
+See "Integrate With Wordpress" for more advanced usage.
 
 ## Documentation
 
