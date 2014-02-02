@@ -1,7 +1,7 @@
 <a href="http://imgur.com/gy169Po"><img src="http://i.imgur.com/gy169Po.jpg" title="Hosted by imgur.com"/></a>
 
 ## PHP file basics
-Before sending Wordpress data to the `.twig` file (where the fun happens), you must set up the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.). Instead of holding your HTML, these now become configuration files for corresponding .twig templates.
+Before sending WordPress data to the `.twig` file (where the fun happens), you must set up the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.). Instead of holding your HTML, these now become configuration files for corresponding .twig templates.
 
 ```php
 	$data = Timber::get_context();
@@ -91,7 +91,7 @@ This is where the good stuff happens.
 {% include 'my-map.twig' %}
 ```
 
-### Including PHP or Wordpress functions
+### Including PHP or WordPress functions
 
 If you need to include functions like `wp_head` or `wp_footer`:
 
@@ -99,7 +99,7 @@ If you need to include functions like `wp_head` or `wp_footer`:
 {{function('wp_footer')}}
 ```
 
-See "Integrate With Wordpress" for more advanced usage.
+See "Integrate With WordPress" for more advanced usage.
 
 ## Documentation
 

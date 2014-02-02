@@ -252,7 +252,7 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 ```
 
 ###### Returns
-**String** relative link to the post (so something like `/13/06/my-blog-post` NOT `http://mywebsite.com/13/06/my-blog-post`).
+**String** permalink to the post (so something like `http://mywebsite.com/13/06/my-blog-post`).
 
 * * *
 
