@@ -13,7 +13,7 @@
 * [[Make Menus|TimberMenu]]
 * [[Integrate with WordPress|WP-Integration]]
 * [[Improve Performance & Caching|Performance]]
-* [[Extend Timber | ExtendingTimber]]
+* [[Extend Timber | Extending-Timber]]
 * [[Configure Template Locations]]
 
 ### Object Reference
