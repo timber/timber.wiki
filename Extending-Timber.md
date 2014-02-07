@@ -5,15 +5,14 @@ The beauty of Timber is that the object-oriented nature lets you extend it to ma
 Timber's objects like `TimberPost`, `TimberTerm`, etc. are a great starting point to build your own subclass from. For example, on this project each post was a part of an "issue" of a magazine. I wanted an easy way to reference the issue in the twig file:
 
 
-```
+```twig
 <h1>{{post.title}}</h1>
 <h3>From the {{post.issue.title}} issue</h3>
 ```
 
 Of course, `TimberPost` has no built-in concept of an issue (which I've built as a custom taxonomy called "issues"). So we're going to extend TimberPost to give it one...
 
-```
-<?php
+```php
 class MySitePost extends TimberPost {
 
 	var $_issue;
@@ -31,8 +30,7 @@ class MySitePost extends TimberPost {
 
 So now I've got an easy way to refer to the {{post.issue}} in our twig templates. If you want to make this production-ready I recommend a bit of internal caching so that you don't re-query every time you need to get the issue data:
 
-```
-<?php
+```php
 class MySitePost extends TimberPost {
 
 	var $_issue;
@@ -55,8 +53,7 @@ Right now I'm in the midst of building a complex site for a hybrid foundation an
 
 For example, I have a plugin that let's people insert manually related posts, but if they don't, WordPress will pull some automatically based on how the post is tagged.
 
-```
-<?php
+```php
 
 	class MySitePost extends TimberPost {
 
