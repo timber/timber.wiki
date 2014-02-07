@@ -5,7 +5,7 @@ The beauty of Timber is that the object-oriented nature lets you extend it to ma
 Timber's objects like `TimberPost`, `TimberTerm`, etc. are a great starting point to build your own subclass from. For example, on this project each post was a part of an "issue" of a magazine. I wanted an easy way to reference the issue in the twig file:
 
 
-```twig
+```html
 <h1>{{post.title}}</h1>
 <h3>From the {{post.issue.title}} issue</h3>
 ```
