@@ -2,6 +2,7 @@
 * **[[Video Tutorials|Video-Tutorials]]**
 * [[Getting Started Pt. 1: Setup|Getting-Started:-Setup]]
 * [[Getting Started Pt. 2: Themeing|getting-started]]
+* [[Tools for working with Twig]]
 
 ### Cookbooks
 * [[Route Custom URLs|routes]]
