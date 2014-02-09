@@ -6,4 +6,4 @@ The purpose of this page is to identify helpful tools for working with Twig.
 * Emacs - [Web Mode](http://web-mode.org/)
 
 ## Other
-* [Watson-Ruby](http://goosecode.com/watson/) (inline issue manager - put tags like [todo] in a twig comment and find it easily later!) 
+* [Watson-Ruby](http://goosecode.com/watson/) (inline issue manager - put tags like [todo] in a Twig comment and find it easily later!) 
