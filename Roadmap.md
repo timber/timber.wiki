@@ -18,9 +18,9 @@ Timber is a tool for developers who want to translate their HTML into high-quali
 - **Implement PHP best practices** PSR-0? PSR-4? Composer. These modern PHP efficiencies should be a part of the equation from the get-go.
 
 ### Proposed Structure
-```
-This is a sketch right now, but trying to establish some map of all 
+This is a sketch right now, but trying to establish some map of all the muck that we have to wrangle.
 
+```
 # Timber/
 	Objects/
 		TimberCore -
