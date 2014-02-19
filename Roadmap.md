@@ -1,5 +1,5 @@
 ### What is the Mission?
-- Timber consistently organizes WordPress template functions to make theme development easier. Through this API wrapper, developers can integrate template languages like Twig (or in the future: HAML, Jade, etc.) and other features to make WordPress Theme development as sophisticated as any web development toolset (for example, RoR, Node, Django, Symfony).
+- Timber consistently organizes WordPress template functions to make theme development easier. Through this API wrapper, developers can integrate template languages like Twig (or in the future: HAML, Jade, etc.) and other features to make WordPress Theme development as sophisticated as any web development toolset (for example, RoR, Node, Django, Laravel).
 
 ### (Proposed) values for Timber 2.0
 - **Clean re-write.** We might end-up copying-and-pasting large amounts of code, but we should use this opportunity to "start clean".
