@@ -8,7 +8,7 @@ Timber is a tool for developers who want to translate their HTML into high-quali
 * **Consistent:** All WordPress objects can be accessed through polymorphic properties like slug, ID and name.
 * **Accessible:** No black boxes. Every effort is made so the developer has access to 100% of their HTML.
 
-### (Proposed) values for Timber 2.0
+### (Proposed) goals for Timber 2.0
 - **Clean re-write.** We might end-up copying-and-pasting large amounts of code, but we should use this opportunity to "start clean".
 
 - **Keep Performance Overhead Low** As we build from the ground-up, we should keep a careful eye on resource usage. Functions/methods that consume resources (additional queries for example) should at best be avoided, or at worst be documented with that method so we can track potential costly functions.
