@@ -1,4 +1,4 @@
-### What is the Focus?
+### What is the Mission?
 - Timber consistently organizes WordPress template functions to make theme development easier. Through this API wrapper, developers can integrate template languages like Twig (or in the future: HAML, Jade, etc.) and other features to make Theme development more closely resemble the experience of assembling (for example) Ruby on Rails application.
 
 ### (Proposed) values for Timber 2.0
