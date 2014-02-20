@@ -11,7 +11,7 @@ This will only work in a php file with an active query (like `archive.php` or `h
 
 You can then markup the output like so  (of course, the exact markup is up to YOU):
 
-```
+```html
 <div class="tool-pagination">
 	{% if pagination.prev %}
 		<a href="{{pagination.prev.link}}" class="prev {{pagination.prev.link|length ? '' : 'invisible'}}">Prev</a>
@@ -36,11 +36,16 @@ You can then markup the output like so  (of course, the exact markup is up to YO
 ### What if I'm not using the default query?
 So let's say you want to paginate things on `page-events.php` where you list items from a custom post type of `event`. Because the default query is just the request for the page's info **pagination will not work**. You need to _make_ it the default query by using the dreaded `query_posts` like so:
 
-```
+```php
+    global $paged;
+    if (!isset($paged) || !$paged){
+        $paged = 1;
+    }
     $context = Timber::get_context();
     $args = array(
         'post_type' => 'event',
-        'posts_per_page' => 5
+        'posts_per_page' => 5,
+        'paged' => $paged
     );
     query_posts($args);
     $context['posts'] = Timber::get_posts();
