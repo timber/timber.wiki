@@ -2,7 +2,7 @@ Do you like pagination? Stupid question, of course you do. Well, here's how you 
 
 This will only work in a php file with an active query (like `archive.php` or `home.php`):
 
-```
+```php
 	$context = Timber::get_context();
 	$context['posts'] = Timber::get_posts();
 	$context['pagination'] = Timber::get_pagination();

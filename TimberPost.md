@@ -309,7 +309,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 ###### `prev($by_taxonomy = false)`
 
 ###### Usage
-```
+```html
 <h4>Prior Entry:</h4>
 <h3>{{post.prev.title}}</h3>
 <p>{{post.prev.get_preview(25)}}</p>
@@ -317,7 +317,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 
 ... you can also retrieve the prior post from that same category.
 
-```
+```html
 <h4>Next Entry:</h4>
 <h3>{{post.prev('category').title}}</h3>
 <p>{{post.prev('category').get_preview(25)}}</p>
@@ -334,7 +334,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 This is a method you'll fall in love with for smartly displaying a preview of your post in a tease.
 
 ###### Usage:
-```
+```html
 <h2>{{post.title}}</h2>
 <div class="tease-text">{{post.get_preview(40)}}</div>
 ```
@@ -357,7 +357,7 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 ###### `terms($tax = 'any', $merge = true)`
 
 ###### Usage:
-```
+```html
 <h2>{{post.post_title}}</h2>
 <div class="tags">Tagged with:
 	<ul class="tag-list">
@@ -386,7 +386,7 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 This will return an image object of the thumbnail/featured image attached to a post
 
 ###### Usage:
-```
+```html
 <h2>{{post.title}}</h2>
 <img src="{{post.thumbnail.src}}" class="post-thumb"/>
 ```
@@ -401,7 +401,7 @@ This will return an image object of the thumbnail/featured image attached to a p
 Can the current user edit the post in question? let's find out.
 
 ###### Usage:
-```
+```html
 <h2>{{post.post_title}}</h2>
 <p>{{post.get_preview(25)}}</p>
 {% if post.can_edit %}
@@ -417,7 +417,7 @@ Can the current user edit the post in question? let's find out.
 Gets the URL that will link an editor or admin to the WordPress backend to edit the post.
 
 ###### Usage:
-```
+```html
 <h2>{{post.title}}</h2>
 <p>{{post.get_preview(25)}}</p>
 {% if post.can_edit %}
