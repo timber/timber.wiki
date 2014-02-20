@@ -258,7 +258,7 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 #### next
 
-###### `next`
+###### `next($by_taxonomy = false)`
 
 ###### Usage
 ```
@@ -267,6 +267,15 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 <p>{{post.next.get_preview(25)}}</p>
 ```
 
+... you can also retrieve the next post from that same category.
+
+```
+<h4>Next Entry:</h4>
+<h3>{{post.next('category').title}}</h3>
+<p>{{post.next('category').get_preview(25)}}</p>
+```
+
+In the future, other taxonomies should be supported but for now we're relying on WordPress's `get_adjacent_post` function which only accepts category as the taxonomy.
 
 * * *
 
@@ -297,7 +306,7 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 #### prev
 
-###### `prev`
+###### `prev($by_taxonomy = false)`
 
 ###### Usage
 ```
@@ -306,6 +315,15 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 <p>{{post.prev.get_preview(25)}}</p>
 ```
 
+... you can also retrieve the prior post from that same category.
+
+```
+<h4>Next Entry:</h4>
+<h3>{{post.prev('category').title}}</h3>
+<p>{{post.prev('category').get_preview(25)}}</p>
+```
+
+In the future, other taxonomies should be supported but for now we're relying on WordPress's `get_adjacent_post` function which only accepts category as the taxonomy.
 
 * * *
 
