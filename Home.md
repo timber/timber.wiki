@@ -99,7 +99,7 @@ If you need to include functions like `wp_head` or `wp_footer`:
 {{function('wp_footer')}}
 ```
 
-See "Integrate With WordPress" for more advanced usage.
+See ["Integrate With Wordpress"](https://github.com/jarednova/timber/wiki/WP-Integration) for more advanced usage.
 
 ## Documentation
 
