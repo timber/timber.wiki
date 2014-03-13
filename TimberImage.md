@@ -81,22 +81,28 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 These filters will help you get the most mileage out of TimberImage (though they can be performed on any valid image src). They use WordPress's built-in image resizing which will save the resulting image to your uploads directory. These are only processed once; subsequently the resize filter will see that the file exists in /uploads and use that file directly.
 
 #### resize
-##### `get_src|resize($width, $height = 0)`
+##### `get_src|resize($width, $height = 0, $crop = 'default')`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
 ###### Usage:
-```
+```html
 <img src="{{post.get_thumbnail.get_src|resize(600, 400)" />
 ```
 This will resize the image to 600 x 400 pixels.
 
-```
+```html
 <img src="{{post.get_thumbnail.get_src|resize(600)" />
 ```
 This will resize the image to 600 pixels wide. The height will be determined natually based on preserving the image's aspect ratio.
 
+```html
+<img src="{{post.get_thumbnail.get_src|resize(600, 400, 'top')" />
+```
+
+This will resize the image to 600 x 400 pixels. In cropping it will crop starting from the top edge. The other cropping options are: `default`(which generally crops from the center, but in vertical situations has a bias toward preserving the top of the image), `center`, `top`, `bottom`, `left` and `right`.
+
 ###### Arguments
-`$width` 
+`$width`
 Desired width of the image (required)
 
 `$height`

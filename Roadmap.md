@@ -28,19 +28,20 @@ This is a sketch right now, but trying to establish some map of all the muck tha
 			- TimberImage
 		- TimberTerm
 		- TimberUser
-		- TimberMenu/
-			- TimberMenuItem
 		- TimberSite/
 			- TimberTheme
 
 	Collections/
 		TimberCollection -
-			- TimberPagination
-			- TimberArchives
-		- TimberTaxonomy
 		- TimberTermsCollection
 		- TimberPostsCollection
 		- TimberUsersCollection
+
+	Navs/
+		- TimberMenu/
+			- TimberMenuItem
+		- TimberPagination
+		- TimberArchives
 
 	Helpers/
 		- TimberHelper
