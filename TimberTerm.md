@@ -54,7 +54,7 @@ To add arguments using the properties available to WordPress core's [get_terms](
 ## Posts with Terms
 
 ### Displaying a term's associated posts
-You often have to find the posts that have been tagged with a certian term (be it a category, tag or custom taxonomy). Timber makes it easy:
+You often have to find the posts that have been tagged with a certain term (be it a category, tag or custom taxonomy). Timber makes it easy:
 
 ```
 <h2>Posts tagged with "{{term.name}}"</h2>

@@ -35,7 +35,7 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 ###### Renders:
 
 ```
-<footer><p class="copyright">&copy; 2013 by The Daily Orange</p></footer>
+<footer><p class="copyright">&copy; 2014 by The Daily Orange</p></footer>
 ```
 
 
