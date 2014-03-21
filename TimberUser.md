@@ -10,7 +10,7 @@ This is used in Timber to represent users retrived from WordPress. You can call 
 
 ```html
 <h1 class="headline">{{post.post_title}}</h1>
-<p class="byline">By <a href="{{post.get_author.get_link">{{post.get_author.name}}</a></p>
+<p class="byline">By <a href="{{post.get_author.get_link}}">{{post.get_author.name}}</a></p>
 ```
 
 ### Initialize
