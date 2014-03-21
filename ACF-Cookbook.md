@@ -17,7 +17,7 @@ You can retrieve an image from a custom field, then use it in a Twig template. T
 
 ##### The quick way (for most situations)
 
-```
+```html
 <img src="{{TimberImage(post.get_field('hero_image')).src}}" />
 ```
 
@@ -25,7 +25,7 @@ You can retrieve an image from a custom field, then use it in a Twig template. T
 
 This is where we'll start in PHP.
 
-```
+```php
 /* single.php */
 $post = new TimberPost();
 if (isset($post->hero_image) && strlen($post->hero_image)){
@@ -40,7 +40,7 @@ Timber::render('single.twig', $data);
 
 You can now use all the above functions to transform your custom images in the same way, the format will be:
 
-```
+```html
 <img src="{{post.hero_image.src|resize(500, 300)}}" />
 ```
 
@@ -49,7 +49,7 @@ You can now use all the above functions to transform your custom images in the s
 ### Repeater field
 
 You can access repeater fields right in twig files now:
-```
+```html
 {# single.twig #}
 <h2>{{post.title}}</h2>
 <div class="my-list">
