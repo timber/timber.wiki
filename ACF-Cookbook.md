@@ -1,5 +1,17 @@
 Timber is designed to play nicely with (the amazing) [Advanced Custom Fields](http://www.advancedcustomfields.com/). It's not a requirement, of course.
 
+While data saved by ACF is available via `{{post.my_acf_field}}` you will often need to do some additional work to get back the _kind_ of data you want. For example, images are stored as image ID#s which you might want to translate into a specific image object. Read on to learn more about those specific exceptions.
+
+### WYSIWYG field (and other requiring text):
+```html
+<h3>{{post.title}}</h3>
+<div class="intro-text">
+     {{post.get_field('my_wysiwyg_field')}}
+</div>
+```
+
+This will apply your expected paragraph breaks and other pre-processing to the text.
+
 ### Image field type:
 You can retrieve an image from a custom field, then use it in a Twig template. The most reliable approach is this: When setting up your custom fields you'll want to save the `image_id` to the field. The image object, url, etc. _will_ work but it's not as fool-proof.
 
