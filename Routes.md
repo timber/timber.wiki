@@ -2,7 +2,7 @@ Among its other special powers, Timber implements modern routing in the Express.
 
 #### Some examples
 In your functions.php file, this can be called anywhere (don't hook it to init or another action or it might be called too late)
-```
+```php
 	Timber::add_route('blog/:name', function($params){
 		$query = 'posts_per_page=3&post_type='.$params['name'];
 		Timber::load_template('archive.php', $query);
@@ -12,7 +12,7 @@ In your functions.php file, this can be called anywhere (don't hook it to init o
 		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
 		Timber::load_template('archive.php', $query);
 	});
-	
+
 ```
 
 #### add_route
@@ -25,7 +25,7 @@ A `functions.php` where I want to display custom paginated content:
 	Timber::add_route('info/:name/page/:pg', function($params){
 		//make a custom query based on incoming path and run it...
 		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
-		
+
 		//load up a template which will use that query
 		Timber::load_template('archive.php', $query);
 	});
@@ -58,7 +58,7 @@ So in this example: `'info/:name/page/:pg'`, $params would have data for:
 * * *
 
 #### load_template
-###### `load_template($php_file, $query = null)`
+###### `load_template($php_file, $query = null, $force_header = 200, $template_params)`
 
 ###### Arguments:
 
@@ -67,3 +67,35 @@ A PHP file to load, in my experience this is usually your archive.php or a gener
 
 `$query`
 The query you want to use, it can accept a string or array just like Timber::get_posts -- use the standard WP_Query syntax
+
+`$force_header`
+Send an optional header. Defaults to 200 for 'Success/OK'
+
+`$template_params`
+Any data you want to send to the resulting view. Example:
+
+```php
+	/* functions.php */
+
+	Timber::add_route('info/:name/page/:pg', function($params){
+		//make a custom query based on incoming path and run it...
+		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
+
+		//load up a template which will use that query
+		$params = array();
+		$params['tobias'] = 'blue';
+		Timber::load_template('archive.php', $query, 200, $params);
+	});
+```
+
+```php
+	/* archive.php */
+
+	global $params;
+	echo $params['tobias']; //blue
+
+	/* the rest as normal... */
+	Timber::render('archive.twig', $context)
+```
+
+
