@@ -75,27 +75,27 @@ Send an optional header. Defaults to 200 for 'Success/OK'
 Any data you want to send to the resulting view. Example:
 
 ```php
-	/* functions.php */
+/* functions.php */
 
-	Timber::add_route('info/:name/page/:pg', function($params){
-		//make a custom query based on incoming path and run it...
-		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
+Timber::add_route('info/:name/page/:pg', function($params){
+	//make a custom query based on incoming path and run it...
+	$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
 
-		//load up a template which will use that query
-		$params = array();
-		$params['tobias'] = 'blue';
-		Timber::load_template('archive.php', $query, 200, $params);
-	});
+	//load up a template which will use that query
+	$params = array();
+	$params['tobias'] = 'blue';
+	Timber::load_template('archive.php', $query, 200, $params);
+});
 ```
 
 ```php
-	/* archive.php */
+/* archive.php */
 
-	global $params;
-	echo $params['tobias']; //blue
+global $params;
+echo $params['tobias']; //blue
 
-	/* the rest as normal... */
-	Timber::render('archive.twig', $context)
+/* the rest as normal... */
+Timber::render('archive.twig', $context)
 ```
 
 
