@@ -3,16 +3,15 @@ Among its other special powers, Timber implements modern routing in the Express.
 #### Some examples
 In your functions.php file, this can be called anywhere (don't hook it to init or another action or it might be called too late)
 ```php
-	Timber::add_route('blog/:name', function($params){
-		$query = 'posts_per_page=3&post_type='.$params['name'];
-		Timber::load_template('archive.php', $query);
-	});
+Timber::add_route('blog/:name', function($params){
+	$query = 'posts_per_page=3&post_type='.$params['name'];
+	Timber::load_template('archive.php', $query);
+});
 
-	Timber::add_route('blog/:name/page/:pg', function($params){
-		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
-		Timber::load_template('archive.php', $query);
-	});
-
+Timber::add_route('blog/:name/page/:pg', function($params){
+	$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
+	Timber::load_template('archive.php', $query);
+});
 ```
 
 #### add_route
@@ -21,14 +20,14 @@ In your functions.php file, this can be called anywhere (don't hook it to init o
 ###### Usage:
 A `functions.php` where I want to display custom paginated content:
 
-```
-	Timber::add_route('info/:name/page/:pg', function($params){
-		//make a custom query based on incoming path and run it...
-		$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
+```php
+Timber::add_route('info/:name/page/:pg', function($params){
+	//make a custom query based on incoming path and run it...
+	$query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.intval($params['pg']);
 
-		//load up a template which will use that query
-		Timber::load_template('archive.php', $query);
-	});
+	//load up a template which will use that query
+	Timber::load_template('archive.php', $query);
+});
 ```
 
 ###### Arguments:
