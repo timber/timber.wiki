@@ -22,6 +22,7 @@
 * [[TimberImage|TimberImage]]
 * [[TimberMenu|TimberMenu]]
 * [[TimberPost|TimberPost]]
+* [[TimberSite|TimberSite]]
 * [[TimberTerm|TimberTerm]]
 * [[TimberUser|TimberUser]]
 * [[Timber Filters|Filters]]
