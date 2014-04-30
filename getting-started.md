@@ -16,7 +16,7 @@ Brilliant! Open it up.
 {% extends "base.twig" %}
 {% block content %}
 	<div class="content-wrapper">
-		<article class="post-type-{{post.post_type}}" id="post-{{ID}}">
+		<article class="post-type-{{post.post_type}}" id="post-{{post.ID}}">
 			<section class="article-content">
 				<h1 class="article-h1">{{post.title}}</h1>
 				<h2 class="article-h2">{{post.subtitle}}</h2>
@@ -28,7 +28,7 @@ Brilliant! Open it up.
 {% endblock %}
 ```
 
-#### This is the fun part. 
+#### This is the fun part.
 
 ```html
 <h1 class="article-h1">{{post.title}}</h1>
@@ -60,8 +60,6 @@ This means that **single.twig** is using **base.twig** as its parent template. T
 {% block content %} / {% endblock %}
 ```
 If you were to peak into **base.twig** you would see a matching set of `{% block content %} / {% endblock %}` tags. **single.twig** is replacing the content of base's `{% block content %}` with its own.
-
-Yeah baby!
 
 ### Loop / Index page
 
