@@ -2,17 +2,17 @@ There's tons of stuff you can do with Twig and Timber filters to make complex tr
 
 If you want to see what's inside your TimberPost object (inside of `single.twig` or alike) you can run a:
 
-```
+```html
 {{post|print_r}}
 ```
 
-* * * 
+* * *
 
 #### Dates
 
 ##### Timber does bylines like a boss:
 
-```
+```html
 <p class="byline">
 	<span class="name">By {{post.author.name}}</span>
 	<span class="date">{{post.post_date|date('F j, Y')}}</span>
@@ -20,13 +20,13 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 ```
 
 ###### Renders:
-```
+```html
 <p class="byline"><span class="name">By Mr. WordPress</span><span class="date">September 28, 2013}}</span></p>
 ```
 
 ##### Nothing is worse than an out-of-date copyright year in the footer. Nothing.
 
-```
+```html
 <footer>
 	<p class="copyright">&copy; {{"now"|date('Y')}} by {{bloginfo('name')}}</p>
 </footer>
@@ -34,57 +34,57 @@ If you want to see what's inside your TimberPost object (inside of `single.twig`
 
 ###### Renders:
 
-```
+```html
 <footer><p class="copyright">&copy; 2014 by The Daily Orange</p></footer>
 ```
 
 
-* * * 
+* * *
 
 #### Standard transforms
 
 ##### Automatically link URLs, email addresses, twitter @s and #s
-```
+```html
 <p class="tweet">{{post.content|twitterify}}</p>
 ```
 
 ##### Run WordPress's auto-paragraph filter
-```
+```html
 <p class="content">{{post.my_custom_text|wpautop}}</p>
 ```
 
 ##### Run WordPress shortcodes over a block of text
-```
+```html
 <p class="content">{{post.my_custom_text|shortcodes}}</p>
 ```
 
 ##### Code samples? Lord knows I've got 'em:
-```
+```html
 <div class="code-sample">{{post.code_samples|pretags}}</div>
 ```
 
 ##### Functions inside of your templates, plugin calls:
 Old template:
-```
+```html
 <p class="entry-meta"><?php twentytwelve_entry_meta(); ?></p>
 ```
 
 Timber-fied template:
-```
+```html
 <p class="entry-meta">{{function('twentytwelve_entry_meta')}}</p>
 ```
 
 ##### Functions "with params" inside of your templates, plugin calls:
 Old template:
-```
+```html
 <p class="entry-meta"><?php get_the_title('post.ID'); ?></p>
 ```
 
 Timber-fied template:
-```
+```html
 <p class="entry-meta">{{function('get_the_title', post.ID)}}</p>
 ```
-* * * 
+* * *
 
 ### Internationalization
 
@@ -93,12 +93,12 @@ Timber-fied template:
 Timber comes built-in with your ordinary gettext function __() for l10n.
 
 Old template:
-```
+```html
 <p class="entry-meta"><?php _e('Posted on', 'my-text-domain') ?> [...]</p>
 ```
 
 Timber-fied template:
-```
+```html
 <p class="entry-meta">{{__('Posted on', 'my-text-domain')}} [...]</p>
 ```
 
@@ -107,12 +107,12 @@ Timber-fied template:
 You can even use sprintf-type placeholders, using the `format` filter:
 
 Old template:
-```
+```html
 <p class="entry-meta"><?php printf( __('Posted on %s', 'my-text-domain'), $posted_on_date ) ?></p>
 ```
 
 Timber-fied template:
-```
+```html
 <p class="entry-meta">{{__('Posted on %s', 'my-text-domain')|format(posted_on_date)}}</p>
 ```
 
@@ -138,20 +138,20 @@ A nicer solution is to add a special Twig parser to POEdit using the parser for 
 ### Debugging
 
 ##### What properties are inside my object?
-```
+```html
 {{post|print_r}}
 ```
 
 ##### What properties and _methods_ are inside my object?
 
 Warning: Experimental!
-```
+```html
 {{post|print_a}}
 ```
 This outputs both the database stuff (like {{post.post_content}}) and the contents of methods (like {{post.thumbnail}})
 
 ##### What type of object am I working with?
-```
+```html
 {{post|get_class}}
 ```
 
