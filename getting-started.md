@@ -54,16 +54,62 @@ It gets better. Let's explain some other concepts.
 {% extends "base.twig" %}
 ```
 
-This means that `single.twig` is using `base.twig` as its parent template. That's why you don't see any `<head>`, `<header>`, or `<footer>` tags, those site-wide (usually) things are all controlled in `base.twig`.
+This means that `single.twig` is using `base.twig` as its parent template. That's why you don't see any `<head>`, `<header>`, or `<footer>` tags, those site-wide (usually) things are all controlled in `base.twig`. You can create any number of base files to extend from (the "base" naming convention is recommended, but not requrired).
 
-What if you want modify
+What if you want modify `<head>`, etc? Read on to learn all about blocks.
 
-If they're not? No prob, you can make single extend `base-single.twig` or just include _all_ the markup inside of `single.twig`.
+### Blocks
+Blocks are the single most important and powerful concept in managing your templates. The [official Twig Documentationn](http://twig.sensiolabs.org/doc/templates.html#template-inheritance) has more details. Let's cover the basics.
+
+In `single.twig` you see opening and closing block declarations that surround the main page contents.
 
 ```html
-{% block content %} / {% endblock %}
+{% block content %} {# other stuff here ... #} {% endblock %}
 ```
 If you were to peak into **base.twig** you would see a matching set of `{% block content %} / {% endblock %}` tags. **single.twig** is replacing the content of base's `{% block content %}` with its own.
+
+##### Nesting Blocks, Multiple Inheritance
+This is when things get really cool. Whereas most people use PHP includes in a linear fashion, you can create infinite levels of nested blocks to particularly control your page templates. For example, let's say you occasionally want to replace the title/headline on your `single.twig` template with a custom image or typography.
+
+For this demo let's assume that the name of the page is "All about Jared" (making its slug `all-about-jared`). First, I'm going to surround the part of the template I want to control with block declarations:
+
+```html
+{# single.twig #}
+{% extends "base.twig" %}
+{% block content %}
+	<div class="content-wrapper">
+		<article class="post-type-{{post.post_type}}" id="post-{{post.ID}}">
+			<section class="article-content">
+				{% block headline %}
+					<h1 class="article-h1">{{post.title}}</h1>
+					<h2 class="article-h2">{{post.subtitle}}</h2>
+				{% endblock %}
+				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.display_date }}</p>
+				{{post.content}}
+			</section>
+		</article>
+	</div> <!-- /content-wrapper -->
+{% endblock %}
+```
+
+Compared to the earlier example of this page, we now have the `{% block headline %}` bit surrounding the `<h1>` and `<h2>`.
+
+To inject my custom bit of markup, I'm going to create a file called `single-all-about-jared.twig` in the `views` directory. The logic for which template should be selected is controlled in `single.php` but generally follows WordPress conventions on Template Hierarchy. Inside that file, all I need is...
+
+```php
+{# single-all-about-jared.twig #}
+{% extends "single.twig" %}
+{% block headline %}
+	<h1><img src="/wp-content/uploads/2014/05/jareds-face.jpg" alt="Jared's Mug"/></h1>
+{% endblock %}
+```
+
+So two big concepts going on here:
+
+1. **Multiple Inheritance** I'm extending `{% single.twig %}`, which itself extends `{% base.twig %}`. Thus we stay true to DRY and don't have very similar code between my two templates hanging around.
+2. **Nested Blocks** `{% block headline %}` is located inside `{% block content %}`. So while I'm replacing the headline, I get to keep all the other markup and variables found in the parent template.
+
+What if you want to **add** to the block as opposed to replace? No prob, just call `{{ parent() }}` where the parent's content should go.
 
 ### Loop / Index page
 
@@ -129,4 +175,14 @@ We're now going to grab the posts that are inside the loop and stick them inside
 ```php
 Timber::render('index.twig', $context);
 ```
-We're now telling Twig to grab **index.twig** and send it our data object.
+We're now telling Twig to find **index.twig** and send it our data object.
+
+Timber will looks first in the child theme and then fallsback to the parent theme (same as WordPress logic). The official load order is...
+
+1. User-defined locations
+2. Directory of calling PHP script (but not theme)
+3. Child theme
+4. Parent theme
+5. Directory of calling PHP script (including the theme)
+
+... item 2 is inserted above others so that if you're using Timber in a plugin it will use the twig files in the plugin's directory.
