@@ -1,13 +1,13 @@
 ### Other Getting Started Articles
-1. [Setup](Getting-Started:-Setup)
+1. [Setup](Getting-Started%3A-Setup)
 2. This one.
 
 
 ## Your first Timber project
 ### Let's start with your single post
-Find this file: (btw if you have no idea what I'm talking about you should go to the [setup article](Getting-Started:-Setup)
+Find this file: (btw if you have no idea what I'm talking about you should go to the [setup article](Getting-Started%3A-Setup)
 ```html
-	wp-content/themes/[timber-starter-theme]/views/single.twig
+	wp-content/themes/{timber-starter-theme}/views/single.twig
 ```
 
 Brilliant! Open it up.
@@ -54,7 +54,11 @@ It gets better. Let's explain some other concepts.
 {% extends "base.twig" %}
 ```
 
-This means that **single.twig** is using **base.twig** as its parent template. That's why you don't see any `<head>`, `<header>`, or `<footer>` tags, those site-wide (usually) things are all controlled in base.twig. If they're not? no prob, you can make single extend **base-single.twig** or just include _all_ the markup inside of single.twig.
+This means that `single.twig` is using `base.twig` as its parent template. That's why you don't see any `<head>`, `<header>`, or `<footer>` tags, those site-wide (usually) things are all controlled in `base.twig`.
+
+What if you want modify
+
+If they're not? No prob, you can make single extend `base-single.twig` or just include _all_ the markup inside of `single.twig`.
 
 ```html
 {% block content %} / {% endblock %}

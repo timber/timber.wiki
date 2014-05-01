@@ -25,11 +25,14 @@ Like where twentyeleven and twentytwelve live. The Timber Starter will live at t
 You should now have
 
 	/wp-content/themes/timber-starter-theme
-	
+
 You should probably **rename** this to something better
 
 ### 1. Activate Timber
 It will be in wp-admin/plugins.php
 
 ### 2. Select your theme in WordPress
-Notice the numbers? Make sure you select the Timber-enabled theme **after** you activate the plugin. The theme will crash unless Timber is activated. Use the **timber-starter-theme** theme from the step above (or whatever you renamed it). 
+Make sure you select the Timber-enabled theme **after** you activate the plugin. The theme will crash unless Timber is activated. Use the **timber-starter-theme** theme from the step above (or whatever you renamed it).
+
+### 3. Let's write our theme!
+Continue ahead in [Part 2](getting-started)
