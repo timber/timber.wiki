@@ -154,7 +154,7 @@ Returns an array of children on the post as TimberPosts (or other claass as you 
 You might want to restrict to certain types of children in case other stuff gets all mucked in there. You can use 'parent' to use the parent's post type
 
 `$childPostClass = 'TimberPost``
-What class to use when returning child post objects. As you become a Timber pro, you might find yourself extending TimberPost for your site or app (obviously, totally optional)
+What class to use when returning child post objects. As you become a Timber pro, you might find yourself extending TimberPost for your site or app (optional)
 
 ###### Returns
 **Array** of TimberPost objects
@@ -171,14 +171,14 @@ A `single.twig` where I want to display the comments that people have left me:
 ```
 	<h4>Comments:</h4>
 	{% for comment in post.comments %}
-		<div class="comment-{{comment.ID}}">
+		<div class="comment-{{comment.ID}} comment-order-{{loop.index}}">
 			<p>{{comment.author.name}} said:</p>
-			<p>{{comment.comment_content|wpautop}}</p>
+			<p>{{comment.content}}</p>
 		</div>
 	{% endfor %}
 ```
 
-There's some cool stuff going on here. You might want to read Twig's documentation on [for loops](http://twig.sensiolabs.org/doc/tags/for.html#for). What's that `wpautop` thing? It's a custom [filter](http://twig.sensiolabs.org/doc/templates.html#filters) available in Timber that will add the `<p>` tags if one of my commenters has a lot to say.
+There's some cool stuff going on here. You might want to read Twig's documentation on [for loops](http://twig.sensiolabs.org/doc/tags/for.html#for).
 
 ###### Arguments:
 
@@ -370,9 +370,9 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 
 ###### Arguments
 
-`$tax = 'any'` What taxonomy to pull from, defaults to all of 'em. You can use custom ones, or built-in WordPress taxonomies (category, tag). Timber plays nice and figures out that tag/tags/post_tag are all the same (and categories/category), for custom taxonomies you're on your own.
+`$tax = 'any'` What taxonomy to pull from, defaults to all of them. You can use custom ones, or built-in WordPress taxonomies (category, tag). Timber plays nice and figures out that tag/tags/post_tag are all the same (and categories/category), for custom taxonomies you're on your own.
 
-`$merge = true` Should the resulting array be one big one? Or should it be an array of sub-arrays for each taxonomy?
+`$merge = true` Should the resulting array be one big one (true)? Or should it be an array of sub-arrays for each taxonomy (false)?
 
 ###### Returns:
 **Array** of [TimberTerms](TimberTerm) for you to use as you will.
