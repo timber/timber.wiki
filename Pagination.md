@@ -47,7 +47,11 @@ So let's say you want to paginate things on `page-events.php` where you list ite
         'posts_per_page' => 5,
         'paged' => $paged
     );
-    query_posts($args);
+    /* THIS LINE IS CRUCIAL */
+    /* in order for WordPress to know what to paginate */
+    /* your args have to be the defualt query */
+        query_posts($args);
+    /* make sure you've got query_posts in your .php file */
     $context['posts'] = Timber::get_posts();
     $context['pagination'] = Timber::get_pagination();
     Timber::render('page-events.twig', $context);
