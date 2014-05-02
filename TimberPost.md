@@ -99,6 +99,8 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 - [content](TimberPost#content)
 - [display_date](TimberPost#display_date)
 - [edit_link](TimberPost#edit_link)
+- [get_field](TimberPost#get_field)
+- [has_term](TimberPost#has_term)
 - [link](TimberPost#link)
 - [next](TimberPost#next)
 - [path](TimberPost#path)
@@ -199,6 +201,11 @@ What class to use when returning Comment objects. As you become a Timber pro, yo
 
 * * *
 
+#### comment_count
+#####
+
+* * *
+
 #### content
 ###### `content($length = 0, $page = 0)`
 The grand-daddy of them all. This guy will return your posts content with WordPress filters run on it (like for shortcodes and wpautop).
@@ -228,7 +235,7 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 Here we take whatever date formatting you've set in the WordPress admin and apply it to the post_date.
 
 ###### Usage:
-```
+```html
 <h1 class="headline">{{post.title}}</h1>
 <p class="dateline">Posted on {{post.display_date}}</p>
 ```
@@ -239,6 +246,52 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 
 ###### Returns
 **String** (of the date) -- something like "June 20, 2013"
+
+* * *
+
+#### get_field
+
+###### `get_field($field_name)`
+
+Return a custom field, triggering filters/processing/actions on that specific field. Other plugins like Advanced Custom Fields, Pods, etc. can use this to send data that's more robust than what is simply stored in the field in the `post_meta` table.
+
+###### Usage:
+```html
+<h1>My favorite movies:</h1>
+<ol>
+{% for movie in post.get_field('my_movie_repeater') %}
+	<li><a href="{{movie.imdb_link}}">{{movie.title}}</a></li>
+{% endfor %}
+</ol>
+```
+
+###### Arguments:
+`$field` (string, required)
+The field name to retrive and process.
+
+###### Returns
+Mixed
+
+* * *
+
+#### has_term
+
+###### `has_term($term_name_or_id, $taxonomy = 'all')`
+
+Test for whether a post has a particular term on it or not. By default it tests against all taxonomies, but the user can look at a specific taxonomy
+
+###### Usage:
+```html
+<h1>{{post.title}}</h1>
+{% if post.has_term('gallery') %}
+	<p>Photo gallery by {{post.author.name}}</p>
+{% else %}
+	<p>Article by {{post.author.name}}</p>
+{% endif %}
+```
+
+###### Arguments:
+`$term_name_or_id` (string or int, required)
 
 * * *
 
