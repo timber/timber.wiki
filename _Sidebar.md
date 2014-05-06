@@ -5,6 +5,7 @@
 * [[Tools for working with Twig]]
 
 ### Cookbooks
+* [[Debugging]]
 * [[Route Custom URLs|routes]]
 * [[Add a Sidebar|sidebar]]
 * [[Do Stuff with Images|Image-cookbook]]
