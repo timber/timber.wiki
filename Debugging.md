@@ -24,7 +24,7 @@ You can also dump _everything_ sent to your template via:
 
 This will give you something like:
 
-<img src="http://i.imgur.com/5ZD8VDd.png" />
+<a href="http://imgur.com/5ZD8VDd"><img src="http://i.imgur.com/5ZD8VDd.png" title="Hosted by imgur.com"/></a>
 
 * * *
 
