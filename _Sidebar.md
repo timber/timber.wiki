@@ -4,19 +4,24 @@
 * [[Getting Started Pt. 2: Themeing|getting-started]]
 * [[Tools for working with Twig]]
 
-### Cookbooks
+### Guides
+* [[Advanced Custom Fields|ACF-Cookbook]]
+* [[Caching|Performance]]
 * [[Debugging]]
-* [[Route Custom URLs|routes]]
-* [[Add a Sidebar|sidebar]]
-* [[Do Stuff with Images|Image-cookbook]]
-* [[Do Stuff with Text|Text-Cookbook]]
-* [[Work with Advanced Custom Fields|ACF-Cookbook]]
-* [[Paginate|Pagination]]
-* [[Make Menus|TimberMenu]]
-* [[Integrate with WordPress|WP-Integration]]
-* [[Improve Performance & Caching|Performance]]
+* [[Image Manipulation|Image-cookbook]]
+* [[Menus|TimberMenu]]
+* [[Pagination|Pagination]]
+* [[Performance & Caching|Performance]]
+* [[Routing|routes]]
+* [[Sidebars|sidebar]]
+* [[Text Manipulation|Text-Cookbook]]
+* [[WordPress Integration|WP-Integration]]
+
+* * *
+
+* [[Configure Template Locations|Configure Template Locations]]
 * [[Extend Timber | Extending-Timber]]
-* [[Configure Template Locations]]
+
 
 ### Object Reference
 * [[Timber|Timber-docs]]
