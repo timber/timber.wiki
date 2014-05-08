@@ -15,7 +15,7 @@
 * [[Routing|routes]]
 * [[Sidebars|sidebar]]
 * [[Text Manipulation|Text-Cookbook]]
-* [[Widgets (Dynamic Sidebar)]|Sidebar#method-3-dynamic]]
+* [[Widgets (Dynamic Sidebar)|Sidebar#method-3-dynamic]]
 * [[WordPress Integration|WP-Integration]]
 
 * * *
