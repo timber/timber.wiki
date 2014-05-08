@@ -4,7 +4,7 @@
 Let's say every page on the site has the same content going into its sidebar. If so, you would:
 * Create a `sidebar.php` file in your theme directory (so `wp-content/themes/mytheme/sidebar.php`)
 
-```
+```php
 # sidebar.php #
 $context = array();
 $context['widget'] = my_function_to_get_widget();
@@ -23,21 +23,21 @@ Timber::render('single.twig', $context);
 
 * In the final twig file make sure you reserve a spot for your sidebar:
 
-```
+```html
 # single.twig #
 <aside class="sidebar">
 	{{sidebar}}
 </aside>
 ```
 
-* * * 
+* * *
 
 ### Method 2: Twig file
 In this example, you would populate your sidebar from your main PHP file (home.php, single.php, archive.php, etc).
 
 * Make a Twig file for what your sidebar should be...
 
-```
+```html
 # views/sidebar-related.twig #
 <h3>Related Stories</h3>
 {% for post in related %}
@@ -47,7 +47,7 @@ In this example, you would populate your sidebar from your main PHP file (home.p
 
 * Send data to it via your main PHP file
 
-```
+```php
 # single.php #
 $context = Timber::get_context();
 $post = new TimberPost();
@@ -62,7 +62,7 @@ Timber::render('single.twig', $context);
 ```
 * In the final twig file make sure you have spot for your sidebar
 
-```
+```html
 # single.twig #
 <aside class="sidebar">
 	{{sidebar}}
@@ -73,12 +73,12 @@ Timber::render('single.twig', $context);
 ### Method 3: Dynamic
 This is using WordPress's built-in dyanmic_sidebar tools (which, confusingly, are referred to as "Widgets" in the interface). Since sidebar is already used; I used widgets in the code to describe these:
 
-```
+```php
 $context = array();
 $context['dynamic_sidebar'] = Timber::get_widgets('dynamic_sidebar');
 Timber::render('sidebar.twig', $context);
 ```
-```
+```html
 <aside class="my-sidebar">
 {{dynamic_sidebar}}
 </aside>
