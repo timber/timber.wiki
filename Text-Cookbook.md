@@ -1,13 +1,5 @@
 There's tons of stuff you can do with Twig and Timber filters to make complex transformations easy (and fun!)
 
-If you want to see what's inside your TimberPost object (inside of `single.twig` or alike) you can run a:
-
-```html
-{{post|print_r}}
-```
-
-* * *
-
 #### Dates
 
 ##### Timber does bylines like a boss:
@@ -139,7 +131,7 @@ A nicer solution is to add a special Twig parser to POEdit using the parser for 
 
 ##### What properties are inside my object?
 ```html
-{{post|print_r}}
+{{dump(post)}}
 ```
 
 ##### What properties and _methods_ are inside my object?
