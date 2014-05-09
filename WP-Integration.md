@@ -13,7 +13,7 @@ Timber plays nice with your existing WordPress setup. You can still use other pl
 ### the_content
 You're probably used to calling `the_content()` in your theme file. This is good. Before outputting, WordPress will run all the filters and actions that your plugins and themes are using. If you want to get this into your new Timber theme (and you probably do). Call it like this:
 
-```
+```php
 <div class="my-article">
    {{post.content}}
 </div>
@@ -21,12 +21,12 @@ You're probably used to calling `the_content()` in your theme file. This is good
 
 This differs from `{{post.post_content}}` which is the raw text stored in your database
 
-* * * 
+* * *
 
 ### Scripts + Stylesheets
 What happened to `wp_head()` and `wp_footer()`? Don't worry, they haven't gone away. In fact, they have a home now in the `Timber::get_context()` object. When you setup your PHP file, you should do something like this:
 
-```
+```php
 /* single.php */
 $data = Timber::get_context();
 $data['post'] = new TimberPost();
@@ -35,7 +35,7 @@ Timber::render('single.twig', $data);
 
 Now in the corresponding Twig file:
 
-```
+```php
 {# single.twig #}
 <html>
 	<head>
@@ -64,13 +64,13 @@ No.
 
 Let's say you modified twentyeleven and need some of the functions back. Here's the quick-and-dirty way:
 
-```
+```php
 <div class="posted-on">{{function("twentyeleven_posted_on")}}</div>
 ```
 
 Oh. That's not so bad. What if there are arguments? Easy:
 
-```
+```php
 {# single.twig #}
 <div class="admin-tools">
 	{{function('edit_post_link', 'Edit', '<span class="edit-link">', '</span>')}}
@@ -79,7 +79,7 @@ Oh. That's not so bad. What if there are arguments? Easy:
 
 Nice! Any gotchas? Unfortunately yes. While the above example will totally work in a single.twig file it will not in a loop. Why? Single.twig/single.php retain the context of the current post. Thus for a function like `edit_post_link` (which will try to guess the ID# of the post you want to edit, based on the current post in the loop), the same function requires some modification in a file like `archive.twig` or `index.twig`. There, you will need to explicitly set the post ID:
 
-```
+```php
 {# index.twig #}
 <div class="admin-tools">
 	{{function('edit_post_link', 'Edit', '<span class="edit-link">', '</span>', post.ID)}}
@@ -90,7 +90,7 @@ You can also use `fn('my_function')` as an alias.
 
 For a less quick-and-dirty way, you can use the TimberFunctionWrapper. This class sets up your PHP functions as functions you can use in you Twig templates. It will execute them only when you actually call them in your template. You can quickly set up a TimberFunctionWrapper using `TimberHelper`:
 
-```
+```php
 /**
  * @param string $function_name
  * @param array (optional) $defaults
@@ -102,7 +102,7 @@ TimberHelper::function_wrapper( $function_name, $defaults = array(), $return_out
 
 So if you want to add `edit_post_link` to your context, you can do something like this:
 
-```
+```php
 /* single.php */
 $data = Timber::get_context();
 $data['post'] = new TimberPost();
@@ -112,7 +112,7 @@ Timber::render('single.twig', $data);
 
 Now you can use it like a 'normal' function:
 
-```
+```php
 {# single.twig #}
 <div class="admin-tools">
     {{edit_post_link}}
@@ -128,11 +128,44 @@ Now you can use it like a 'normal' function:
 
 #### Actions
 
-```
+Call them in your Twig template...
+
+```php
 {% do action('my_action') %}
-{% do action('my_action',param1,param2,...) %}
+{% do action('my_action_with_args', 'foo', 'bar') %}
 ```
-The `do` tag works just like `{{` but it will prevent any output.
+
+... in your `functions.php` file:
+
+```php
+add_action('my_action', 'my_function');
+
+function my_function($context){
+	//$context stores the template context in case you need to reference it
+}
+```
+
+```php
+add_action('my_action_with_args', 'my_function_with_args', 10, 2);
+
+function my_function_with_args($foo, $bar){
+	echo 'I say '.$foo.' and '.$bar;
+}
+```
+
+You can still get the context object when passing args, it's always the _last_ argument...
+
+```php
+add_action('my_action_with_args', 'my_function_with_args', 10, 3);
+
+function my_function_with_args($foo, $bar, $context){
+	echo 'I say '.$foo.' and '.$bar. ' for the post with title '.$context['post']->post_title;
+}
+```
+
+Please note the argument count that WordPress requires for `add_action`
+
+
 
 #### Filters
 
@@ -148,7 +181,7 @@ The `do` tag works just like `{{` but it will prevent any output.
 Everyone loves widgets!
 Of course they do...
 
-```
+```php
 $data['footer_widgets'] = Timber::get_widgets('footer_widgets');
 ```
 
@@ -156,7 +189,7 @@ $data['footer_widgets'] = Timber::get_widgets('footer_widgets');
 
 Then use it in your template:
 
-```
+```php
 {# base.twig #}
 <footer>
 	{{footer_widgets}}
@@ -172,9 +205,8 @@ You can also use twig templates for your widgets!
 Let's imagine we want a widget that shows a random number each time it is rendered.
 
 Inside the widget class, the widget function is used to show the widget:
-```
-public function widget($args, $instance)
-{
+```php
+public function widget($args, $instance) {
 	$number = rand();
 	Timber::render('random-widget.twig', array('args' => $args, 'instance' => $instance, 'number' => $number));
 }
