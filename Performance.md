@@ -79,7 +79,7 @@ This may save yet another few processor cycles.
 
 * * *
 
-### Cache the Twig File
+### Cache the Twig File (but not the data)
 Every time you render a `.twig` file, Twig compiles all the html tags and variables into a big, nasty blob of function calls and echo statements that actually gets run by PHP. In general, this is pretty efficient. However, you can cache the resulting PHP blob by turning on Twig's cache via:
 
 ```php
