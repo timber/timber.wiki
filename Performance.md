@@ -131,7 +131,7 @@ $context = Timber::get_context();
 $context['post'] = new TimberPost();
 $context['whatever'] = get_my_foo();
 Timber::render('single.twig', $context, 600);
-echo Timber::stop_timer($start); //this reports the time diff by passing the $start time
+echo TimberHelper::stop_timer($start); //this reports the time diff by passing the $start time
 ```
 
 
