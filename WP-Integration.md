@@ -126,7 +126,7 @@ Now you can use it like a 'normal' function:
 {# Calls edit_post_link with all defaults, except for second argument #}
 ```
 
-#### Actions
+## Actions
 
 Call them in your Twig template...
 
@@ -168,7 +168,7 @@ Please note the argument count that WordPress requires for `add_action`
 
 
 
-#### Filters
+## Filters
 
 ```
 {{ post.content|apply_filters('my_filter') }}
