@@ -53,7 +53,7 @@ This method implements the Twig Cache Extension. It adds the cache tag, for use 
 {% endcache %}
 ```
 
-`'index/content'` will be used as annotation (ie. label) for the cache, while `posts` will be encoded with all its public fields.
+`'index/content'` will be used as annotation (ie. label) for the cache, while `posts` will be encoded with all its public fields. You can use anything for the label ("foo", "elephant", "single-posts", whatever).
 
 The mechanism behind it is the same as with render - the cache key is determined based on a hash of the object/array passed in (in the above example posts).
 
@@ -80,12 +80,12 @@ This may save yet another few processor cycles.
 * * *
 
 ### Cache the Twig File
-Every time you render a `.twig` file, Twig compiles all the html tags and variables into a big, nasty blob of function calls and echo statements that acutally gets run by PHP. In general, this is pretty efficent. However, you can cache the resulting PHP blob by turning on Twig's cache via:
+Every time you render a `.twig` file, Twig compiles all the html tags and variables into a big, nasty blob of function calls and echo statements that actually gets run by PHP. In general, this is pretty efficient. However, you can cache the resulting PHP blob by turning on Twig's cache via:
 
 ```php
 /* functions.php */
 if (class_exists('Timber')){
-	Timber::$twig_cache = true;
+	Timber::$cache = true;
 }
 ```
 You can look in your your `/wp-content/plugins/timber/twig-cache` directory to see what these files look like.
@@ -93,6 +93,29 @@ You can look in your your `/wp-content/plugins/timber/twig-cache` directory to s
 
 * * *
 ### Cache the PHP data
+Sometimes the most expensive parts of the operations are generating the data needed to populate the twig template. You can of course use WordPress's default [Transient API](http://codex.wordpress.org/Transients_API) to store this data.
+
+You can also use some [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) to make the checking/saving/retrieving of transient data a bit easier:
+
+```php
+/* home.php */
+
+$context = Timber::get_context();
+$context['main_stories'] = TimberHelper::transient('main_stories', function(){
+	$posts = Timber::get_posts();
+	//do something expensive with these posts
+	$extra_teases = get_field('my_extra_teases', 'options');
+	foreach($extra_teases as &$tease){
+		$tease = new TimberPost($tease);
+	}
+	$main_stories = array();
+	$main_stories['posts'] = $posts;
+	$main_stories['extra_teases'] = $extra_teases;
+	return $main_stories;
+}, 600);
+Timber::render('home.twig', $context);
+```
+Here `main_stories` is a totally made-up variable. It could be called `foo`, `bar`, `elephant`, etc.
 
 * * *
 
