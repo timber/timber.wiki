@@ -29,7 +29,7 @@ Timber::render(
 
 The cache modes are:
 
-```
+```php
 TimberLoader::CACHE_NONE /** Disable caching **/
 TimberLoader::CACHE_OBJECT /** WP Object Cache **/
 TimberLoader::CACHE_TRANSIENT  /** Transients **/
@@ -62,9 +62,13 @@ The cache method used is always the default mode, set using the bespoke filter (
 This method allows for very fine-grained control over what parts of templates are being cached and which are not. When applied on resource-intensive sections, the performance difference is huge.
 
 In your cache, the eventual key will be:
-`$annotation . '__GCS__' . $key`
+```php
+$annotation . '__GCS__' . $key
+```
 that is in this scenario
-`'single__GCS__' . md5( json_encode( $context['post'] ) )`
+```php
+'index/content__GCS__' . md5( json_encode( $context['post'] ) )
+```
 
 ###### Extra: TimberKeyGeneratorInterface
 
@@ -76,4 +80,36 @@ This may save yet another few processor cycles.
 * * *
 
 ### Cache the Twig File
+Every time you render a `.twig` file, Twig compiles all the html tags and variables into a big, nasty blob of function calls and echo statements that acutally gets run by PHP. In general, this is pretty efficent. However, you can cache the resulting PHP blob by turning on Twig's cache via:
+
+```php
+/* functions.php */
+if (class_exists('Timber')){
+	Timber::$twig_cache = true;
+}
+```
+You can look in your your `/wp-content/plugins/timber/twig-cache` directory to see what these files look like.
+
+
+* * *
+### Cache the PHP data
+
+* * *
+
+### Measuring Performance
+Some tools like Debug Bar may not properly measure performance because its data (as in, the actual HTML it's generating to tell you the timing, number of queries, etc.) is swept-up by the page's cache.
+
+Timber provides some quick shortcuts to measure page timing. Here's an example of them in action...
+
+```php
+/* single.php */
+$start = TimberHelper::start_timer(); //this generates a starting time
+$context = Timber::get_context();
+$context['post'] = new TimberPost();
+$context['whatever'] = get_my_foo();
+Timber::render('single.twig', $context, 600);
+echo Timber::stop_timer($start); //this reports the time diff by passing the $start time
+```
+
+
 
