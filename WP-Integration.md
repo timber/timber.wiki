@@ -160,13 +160,14 @@ You can still get the context object when passing args, it's always the _last_ a
 add_action('my_action_with_args', 'my_function_with_args', 10, 3);
 
 function my_function_with_args($foo, $bar, $context){
-	echo 'I say '.$foo.' and '.$bar. ' for the post with title '.$context['post']->post_title;
+	echo 'I say '.$foo.' and '.$bar. ';
+	echo 'For the post with title '.$context['post']->post_title;
 }
 ```
 
 Please note the argument count that WordPress requires for `add_action`
 
-
+* * *
 
 ## Filters
 
