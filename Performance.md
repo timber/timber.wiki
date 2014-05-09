@@ -1,7 +1,11 @@
-# Performance
+Timber, especially in conjunction with WordPress and Twig, offers a variety of caching strategies to optimize performance. Here's a quick rundown of some of the options, ranked in order of most-broad to most-focused.
 
+### Cache Everything
+You can still use plugins like [W3 Total Cache](https://wordpress.org/plugins/w3-total-cache/) in conjunction with Timber. In most settings, this will _skip_ the Twig/Timber layer of your files and serve static pages via whatever mechanism the plugin or settings dictate
 
-### Top-Level Caching
+* * *
+
+### Cache the Entire Twig File and Data
 
 When rendering, use the `$expires` argument in `Timber::render`. For example:
 
@@ -35,7 +39,9 @@ TimberLoader::CACHE_USE_DEFAULT /** Use whatever caching mechanism is set as the
 
 This method is very effective, but crude - the whole template is cached. So if you have any context dependent sub-views (eg. current user), this mode won't do.
 
-###  Template based caching
+* * *
+
+### Cache _Parts_ of the Twig File and Data
 
 This method implements the Twig Cache Extension. It adds the cache tag, for use in templates. Best shown by example:
 
@@ -47,15 +53,27 @@ This method implements the Twig Cache Extension. It adds the cache tag, for use 
 {% endcache %}
 ```
 
+`'index/content'` will be used as annotation (ie. label) for the cache, while `posts` will be encoded with all its public fields.
+
 The mechanism behind it is the same as with render - the cache key is determined based on a hash of the object/array passed in (in the above example posts).
 
 The cache method used is always the default mode, set using the bespoke filter (by default, transient cache).
 
 This method allows for very fine-grained control over what parts of templates are being cached and which are not. When applied on resource-intensive sections, the performance difference is huge.
 
-### Extra: TimberKeyGeneratorInterface
+In your cache, the eventual key will be:
+`$annotation . '__GCS__' . $key`
+that is in this scenario
+`'single__GCS__' . md5( json_encode( $context['post'] ) )`
+
+###### Extra: TimberKeyGeneratorInterface
 
 Instead of hashing a whole object, you can specify the cache key in the object itself. If the object implements TimberKeyGeneratorInterface, it can pass a unique key through the method get_cache_key. That way a class can for example simply pass last_updated as the unique key.
 If arrays contain the key _cache_key, that one is used as cache key.
 
 This may save yet another few processor cycles.
+
+* * *
+
+### Cache the Twig File
+
