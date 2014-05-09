@@ -1,5 +1,14 @@
 Timber, especially in conjunction with WordPress and Twig, offers a variety of caching strategies to optimize performance. Here's a quick rundown of some of the options, ranked in order of most-broad to most-focused.
 
+You can...
+- [Cache Everything](Peformance#overview)
+- [Cache the Entire Twig File and Data](TimberPost#initialize)
+- [Cache Parts of the Twig File and Data](TimberPost#properties)
+- [Cache the Twig File](TimberPost#methods)
+- [Cache the PHP data](TimberPost#methods)
+
+* * *
+
 ### Cache Everything
 You can still use plugins like [W3 Total Cache](https://wordpress.org/plugins/w3-total-cache/) in conjunction with Timber. In most settings, this will _skip_ the Twig/Timber layer of your files and serve static pages via whatever mechanism the plugin or settings dictate
 
