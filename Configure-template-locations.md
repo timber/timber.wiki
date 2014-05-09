@@ -9,9 +9,10 @@ Use the full file path to make sure Timber knows what you're trying to draw from
 
 ```php
 /* functions.php */
-Timber::$locations = array('/Users/jared/Sandbox/templates', 
-'~/Sites/timber-templates/`, 
-ABSPATH.'/wp-content/templates');
+Timber::$locations = array(	'/Users/jared/Sandbox/templates',
+							'~/Sites/timber-templates/`,
+							ABSPATH.'/wp-content/templates'
+						);
 ```
 
 You only need to do this once in your project (like in `functions.php`) then when you call from a PHP file (say `single.php`) Timber will look for twig files in these locations before the child/parent theme.
