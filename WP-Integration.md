@@ -142,6 +142,7 @@ add_action('my_action', 'my_function');
 
 function my_function($context){
 	//$context stores the template context in case you need to reference it
+	echo $context['post']->post_title; //outputs title of yr post
 }
 ```
 
