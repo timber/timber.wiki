@@ -1,11 +1,12 @@
 Timber, especially in conjunction with WordPress and Twig, offers a variety of caching strategies to optimize performance. Here's a quick rundown of some of the options, ranked in order of most-broad to most-focused.
 
 You can...
-- [Cache Everything](Peformance#overview)
-- [Cache the Entire Twig File and Data](TimberPost#initialize)
-- [Cache Parts of the Twig File and Data](TimberPost#properties)
-- [Cache the Twig File](TimberPost#methods)
-- [Cache the PHP data](TimberPost#methods)
+- [Cache Everything](Performance#cache-everything)
+- [Cache the Entire Twig File and Data](Performance#cache-the-entire-twig-file-and-data)
+- [Cache Parts of the Twig File and Data](Performance#cache-parts-of-the-twig-file-and-data)
+- [Cache the Twig File](Performance#cache-the-twig-file-but-not-the-data)
+- [Cache the PHP data](Performance#cache-the-php-data)
+- [Measure Performance](Performance#measuring-performance)
 
 * * *
 
