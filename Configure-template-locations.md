@@ -23,7 +23,16 @@ You only need to do this once in your project (like in `functions.php`) then whe
 
 By default, Timber looks in your child and parent theme's `views` directory to pull `.twig` files. If you don't like the default `views` directory (which by default resides in your theme folder) you can change that to. Example: I want to use `/wp-content/themes/my-theme/twigs`...
 
+###### Configure with a string:
+
 ```php
 /* functions.php */
 Timber::$dirname = 'twigs';
+```
+
+###### You can also send an array with fallbacks:
+
+```php
+/* functions.php */
+Timber::$dirname = array('templates', 'templates/shared/mods', 'twigs', 'views');
 ```
