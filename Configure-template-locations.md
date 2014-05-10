@@ -36,3 +36,10 @@ Timber::$dirname = 'twigs';
 /* functions.php */
 Timber::$dirname = array('templates', 'templates/shared/mods', 'twigs', 'views');
 ```
+
+A quick note on **subdirectories**: you can always reference these relatively. For example:
+
+```php
+Timber::render('shared/headers/header-home.twig');
+```
+... might correspond to a file in `/wp-content/themes/my-theme/views/shared/headers/header-home.twig`.
