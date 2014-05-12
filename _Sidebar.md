@@ -7,7 +7,9 @@
 ### Guides
 * [[Advanced Custom Fields|ACF-Cookbook]]
 * [[Caching|Performance]]
+* [[Configure Template Locations|Configure Template Locations]]
 * [[Debugging]]
+* [[Extend Timber | Extending-Timber]]
 * [[Image Manipulation|Image-cookbook]]
 * [[Menus|TimberMenu]]
 * [[Pagination|Pagination]]
@@ -20,8 +22,7 @@
 
 * * *
 
-* [[Configure Template Locations|Configure Template Locations]]
-* [[Extend Timber | Extending-Timber]]
+* [[Timber in the Wild|Showcase]]
 
 
 ### Object Reference
