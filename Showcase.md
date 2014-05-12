@@ -6,7 +6,7 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [NationSwell](http://nationswell.com)
 * [Beta Boston](http://betaboston.com)
 * [Mleczarnia](http://mleczarniajerozolimska.pl/)
-* [Upstatement](http://upstatement.com) - [theme](https://github.com/upstatement/blades)
+* [Upstatement](http://upstatement.com) - **[Theme on GitHub](https://github.com/upstatement/blades)**
 * [Solve](http://solvetogether.org)
 * [Powerhouse](http://powerhouse.no/en)
 * [Ron Burgandy](http://ronburgundybook.com)
