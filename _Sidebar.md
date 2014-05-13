@@ -21,7 +21,7 @@
 * [[WordPress Integration|WP-Integration]]
 
 * * *
-
+* [[Cheatsheet]]
 * [[Timber in the Wild|Showcase]]
 
 
