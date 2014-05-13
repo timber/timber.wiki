@@ -14,7 +14,7 @@ Timber::render('single.twig', $context);
 
 ###### Theme
 * `get_template_directory_uri()` => `{{theme.parent.link}}`
-* `get_stylesheet_directory_uri() => `{{theme.link}}`
+* `get_stylesheet_directory_uri()` => `{{theme.link}}`
 
 In WordPress parlance, stylesheet_directory = child theme, template directory = parent theme. Both WP and Timber functions safely return the current theme info if there's no parent/child going on.
 
