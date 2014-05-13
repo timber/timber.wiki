@@ -20,7 +20,7 @@ Brilliant! Open it up.
 			<section class="article-content">
 				<h1 class="article-h1">{{post.title}}</h1>
 				<h2 class="article-h2">{{post.subtitle}}</h2>
-				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.display_date }}</p>
+				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.post_date|date }}</p>
 				{{post.content}}
 			</section>
 		</article>
@@ -84,7 +84,7 @@ For this demo let's assume that the name of the page is "All about Jared" (makin
 					<h1 class="article-h1">{{post.title}}</h1>
 					<h2 class="article-h2">{{post.subtitle}}</h2>
 				{% endblock %}
-				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.display_date }}</p>
+				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.post_date|date }}</p>
 				{{post.content}}
 			</section>
 		</article>
