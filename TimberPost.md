@@ -229,6 +229,22 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 ***
 
 #### display_date
+Instead of the method below, use this code to display the date in the format set in the WordPress admin:
+
+```html
+<h1 class="headline">{{post.title}}</h1>
+<p class="dateline">Posted on {{post.post_date|date}}</p>
+```
+
+Using this filter, you can use any of the "date" properties that are stored with your post. For example...
+
+```html
+<h1 class="headline">{{post.title}}</h1>
+<p class="dateline">Last updated: {{post.post_date_modified|date}}</p>
+```
+
+
+##### display_date (deprecated)
 
 ###### `display_date($use = 'post_date')`
 

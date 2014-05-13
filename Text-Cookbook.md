@@ -13,14 +13,14 @@ There's tons of stuff you can do with Twig and Timber filters to make complex tr
 
 ###### Renders:
 ```html
-<p class="byline"><span class="name">By Mr. WordPress</span><span class="date">September 28, 2013}}</span></p>
+<p class="byline"><span class="name">By Mr. WordPress</span><span class="date">September 28, 2013</span></p>
 ```
 
 ##### Nothing is worse than an out-of-date copyright year in the footer. Nothing.
 
 ```html
 <footer>
-	<p class="copyright">&copy; {{"now"|date('Y')}} by {{bloginfo('name')}}</p>
+	<p class="copyright">&copy; {{now|date('Y')}} by {{bloginfo('name')}}</p>
 </footer>
 ```
 
@@ -69,7 +69,7 @@ Timber-fied template:
 ##### Functions "with params" inside of your templates, plugin calls:
 Old template:
 ```html
-<p class="entry-meta"><?php get_the_title('post.ID'); ?></p>
+<p class="entry-meta"><?php get_the_title($post->ID); ?></p>
 ```
 
 Timber-fied template:
