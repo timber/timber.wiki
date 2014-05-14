@@ -1,5 +1,7 @@
 Myth: Timber is for making simple themes. Fact: It's for making incredibly complex themes _look_ easy. But yes, you can also make simple sites from it.
 
+### Extending Objects
+
 The beauty of Timber is that the object-oriented nature lets you extend it to match the exact requirements of your theme.
 
 Timber's objects like `TimberPost`, `TimberTerm`, etc. are a great starting point to build your own subclass from. For example, on this project each post was a part of an "issue" of a magazine. I wanted an easy way to reference the issue in the twig file:
@@ -95,3 +97,40 @@ For example, I have a plugin that let's people insert manually related posts, bu
 ```
 
 These can get pretty complex. And that's the beauty. The complexity lives in the context of the object, but very simple when it comes to your templates.
+
+* * *
+
+### Adding to Twig
+
+This is the correct formation for when you need to add custom functions, filters to twig:
+
+```php
+
+/* functions.php */
+
+add_filter('get_twig', 'add_to_twig');
+
+function add_to_twig($twig){
+	/* this is where you can add your own fuctions to twig */
+	$twig->addExtension(new Twig_Extension_StringLoader());
+	$twig->addFilter('whatever', new Twig_Filter_Function('my_whatever'));
+	return $twig;
+}
+
+function my_whatever($text){
+	$text .= ' or whatever';
+	return $text;
+}
+```
+
+This can now be called in your twig files with:
+
+```html
+<h2>{{post.title | whatever}}</h2>
+```
+
+Which will output:
+
+```html
+<h2>Hello World! or whatever</h2>
+```
