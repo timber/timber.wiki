@@ -10,7 +10,7 @@ Use the full file path to make sure Timber knows what you're trying to draw from
 ```php
 /* functions.php */
 Timber::$locations = array(	'/Users/jared/Sandbox/templates',
-							'~/Sites/timber-templates/`,
+							'~/Sites/timber-templates/',
 							ABSPATH.'/wp-content/templates'
 						);
 ```
