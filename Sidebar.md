@@ -71,7 +71,7 @@ Timber::render('single.twig', $context);
 * * *
 
 ### Method 3: Dynamic
-This is using WordPress's built-in dyanmic_sidebar tools (which, confusingly, are referred to as "Widgets" in the interface). Since sidebar is already used; I used widgets in the code to describe these:
+This is using WordPress's built-in dynamic_sidebar tools (which, confusingly, are referred to as "Widgets" in the interface). Since sidebar is already used; I used widgets in the code to describe these:
 
 ```php
 $context = array();
