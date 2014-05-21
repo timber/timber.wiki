@@ -1,24 +1,23 @@
-####_In which we download Timber and get it all set up_
+## Installation
 
-### Install
-
-##### Via WordPress.org (easy)
+#### Via WordPress.org (easy)
 You can just grab the all-things-included plugin at [WordPress.org](http://wordpress.org/plugins/timber-library/) either through the WP site or your Plugins->Add New in wp-admin. Then skip ahead to [using the starter theme](#use-the-starter-theme).
 
-##### Via GitHub (for developers)
+#### Via GitHub (for developers)
 
-#### 1) Navigate to your WordPress plugins directory
+##### 1) Navigate to your WordPress plugins directory
 	$ cd ~/Sites/mywordpress/wp-content/plugins
 
-#### 2) Use git to grab the repo
+##### 2) Use git to grab the repo
 	$ git clone git@github.com:jarednova/timber.git
 
-#### 3) Use [Composer](https://getcomposer.org/doc/00-intro.md) to download the dependencies (Twig, etc.)
+##### 3) Use [Composer](https://getcomposer.org/doc/00-intro.md) to download the dependencies (Twig, etc.)
 	$ cd timber
 	$ composer install
 
+* * *
 
-### Use the starter theme
+## Use the starter theme
 This is for starting a project from scratch. You can also use Timber in an existing theme.
 
 ##### Navigate to your WordPress themes directory
