@@ -82,7 +82,7 @@ Timber::add_route('info/:name/page/:pg', function($params){
 
 	//load up a template which will use that query
 	$params = array();
-	$params['tobias'] = 'blue';
+	$params['my_title'] = 'This is my custom title';
 	Timber::load_template('archive.php', $query, 200, $params);
 });
 ```
@@ -91,8 +91,7 @@ Timber::add_route('info/:name/page/:pg', function($params){
 /* archive.php */
 
 global $params;
-echo $params['tobias']; //blue
-
+$context['wp_title'] = $params['my_title']; // "This is my custom title"
 /* the rest as normal... */
 Timber::render('archive.twig', $context)
 ```
