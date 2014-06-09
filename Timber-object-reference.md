@@ -2,11 +2,6 @@
 #### get_posts($query, $PostClass = 'TimberPost')
 
 
-#### loop_to_posts($PostClass = 'TimberPost')
-
-#### loop_to_ids()
-Takes the WordPress loop and translates it into post IDS
-
 ##### returns
 (array)
 

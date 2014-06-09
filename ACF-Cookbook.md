@@ -3,7 +3,7 @@ Timber is designed to play nicely with (the amazing) [Advanced Custom Fields](ht
 While data saved by ACF is available via `{{post.my_acf_field}}` you will often need to do some additional work to get back the _kind_ of data you want. For example, images are stored as image ID#s which you might want to translate into a specific image object. Read on to learn more about those specific exceptions.
 
 ### WYSIWYG field (and other requiring text):
-```html
+```html+django
 <h3>{{post.title}}</h3>
 <div class="intro-text">
      {{post.get_field('my_wysiwyg_field')}}
@@ -17,7 +17,7 @@ You can retrieve an image from a custom field, then use it in a Twig template. T
 
 ##### The quick way (for most situations)
 
-```html
+```html+django
 <img src="{{TimberImage(post.get_field('hero_image')).src}}" />
 ```
 
@@ -40,7 +40,7 @@ Timber::render('single.twig', $data);
 
 You can now use all the above functions to transform your custom images in the same way, the format will be:
 
-```html
+```html+django
 <img src="{{post.hero_image.src|resize(500, 300)}}" />
 ```
 
@@ -49,7 +49,7 @@ You can now use all the above functions to transform your custom images in the s
 ### Repeater field
 
 You can access repeater fields right in twig files now:
-```html
+```html+django
 {# single.twig #}
 <h2>{{post.title}}</h2>
 <div class="my-list">
@@ -61,4 +61,18 @@ You can access repeater fields right in twig files now:
 		</div>
 	{% endfor %}
 </div>
+```
+
+* * * 
+
+### Getting ACF info:
+You can grab specific field label data like so:
+
+```php
+/* single.php */
+$context["acf"] = get_field_objects($data["post"]->ID);
+```
+
+```html+django
+{{ acf.your_field_name_here.label }}
 ```
