@@ -57,7 +57,7 @@ You can access repeater fields right in twig files now:
 		<div class="item">
 			<h4>{{item.name}}</h4>
 			<h6>{{item.info}}</h6>
-			<img src="{{TimberImage(item.picture).src}}" />    
+			<img src="{{TimberImage(item.picture).src}}" />
 		</div>
 	{% endfor %}
 </div>
@@ -75,4 +75,23 @@ $context["acf"] = get_field_objects($data["post"]->ID);
 
 ```html+django
 {{ acf.your_field_name_here.label }}
+```
+
+* * *
+
+### Flexible content field
+
+Similar to repeaters, get the field by the name of the flexible content field:
+
+```html+django
+{% for media_item in post.get_field('media_set') %}
+	{% if media_item.acf_fc_layout == 'image_set' %}
+		<img src="{{TimberImage(media_item.image).src}}" />
+		<p class="caption">{{TimberImage(media_item.image).caption}}</p>
+		<aside class="notes">{{media_item.notes}}</aside>
+	{% elseif media_item.acf_fc_layout == 'video_set' %}
+		<iframe width="560" height="315" src="http://www.youtube.com/embed/{{media_item.youtube_id}}" frameborder="0" allowfullscreen></iframe>
+		<p class="caption">{{media_item.caption}}</p>
+	{% endif %}
+{% endfor %}
 ```
