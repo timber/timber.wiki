@@ -130,7 +130,7 @@ Gets you info on the author of the post
 ```
 
 ###### Returns:
-[TimberUser](wiki/TimberUser) object
+[TimberUser](TimberUser) object
 
 
 * * *
