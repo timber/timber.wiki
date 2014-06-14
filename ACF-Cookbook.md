@@ -63,20 +63,6 @@ You can access repeater fields right in twig files now:
 </div>
 ```
 
-* * * 
-
-### Getting ACF info:
-You can grab specific field label data like so:
-
-```php
-/* single.php */
-$context["acf"] = get_field_objects($data["post"]->ID);
-```
-
-```html+django
-{{ acf.your_field_name_here.label }}
-```
-
 * * *
 
 ### Flexible content field
@@ -95,3 +81,34 @@ Similar to repeaters, get the field by the name of the flexible content field:
 	{% endif %}
 {% endfor %}
 ```
+
+* * *
+
+### Options Page
+
+```php
+	$context['site_copyright_info'] = get_field('copyright-info', 'options');
+	Timber::render('index.twig', $context);
+```
+
+```html+django
+	<footer>{{site_copyright_info}}</footer>
+```
+
+* * * 
+
+### Getting ACF info:
+You can grab specific field label data like so:
+
+```php
+/* single.php */
+$context["acf"] = get_field_objects($data["post"]->ID);
+```
+
+```html+django
+{{ acf.your_field_name_here.label }}
+```
+
+* * *
+
+### 
