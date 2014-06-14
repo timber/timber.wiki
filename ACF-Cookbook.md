@@ -87,12 +87,23 @@ Similar to repeaters, get the field by the name of the flexible content field:
 ### Options Page
 
 ```php
-	$context['site_copyright_info'] = get_field('copyright-info', 'options');
+	$context['site_copyright_info'] = get_field('copyright_info', 'options');
 	Timber::render('index.twig', $context);
 ```
 
 ```html+django
 	<footer>{{site_copyright_info}}</footer>
+```
+
+###### Get all info from your options page
+
+```php
+	$context['options'] = get_fields('options');
+	Timber::render('index.twig', $context);
+```
+
+```html+django
+	<footer>{{options.copyright_info}}</footer>
 ```
 
 * * * 
