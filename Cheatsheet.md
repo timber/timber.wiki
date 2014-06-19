@@ -1,6 +1,4 @@
-Here are some helpful conversions for functions you're probably well familiar
-with in WordPress and their Timber equivalents. These assume a PHP file with
-the `Timber::get_context();` function at the top. For example:
+Here are some helpful conversions for functions you're probably well familiar with in WordPress and their Timber equivalents. These assume a PHP file with the `Timber::get_context();` function at the top. For example:
 
 ```php
 $context = Timber::get_context();
@@ -30,9 +28,7 @@ Timber::render('single.twig', $context);
 * `get_template_directory_uri()` => `{{ theme.parent.link }}`
 * `get_stylesheet_directory_uri()` => `{{ theme.link }}`
 
-In WordPress parlance, stylesheet_directory = child theme, template directory =
-parent theme. Both WP and Timber functions safely return the current theme info
-if there's no parent/child going on.
+In WordPress parlance, stylesheet_directory = child theme, template directory = parent theme. Both WP and Timber functions safely return the current theme info if there's no parent/child going on.
 
 
 ## wp_functions
