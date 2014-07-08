@@ -48,7 +48,7 @@ You can now use all the above functions to transform your custom images in the s
 
 ### Repeater field
 
-You can access repeater fields right in twig files now:
+You can access repeater fields within in twig files:
 ```html+django
 {# single.twig #}
 <h2>{{post.title}}</h2>
@@ -62,6 +62,22 @@ You can access repeater fields right in twig files now:
 	{% endfor %}
 </div>
 ```
+
+##### Nested?
+
+When you run `get_field` on an outer ACF field, everything inside is ready to be traversed. You can refer to nested fields via outer_item.inner_repeater
+
+```html+django
+{% for item_outer in post.get_field('outer') %}
+     {{item_outer.title}}
+
+     {% for item_inner in item_outer.inner_repeater %}
+          {{item_inner.title}}
+     {% endfor %}
+
+{% endfor %}
+```
+
 
 * * *
 
