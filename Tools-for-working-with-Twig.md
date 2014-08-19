@@ -8,3 +8,7 @@ The purpose of this page is to identify helpful tools for working with Twig.
 
 ## Other
 * [Watson-Ruby](http://goosecode.com/watson/) (inline issue manager - put tags like [todo] in a Twig comment and find it easily later!). Watson supports Twig as of version 1.6.3.
+
+## JavaScript
+* [Twig.js](https://github.com/justjohn/twig.js) use those `.twig` files in the Javascript and AJAX components of your site.
+* [Nunjucks](http://mozilla.github.io/nunjucks/) another JS template language that is also based on [Jinja2](http://jinja.pocoo.org/docs/)
