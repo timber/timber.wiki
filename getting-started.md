@@ -66,7 +66,7 @@ In `single.twig` you see opening and closing block declarations that surround th
 ```html
 {% block content %} {# other stuff here ... #} {% endblock %}
 ```
-If you were to peak into **base.twig** you would see a matching set of `{% block content %} / {% endblock %}` tags. **single.twig** is replacing the content of base's `{% block content %}` with its own.
+If you were to peek into **base.twig** you would see a matching set of `{% block content %} / {% endblock %}` tags. **single.twig** is replacing the content of base's `{% block content %}` with its own.
 
 ##### Nesting Blocks, Multiple Inheritance
 This is when things get really cool. Whereas most people use PHP includes in a linear fashion, you can create infinite levels of nested blocks to particularly control your page templates. For example, let's say you occasionally want to replace the title/headline on your `single.twig` template with a custom image or typography.
