@@ -86,17 +86,17 @@ This will resize your image to whatever you define. If you give it values that d
 
 ###### Usage:
 ```html
-<img src="{{post.get_thumbnail.get_src|resize(600, 400)" />
+<img src="{{post.get_thumbnail.get_src|resize(600, 400)}}" />
 ```
 This will resize the image to 600 x 400 pixels.
 
 ```html
-<img src="{{post.get_thumbnail.get_src|resize(600)" />
+<img src="{{post.get_thumbnail.get_src|resize(600)}}" />
 ```
-This will resize the image to 600 pixels wide. The height will be determined natually based on preserving the image's aspect ratio.
+This will resize the image to 600 pixels wide. The height will be determined naturally based on preserving the image's aspect ratio.
 
 ```html
-<img src="{{post.get_thumbnail.get_src|resize(600, 400, 'top')" />
+<img src="{{post.get_thumbnail.get_src|resize(600, 400, 'top')}}" />
 ```
 
 This will resize the image to 600 x 400 pixels. In cropping it will crop starting from the top edge. The other cropping options are: `default`(which generally crops from the center, but in vertical situations has a bias toward preserving the top of the image), `center`, `top`, `bottom`, `left` and `right`.
@@ -114,12 +114,12 @@ This will resize your image to whatever you define. If you give it values that d
 
 ###### Usage:
 ```
-<img src="{{post.get_thumbnail.get_src|letterbox(600, 400)" />
+<img src="{{post.get_thumbnail.get_src|letterbox(600, 400)}}" />
 ```
 This will resize the image to 600 x 400 pixels. No cropping on the image will be be performed. Instead it will fit into a 600x400 pixel canvas and fill the background in with #000000 (the default).
 
 ```
-<img src="{{cover_image.get_src|resize(600, 600, '#FFFFFF')" />
+<img src="{{cover_image.get_src|resize(600, 600, '#FFFFFF')}}" />
 ```
 This will resize the image to 600 pixels wide and tall. Similar to above, no cropping is preformed. The image will be set inside of a 600x600 box and scaled to be as large as possible without cropping. This time the background will be white (3rd argument)
 
