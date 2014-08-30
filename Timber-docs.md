@@ -85,11 +85,12 @@ Say you're doing an events site, you might add this to your theme:
 ```php
 	class MyEvent extends TimberPost {
 
-	function is_upcoming(){
-		if ($this->event_date > time()){
-			return true;
+		function is_upcoming() {
+			if ($this->event_date > time()) {
+				return true;
+			}
+			return false;
 		}
-		return false;
 	}
 ```
 
@@ -98,7 +99,7 @@ Now in your archive-events.php file you might do this to get the results of the 
 ```php
 
 	$context = Timber::get_context();
-	$context['events'] = get_posts(false, 'MyEvent');
+	$context['events'] = Timber::get_posts(false, 'MyEvent');
 	Timber::render('archive-events.twig', $context);
 ```
 
