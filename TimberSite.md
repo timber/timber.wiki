@@ -4,7 +4,7 @@
 - [Methods](TimberSite#methods)
 
 ### Overview
-This is used throughout Timber to represent information about your WordPress site. Think of it as a replacement for alot of the `bloginfo` things you might be used to calling. For example, to formulate a title tag, you can do...
+This is used throughout Timber to represent information about your WordPress site. Think of it as a replacement for a lot of the `bloginfo` things you might be used to calling. For example, to formulate a title tag, you can do...
 
 ```html
 <head>
