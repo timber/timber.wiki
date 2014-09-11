@@ -33,3 +33,6 @@ If you need to do something special for this page in PHP, you can use standard W
 In the WordPress admin, this will now display in your page's list of available templates like so:
 
 ![wordpress custom page template chooser](http://codex.wordpress.org/images/thumb/a/a3/page-templates-pulldown-screenshot.png/180px-page-templates-pulldown-screenshot.png)
+
+I recommend naming it something like `/wp-content/themes/my-theme/template-my-custom-page.php`. Do NOT name it something beginning with `page-` or WP will get very confused. Here's [an example of what the PHP in this file](https://github.com/Upstatement/blades/blob/master/template-person.php) looks like.
+
