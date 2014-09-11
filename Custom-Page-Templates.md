@@ -17,6 +17,8 @@ Which is telling PHP to first look for a twig file named `page-{{slug}}.twig` an
 ### Custom PHP File
 If you need to do something special for this page in PHP, you can use standard WordPress [template hierarchy](http://codex.wordpress.org/Template_Hierarchy) to gather and manipulate data for this page. In the above example, you would create a file called `/wp-content/themes/my-theme/page-about-us.php` and populate it with the necessary PHP. Again, you can use the contents of the starter theme's [`page.php`](https://github.com/jarednova/timber/blob/master/timber-starter-theme/page.php) file as a guide.
 
+* * *
+
 ### Custom Page Template
 ```php
 <?php
@@ -27,3 +29,7 @@ If you need to do something special for this page in PHP, you can use standard W
 
 // Code to display Page goes here...
 ```
+
+In the WordPress admin, this will now display in your page's list of available templates like so:
+
+![wordpress custom page template chooser](http://codex.wordpress.org/images/thumb/a/a3/page-templates-pulldown-screenshot.png/180px-page-templates-pulldown-screenshot.png)
