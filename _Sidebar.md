@@ -8,6 +8,7 @@
 * [[Advanced Custom Fields|ACF-Cookbook]]
 * [[Caching|Performance]]
 * [[Configure Template Locations|Configure Template Locations]]
+* [[Custom Page Templates]]
 * [[Debugging]]
 * [[Extend Timber | Extending-Timber]]
 * [[Image Manipulation|Image-cookbook]]
