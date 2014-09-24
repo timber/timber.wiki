@@ -1,4 +1,4 @@
-Automatically, Timber will interpret images attached to a post's thumbnail field ("Featured Image" in the admin) and treat them as [TimberImages](TimberImage). Then, in your Twig templates, you can access them via `{{post.thumbnail}}`. If you want to see what's inside the TimberImage object you can run a...
+Timber makes it damn easy to use an image in a tag. Automatically, Timber will interpret images attached to a post's thumbnail field ("Featured Image" in the admin) and treat them as [TimberImages](TimberImage). Then, in your Twig templates, you can access them via `{{post.thumbnail}}`. If you want to see what's inside the TimberImage object you can run a...
 
 ```
 {{post.thumbnail|print_r}}
@@ -8,7 +8,7 @@ Automatically, Timber will interpret images attached to a post's thumbnail field
 
 #### Basic Image stuff
 
-To use an image in a tag, it's pretty damn easy:
+Again, pretty damn easy:
 
 ```
 <img src="{{post.thumbnail.src}}" class="my-thumb-class" alt="Image for {{post.title}}" />
