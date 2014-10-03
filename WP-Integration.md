@@ -40,7 +40,7 @@ Now in the corresponding Twig file:
 <html>
 	<head>
 	<!-- Add whatever you need in the head, and then...-->
-	{{ function('wp_head')}}
+	{{wp_head}}
 	</head>
 
 	<!-- etc... -->
