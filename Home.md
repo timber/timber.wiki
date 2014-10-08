@@ -127,7 +127,8 @@ Here are ways to get involved:
 
 #### Pull Requests
 
-Pull requests are highly appreciated. About three dozen people have written parts of Timber (so far). Here are some guidelines to help:
+Pull requests are highly appreciated. About four dozen people have written parts of Timber (so far). Here are some guidelines to help:
 
-1. Solve a problem. Features are great, but even better is cleaning-up and fixing issues in the code that you discover.
-2. Write tests. This helps preserve functionality as the codebase grows and demonstrates how your change affects the code.
+1. **Solve a problem**. Features are great, but even better is cleaning-up and fixing issues in the code that you discover.
+2. **Write tests**. This helps preserve functionality as the codebase grows and demonstrates how your change affects the code.
+3. **Small > Big**. Better to have a few small PRs that address specific parts of the code, than one big PR that jumps all over. 
