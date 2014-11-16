@@ -16,7 +16,7 @@ Timber::render('single.twig', $context);
 
 ##### `single.twig`
 
-```html
+```twig
 <article>
 	<h1 class="headline">{{post.post_title}}</h1>
 	<div class="body">
@@ -77,7 +77,7 @@ Yum!
 This is where the fun starts. You notice in this example from earlier:
 
 ##### `single.twig`
-```html
+```twig
 <article>
 	<h1 class="headline">{{post.post_title}}</h1>
 	<div class="body">
@@ -231,14 +231,14 @@ For paginated content (anywhere you have `<!--nextpage-->` tags), this allows yo
 #### display_date
 Instead of the method below, use this code to display the date in the format set in the WordPress admin:
 
-```html
+```twig
 <h1 class="headline">{{post.title}}</h1>
 <p class="dateline">Posted on {{post.post_date|date}}</p>
 ```
 
 Using this filter, you can use any of the "date" properties that are stored with your post. For example...
 
-```html
+```twig
 <h1 class="headline">{{post.title}}</h1>
 <p class="dateline">Last updated: {{post.post_date_modified|date}}</p>
 ```
@@ -251,7 +251,7 @@ Using this filter, you can use any of the "date" properties that are stored with
 Here we take whatever date formatting you've set in the WordPress admin and apply it to the post_date.
 
 ###### Usage:
-```html
+```twig
 <h1 class="headline">{{post.title}}</h1>
 <p class="dateline">Posted on {{post.display_date}}</p>
 ```
@@ -272,7 +272,7 @@ What field do you want to use? 99% of the time, it's probably just post_date, bu
 Return a custom field, triggering filters/processing/actions on that specific field. Other plugins like Advanced Custom Fields, Pods, etc. can use this to send data that's more robust than what is simply stored in the field in the `post_meta` table.
 
 ###### Usage:
-```html
+```twig
 <h1>My favorite movies:</h1>
 <ol>
 {% for movie in post.get_field('my_movie_repeater') %}
@@ -297,7 +297,7 @@ Mixed
 Test for whether a post has a particular term on it or not. By default it tests against all taxonomies, but the user can look at a specific taxonomy
 
 ###### Usage:
-```html
+```twig
 <h1>{{post.title}}</h1>
 {% if post.has_term('gallery') %}
 	<p>Photo gallery by {{post.author.name}}</p>
@@ -378,7 +378,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 ###### `prev($by_taxonomy = false)`
 
 ###### Usage
-```html
+```twig
 <h4>Prior Entry:</h4>
 <h3>{{post.prev.title}}</h3>
 <p>{{post.prev.get_preview(25)}}</p>
@@ -386,7 +386,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 
 ... you can also retrieve the prior post from that same category.
 
-```html
+```twig
 <h4>Next Entry:</h4>
 <h3>{{post.prev('category').title}}</h3>
 <p>{{post.prev('category').get_preview(25)}}</p>
@@ -403,7 +403,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 This is a method you'll fall in love with for smartly displaying a preview of your post in a tease.
 
 ###### Usage:
-```html
+```twig
 <h2>{{post.title}}</h2>
 <div class="tease-text">{{post.get_preview(40)}}</div>
 ```
@@ -426,7 +426,7 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 ###### `terms($tax = 'any', $merge = true)`
 
 ###### Usage:
-```html
+```twig
 <h2>{{post.post_title}}</h2>
 <div class="tags">Tagged with:
 	<ul class="tag-list">
@@ -455,7 +455,7 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 This will return an image object of the thumbnail/featured image attached to a post
 
 ###### Usage:
-```html
+```twig
 <h2>{{post.title}}</h2>
 <img src="{{post.thumbnail.src}}" class="post-thumb"/>
 ```
@@ -465,12 +465,25 @@ This will return an image object of the thumbnail/featured image attached to a p
 
 * * *
 
+#### title
+
+###### `title()`
+
+This returns the title of the post after WP's filters have run. This is analogous to `the_title()` in standard WP template tags. 
+
+###### Usage:
+```twig
+<h1 class="main-headline">{{post.title}}</h1>
+```
+
+* * *
+
 #### can_edit
 ###### `can_edit()`
 Can the current user edit the post in question? let's find out.
 
 ###### Usage:
-```html
+```twig
 <h2>{{post.post_title}}</h2>
 <p>{{post.get_preview(25)}}</p>
 {% if post.can_edit %}
@@ -486,7 +499,7 @@ Can the current user edit the post in question? let's find out.
 Gets the URL that will link an editor or admin to the WordPress backend to edit the post.
 
 ###### Usage:
-```html
+```twig
 <h2>{{post.title}}</h2>
 <p>{{post.get_preview(25)}}</p>
 {% if post.can_edit %}
