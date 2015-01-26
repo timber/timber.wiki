@@ -140,7 +140,7 @@ Gets you info on the author of the post
 Returns an array of children on the post as TimberPosts (or other claass as you define).
 
 ###### Usage:
-```
+```twig
 <h1>{{post.title}}</h1>
 <h4>Inside this section:</h4>
 <ul>
