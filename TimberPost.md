@@ -64,7 +64,7 @@ terms                   // taxonomy terms
 You notice that last one? Because Timber loves you, it also adds any custom fields in finds in the post meta table. So if I'm making a Cooking blog and I have `prep_time` set as a custom field, I can retrieve it in my template like so:
 
 ##### `single.twig`
-```
+```twig
 <h1 class="headline">{{post.post_title}}</h1>
 <h4 class="prep-time">Prep time: {{post.prep_time}}</h4>
 ```
@@ -122,7 +122,7 @@ For the ease of definition, I'm assuming that the variable you're using in your 
 Gets you info on the author of the post
 
 ###### Usage:
-```
+```twig
 	<h1>{{post.title}}</h1>
 	<p class="byline">
 		<a href="{{post.author.link}}">{{post.author.name}}</a>
@@ -170,7 +170,7 @@ Gets the comments on a TimberPost and returns them as an array of TimberComments
 ###### Usage:
 A `single.twig` where I want to display the comments that people have left me:
 
-```
+```twig
 	<h4>Comments:</h4>
 	{% for comment in post.comments %}
 		<div class="comment-{{comment.ID}} comment-order-{{loop.index}}">
@@ -213,7 +213,7 @@ The grand-daddy of them all. This guy will return your posts content with WordPr
 ###### Usage:
 A `single.twig` where I want to display all text from the first page of content:
 
-```
+```twig
 	<h1>{{post.title}}</h1>
 	<div>{{post.content(0, 1)}}</div>
 ```
@@ -316,7 +316,7 @@ Test for whether a post has a particular term on it or not. By default it tests 
 ###### `link`
 
 ###### Usage
-```
+```twig
 <h2><a href="{{post.link}}">{{post.title}}</a></h2>
 ```
 
@@ -330,7 +330,7 @@ Test for whether a post has a particular term on it or not. By default it tests 
 ###### `next($by_taxonomy = false)`
 
 ###### Usage
-```
+```twig
 <h4>Next Entry:</h4>
 <h3>{{post.next.title}}</h3>
 <p>{{post.next.get_preview(25)}}</p>
@@ -338,7 +338,7 @@ Test for whether a post has a particular term on it or not. By default it tests 
 
 ... you can also retrieve the next post from that same category.
 
-```
+```twig
 <h4>Next Entry:</h4>
 <h3>{{post.next('category').title}}</h3>
 <p>{{post.next('category').get_preview(25)}}</p>
