@@ -1,7 +1,7 @@
 Timber plays nice with your existing WordPress setup. You can still use other plugins, etc. Here's a rundown of the key points:
 
 - [the_content](WP-Integration#the_content)
-- [WordPress Hooks](#WP-Integration#hooks)
+- [WordPress Hooks](WP-Integration#hooks)
 - [Scripts + Stylesheets](WP-Integration#scripts--stylesheets)
 - [Functions](WP-Integration#functions)
 - [Actions](WP-Integration#actions)
