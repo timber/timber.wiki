@@ -1,6 +1,7 @@
 Timber plays nice with your existing WordPress setup. You can still use other plugins, etc. Here's a rundown of the key points:
 
 - [the_content](WP-Integration#the_content)
+- [WordPress Hooks](#WP-Integration#hooks)
 - [Scripts + Stylesheets](WP-Integration#scripts--stylesheets)
 - [Functions](WP-Integration#functions)
 - [Actions](WP-Integration#actions)
@@ -20,6 +21,13 @@ You're probably used to calling `the_content()` in your theme file. This is good
 ```
 
 This differs from `{{post.post_content}}` which is the raw text stored in your database
+
+* * *
+
+### Hooks
+Timber hooks to interact with WordPress use `this/style/of_hooks` instead of `this_style_of_hooks`. This matches the same methodology as [Advanced Custom Fields](http://www.advancedcustomfields.com/resources/#actions). 
+
+Full documentation to come
 
 * * *
 
@@ -286,5 +294,4 @@ Timber and Twig can process your shortcodes by using the `{% filter shortcodes %
 	[/tabs]
 {% endfilter %}
 ```
-
 
