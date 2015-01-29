@@ -20,9 +20,13 @@ $ phpunit
 $ cd ~/Sites/vagrant-local/www
 $ git clone git@github.com:jarednova/timber.git
 ```
-7. To run the tests navigate to the timber folder and run the same `PHPUnit` command:
+7. navigate to the timber folder and install dependencies:
 ```
 $ cd ~/Sites/vagrant-local/www/timber
+$ composer install
+```
+8. Then run the same `PHPUnit` command:
+```
 $ phpunit
 ```
 
