@@ -4,7 +4,7 @@ Tests are available for a growing number of methods. I've found PHPUnit to be a 
 
 1. Follow the setup steps for [Varying Vagrant Vagrants](https://github.com/10up/varying-vagrant-vagrants). If you're having trouble I recommend starting 100% fresh (uninstall and delete everything including VirtualBox). For this walk-through I'm going to assume that you have the `vagrant-local` directory inside of `~/Sites`.
 2. If you have trouble running `vagrant up` try the following combo:
-  ```
+```
   $ sudo /Library/StartupItems/VirtualBox/VirtualBox restart
   $ vagrant up
   ```
