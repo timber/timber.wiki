@@ -19,6 +19,7 @@
 * [[Sidebars|sidebar]]
 * [[Text Manipulation|Text-Cookbook]]
 * [[Widgets (Dynamic Sidebar)|Sidebar#method-3-dynamic]]
+* [[WooCommerce Integration]]
 * [[WordPress Integration|WP-Integration]]
 
 * * *
