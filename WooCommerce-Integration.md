@@ -105,3 +105,55 @@ Create a Twig file accordingly to the location asked by the above file, in this 
 ```
 
 Again we are keep things simple by using WooCommerce's default hooks. 
+If you need to override the output of any of those hooks, my advice would be to remove and add the relevant actions using PHP, keeping your upgrade path simple.
+
+Finally, we'll need to create a teaser file for product in the loops. Considering the code above that  would be `views/partials/tease-product.twig`:
+
+## Tease Product
+```twig
+{% do action('tha_entry_before') %}
+
+<article {{ fn('post_class', ['$classes', 'entry'] ) }}>
+
+    {{ fn('timber_set_product', post)}}
+
+    <div class="Media">
+
+        {% do action('tha_entry_top') %}
+
+        {% if showthumb %}
+            <div class="Media-figure {% if not post.thumbnail %}placeholder{% endif %}">
+                <a href="{{post.link}}">
+                    {% if post.thumbnail %}
+                        <img src="{{ post.thumbnail.src|resize(post_thumb_size[0], post_thumb_size[1]) }}" />
+                    {% else %}
+                        <span class="thumb-placeholder"><i class="icon-camera"></i></span>
+                    {% endif %}
+                </a>
+            </div>
+        {% endif %}
+
+        <div class="Media-content">
+            {% do action('woocommerce_before_shop_loop_item_title') %}
+            {% if post.title %}
+                <h3 class="entry-title"><a href="{{post.link}}">{{ post.title }}</a></h3>
+            {% else %}
+                <h3 class="entry-title"><a href="{{post.link}}">{{ fn('the_title') }}</a></h3>
+            {% endif %}
+            {% do action( 'woocommerce_after_shop_loop_item_title' ) %}
+            {% do action( 'woocommerce_after_shop_loop_item' ) %}
+        </div>
+
+        {% do action('tha_entry_bottom') %}
+
+    </div>
+
+</article>
+
+{% do action('tha_entry_after') %}
+```
+
+This should all sound familiar by now, except for one line:
+```
+{{ fn('timber_set_product', post)}}
+```
