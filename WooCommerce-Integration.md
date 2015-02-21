@@ -41,7 +41,9 @@ if (is_singular('product')) {
 
 You will now need the two twig files loaded from `woocommerce.php`:
 
-## archive.twig
+## Archives
+Create a Twig file accordingly to the location asked by the above file, in this example that would be `views/woo/archive.twig`:
+
 ```twig
 {% extends "base.twig" %}
 
@@ -67,3 +69,39 @@ You will now need the two twig files loaded from `woocommerce.php`:
 {% endblock  %}
 ```
 You'll notice the inclusion of several woocommerce's default hooks, which you'll need to keep the integration seamless and allow any WooCommerce extension plugin to still work.
+
+Next, we'll take care of the single product view.
+
+## Single Product
+Create a Twig file accordingly to the location asked by the above file, in this example that would be `views/woo/single-product.twig`:
+
+```twig
+{% extends "base.twig" %}
+
+{% block content %}
+
+    {% do action('woocommerce_before_single_product') %}
+
+    <article itemscope itemtype="http://schema.org/Product" class="single-product-details {{post.class}}">
+
+        <div class="entry-images">
+            {% do action('woocommerce_before_single_product_summary') %}
+            <img src="{{ post.thumbnail.src('shop_single') }}" />
+        </div>
+
+        <div class="summary entry-summary">
+            {% do action('woocommerce_single_product_summary') %}
+        </div>
+
+        {% do action('woocommerce_after_single_product_summary') %}
+
+        <meta itemprop="url" content="{{ post.link }}" />
+
+    </article>
+
+    {% do action('woocommerce_after_single_product') %}
+
+{% endblock  %}
+```
+
+Again we are keep things simple by using WooCommerce's default hooks. 
