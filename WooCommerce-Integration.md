@@ -111,15 +111,12 @@ Finally, we'll need to create a teaser file for product in the loops. Considerin
 
 ## Tease Product
 ```twig
-{% do action('tha_entry_before') %}
 
 <article {{ fn('post_class', ['$classes', 'entry'] ) }}>
 
     {{ fn('timber_set_product', post)}}
 
     <div class="Media">
-
-        {% do action('tha_entry_top') %}
 
         {% if showthumb %}
             <div class="Media-figure {% if not post.thumbnail %}placeholder{% endif %}">
@@ -144,16 +141,26 @@ Finally, we'll need to create a teaser file for product in the loops. Considerin
             {% do action( 'woocommerce_after_shop_loop_item' ) %}
         </div>
 
-        {% do action('tha_entry_bottom') %}
-
     </div>
 
 </article>
 
-{% do action('tha_entry_after') %}
 ```
 
 This should all sound familiar by now, except for one line:
 ```
 {{ fn('timber_set_product', post)}}
 ```
+
+For some reason products in the loop don't get the right context by default. This line will call the following function that you need to add somewhere in your `functions.php` file:
+
+```php
+function timber_set_product( $post ) {
+    global $product;
+    if ( is_woocommerce() ) {
+        $product = get_product($post->ID);
+    }
+}
+```
+
+Without this, some elements of the listed products would show the same information as the first product in the loop.
