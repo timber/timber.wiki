@@ -38,3 +38,32 @@ if (is_singular('product')) {
 
 }
 ```
+
+You will now need the two twig files loaded from `woocommerce.php`:
+
+## archive.twig
+```twig
+{% extends "base.twig" %}
+
+{% block content %}
+
+    {% do action('woocommerce_before_main_content') %}
+
+    <div class="before-shop-loop">
+        {% do action( 'woocommerce_before_shop_loop') %}
+    </div>
+
+    <div class="loop">
+        {% for post in products %}
+
+            {% include ["partials/tease-product.twig"] %}
+
+        {% endfor %}
+    </div>
+
+    {% do action('woocommerce_after_shop_loop') %}
+    {% do action('woocommerce_after_main_content') %}
+
+{% endblock  %}
+```
+You'll notice the inclusion of several woocommerce's default hooks, which you'll need to keep the integration seamless and allow any WooCommerce extension plugin to still work.
