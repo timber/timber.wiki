@@ -27,7 +27,7 @@ There's tons of stuff you can do with Twig and Timber filters to make complex tr
 ###### Renders:
 
 ```html
-<footer><p class="copyright">&copy; 2014 by The Daily Orange</p></footer>
+<footer><p class="copyright">&copy; 2015 by The Daily Orange</p></footer>
 ```
 
 
