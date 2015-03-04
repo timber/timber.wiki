@@ -1,4 +1,4 @@
-I'm in the midst of an install and walk-through on Timber, here are the screncasts thus far:
+I'm in the midst of an install and walk-through on Timber, here are the screencasts thus far:
 
 ### 1. Install Timber
 
