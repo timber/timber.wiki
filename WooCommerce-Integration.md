@@ -164,3 +164,21 @@ function timber_set_product( $post ) {
 ```
 
 Without this, some elements of the listed products would show the same information as the first product in the loop.
+
+*Note:* Some users reported issues with the loop context even when using the `timber_set_product` helper function. Turns out the default WooCommerce hooks interfere with the output of the aforementioned function. 
+
+One way to get around this is by building your own image calls, that means removing WooCommerce's default hooks and declare on your template the html to show the image:
+
+```twig
+{% if post.thumbnail %}
+   <img src="{{ post.thumbnail.src|resize(post_thumb_size[0], post_thumb_size[1]) }}" />
+{% endif %}
+```
+To remove the default image, add the following to your `functions.php` file:
+
+```php
+remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_loop_product_thumbnail');
+```
+
+This comes with the added benefit that you'll have total control over where your image is created in the markup.
+
