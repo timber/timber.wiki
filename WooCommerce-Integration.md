@@ -171,7 +171,7 @@ One way to get around this is by building your own image calls, that means remov
 
 ```twig
 {% if post.thumbnail %}
-   <img src="{{ post.thumbnail.src|resize(post_thumb_size[0], post_thumb_size[1]) }}" />
+   <img src="{{ post.thumbnail.src|resize(shop_thumbnail_image_size) }}" />
 {% endif %}
 ```
 To remove the default image, add the following to your `functions.php` file:
@@ -181,4 +181,3 @@ remove_action('woocommerce_before_shop_loop_item_title', 'woocommerce_template_l
 ```
 
 This comes with the added benefit that you'll have total control over where your image is created in the markup.
-
