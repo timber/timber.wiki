@@ -32,5 +32,5 @@ In WordPress parlance, stylesheet_directory = child theme, template directory = 
 
 
 ## wp_functions
-* `wp_footer()` => `{{ function('wp_footer') }}`
-* `wp_head()` => `{{ function('wp_head') }}`
+* `wp_footer()` => `{{ wp_footer }}`
+* `wp_head()` => `{{ wp_head }}`
