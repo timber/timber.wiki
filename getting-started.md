@@ -177,7 +177,7 @@ Timber::render('index.twig', $context);
 ```
 We're now telling Twig to find **index.twig** and send it our data object.
 
-Timber will looks first in the child theme and then fallsback to the parent theme (same as WordPress logic). The official load order is...
+Timber will look first in the child theme and then falls back to the parent theme (same as WordPress logic). The official load order is...
 
 1. User-defined locations
 2. Directory of calling PHP script (but not theme)
