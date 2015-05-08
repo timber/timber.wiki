@@ -113,6 +113,22 @@ Displays a date in timeago format:
 
 * * *
 
+### truncate
+
+###### Twig:
+
+```twig
+<p class="entry-meta">{{ post.character.origin_story | truncate(8) }} ...</p>
+```
+
+###### Output:
+
+```twig
+<p class="entry-meta">Bruce Wayne's parents were shot outside the opera ...</p>
+```
+
+
+* * * 
 ### twitterfy  (deprecated)
 
 Adds links like a tweet for web links, emails, #tags and @names
@@ -142,7 +158,7 @@ Same thing, slight spelling variation
 Adds paragraph breaks to new lines
 
 ###### Twig:
-```
+```twig
 <div class="body">
 	{{post.custom_text_area|wpautop}}
 </div>
