@@ -2,7 +2,7 @@ I'm in the midst of an install and walk-through on Timber, here are the screenca
 
 ### 1. Install Timber
 
-#### Options 1: Via GitHub (for developers)
+#### Option 1: Via GitHub (for developers)
 
 ##### 1) Navigate to your WordPress plugins directory
 	$ cd ~/Sites/mywordpress/wp-content/plugins
