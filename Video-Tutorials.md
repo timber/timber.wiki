@@ -2,12 +2,29 @@ I'm in the midst of an install and walk-through on Timber, here are the screenca
 
 ### 1. Install Timber
 
-* In which we install Timber from GitHub, here's the relevant code:
+#### Via GitHub (for developers)
 
-```
-$ cd /my-wordpress-install/wp-content/plugins/
-$ git clone git@github.com:jarednova/timber.git
-```
+##### 1) Navigate to your WordPress plugins directory
+	$ cd ~/Sites/mywordpress/wp-content/plugins
+
+##### 2) Use git to grab the repo
+	$ git clone git@github.com:jarednova/timber.git
+
+##### 3) Use [Composer](https://getcomposer.org/doc/00-intro.md) to download the dependencies (Twig, etc.)
+	$ cd timber
+	$ composer install
+
+#### Via Composer (for developers)
+
+##### 1) Navigate to your WordPress plugins directory
+    $ cd ~/Sites/mywordpress/wp-content/plugins
+
+##### 2) Use [Composer](https://getcomposer.org/doc/00-intro.md) to create project and download the dependencies (Twig, etc.)
+    $ composer create-project --no-dev jarednova/timber ./timber
+
+*NOTE: If you'd prefer one-click installation, you should use the [WordPress.org](http://wordpress.org/plugins/timber-library/) version.*
+
+* * *
 
 Now just activate in your WordPress admin screen. Inside of the timber directory there's a timber-starter-theme. To use this move it into your `themes` directory (probably want to rename it too) and select it.
 
