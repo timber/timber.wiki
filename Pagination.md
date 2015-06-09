@@ -56,3 +56,21 @@ So let's say you want to paginate things on `page-events.php` where you list ite
     $context['pagination'] = Timber::get_pagination();
     Timber::render('page-events.twig', $context);
 ```
+### The pre_get_posts Way
+Custom `query_posts` sometimes shows 404 on example.com/page/2
+In that case you can also use `pre_get_posts` in your functions.php file
+```php
+    function my_home_query( $query ) {
+      if ( $query->is_main_query() ) {
+        $query->set( 'post_type', array( 'movie', 'post' ));
+      }
+    }
+    add_action( 'pre_get_posts', 'my_home_query' );
+```
+In your archive.php or home.php template
+```php
+    $context = Timber::get_context();
+    $context['posts'] = Timber::get_posts();
+    $context['pagination'] = Timber::get_pagination();
+    Timber::render('archive.twig', $context);
+```
