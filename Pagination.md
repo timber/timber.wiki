@@ -61,7 +61,7 @@ Custom `query_posts` sometimes shows 404 on example.com/page/2
 In that case you can also use `pre_get_posts` in your functions.php file
 ```php
     function my_home_query( $query ) {
-      if ( $query->is_main_query() ) {
+      if ( $query->is_main_query() && !is_admin() ) {
         $query->set( 'post_type', array( 'movie', 'post' ));
       }
     }
