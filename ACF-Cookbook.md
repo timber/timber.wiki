@@ -163,4 +163,19 @@ $context["acf"] = get_field_objects($data["post"]->ID);
 
 * * *
 
-### 
+### Query by custom field value:
+###### Use a [WP_Query](http://codex.wordpress.org/Class_Reference/WP_Query) array
+
+####Basic Example
+This example shows the arguments to find all posts where a custom field called ‘color’ has a value of ‘red’.
+
+```php
+$args = array(
+    'numberposts' => -1,
+    'post_type' => 'post',
+    'meta_key' => 'color',
+    'meta_value' => 'red'
+));
+$context['posts'] = Timber::get_posts($args);  
+```
+* * *
