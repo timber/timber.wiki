@@ -39,6 +39,7 @@ It comes with all the fields you would expect from the WordPress database, all o
 ```
 ID				// ID of the post
 post_author    		// ID of the post author
+post_modified           // ID of the post author who modified it
 post_date      		// timestamp in local time
 post_date_gmt  		// timestamp in gmt time
 post_content   		// Full (unprocessed) body of the post
