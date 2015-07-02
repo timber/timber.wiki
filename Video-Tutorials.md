@@ -144,7 +144,7 @@ This is a **really** important concept for DRY. I'll show how to create a base t
 ##### You can use this in a custom `single.twig` file:
 
 ```
-{# single.twig #
+{# single.twig #}
 {% extends "base.twig" %}
 {% block head %}
 	<meta property="og:title" value="{{post.title}}" />
