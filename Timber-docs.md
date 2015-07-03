@@ -14,7 +14,10 @@ This is the granddaddy of objects. It's going to supply the big stuff for the sm
 - [get_post](Timber-docs#get_post)
 - [get_sidebar](Timber-docs#get_sidebar)
 - [render](Timber-docs#render)
+- [render_string](Timber-docs#render_string)
 - [compile](Timber-docs#compile)
+- [compile_string](Timber-docs#compile_string)
+
 
 #### get_context
 ###### `Timber::get_context();`
@@ -179,8 +182,8 @@ Timber::render('single.twig', $context);
 ```
 * In the final twig file make sure you have spot for your sidebar
 
-```html
-# single.twig #
+```twig
+{# single.twig #}
 <aside class="sidebar">
 	{{sidebar}}
 </aside>
@@ -188,7 +191,7 @@ Timber::render('single.twig', $context);
 * * *
 
 #### render
-###### render($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader::CACHE_USE_DEFAULT);
+###### Timber::render($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader::CACHE_USE_DEFAULT);
 
 ###### Usage:
 ```php
@@ -219,7 +222,7 @@ $context['thing'] = 'My Thang';
 Timber::render('test.twig', $context);
 ```
 
-```html
+```twig
 {# test.twig #}
 {{thing}} <!-- will output "My Thang" -->
 {{context}} <!-- will output nothing (throw silent error) -->
@@ -228,6 +231,24 @@ Timber::render('test.twig', $context);
 * * *
 
 #### compile
-###### compile($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader::CACHE_USE_DEFAULT, $via_render = false);
+###### Timber::compile($twig_file, $data = null, $expires = false, $cache_mod = TimberLoader::CACHE_USE_DEFAULT, $via_render = false);
 
 same syntax as render(), but it returns the output instead of echoing it out
+
+* * *
+#### render_string
+###### Timber::render_string($twig_snippet, $data);
+
+Rather than making an external template file, you can send a snippet directly in PHP:
+```php
+Timber::render_string('<h1>{{my_title}}</h1>', array('my_title' => 'Hello World'));
+```
+
+* * *
+#### compile_string
+###### Timber::compile_string($twig_snippet, $data);
+
+Similar to `Timber::render_string` but returns the result instead of echoing it. Rather than making an external template file, you can send a snippet directly in PHP:
+```php
+$compiled_version = Timber::compile_string('<h1>{{my_title}}</h1>', array('my_title' => 'Hello World'));
+```
