@@ -143,8 +143,31 @@ Similar to repeaters, get the field by the name of the flexible content field:
 	Timber::render('index.twig', $context);
 ```
 
+ACF Pro has a built in options page, and changes the `get_fields('options')` to `get_fields('option')`.
+
 ```html+django
 	<footer>{{options.copyright_info}}</footer>
+```
+
+###### Use options info site wide
+
+To use any options fields site wide, add the `option` context to your functions.php file
+
+```php
+/* functions.php */
+add_filter( 'timber_context', 'mytheme_timber_context'  );
+
+function mytheme_timber_context( $context ) {
+    $context['option'] = get_fields('option');
+    return $context;
+}
+```
+
+Now, you can use any of the option fields across the site instead of per template.
+
+```html+django
+/* footer.twig */
+<footer>{{options.copyright_info}}</footer>
 ```
 
 * * * 
