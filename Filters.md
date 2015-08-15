@@ -49,8 +49,15 @@ Runs a function where you need. Really valuable for integrating plugins or exist
 
 * * *
 
-### path
-Converts an absolute URL into a relative one
+### relative
+Converts an absolute URL into a relative one, for example:
+
+```twig
+My custom link is <a href="{{ 'http://example.org/2015/08/my-blog-post' | relative }}">here!</a>
+```
+```html
+My custom link is <a href="/2015/08/my-blog-post">here!</a>
+```
 
 * * *
 
