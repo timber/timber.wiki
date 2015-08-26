@@ -25,7 +25,8 @@ Timber::render('single.twig', $context);
 
 
 ## Theme
-* `get_template_directory_uri()` => `{{ theme.parent.link }}`
+* `get_template_directory_uri()` => `{{ theme.link }}` (For Parent Themes)
+* `get_template_directory_uri()` => `{{ theme.parent.link }}` (For Child Themes)
 * `get_stylesheet_directory_uri()` => `{{ theme.link }}`
 * `get_template_directory()` => `{{ theme.parent.path }}`
 * `get_stylesheet_directory()` => `{{ theme.path }}`
