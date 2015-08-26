@@ -26,3 +26,4 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [WBUR Learning Lab](http://learninglab.wbur.org/) - **[Theme on GitHub](https://github.com/LearningLab/learninglab-theme)**
 * [Walton Park Hotel](http://www.waltonparkhotel.co.uk/)
 * [Underwood Foundation Based Theme](http://underwood.justjibba.net/) - **[Theme on GitHub](https://github.com/jim-at-jibba/timber-foundation-theme)**
+* [Zero Timber based Theme](https://github.com/gwa/zero) - **[Theme on GitHub](https://github.com/gwa/zero)**
