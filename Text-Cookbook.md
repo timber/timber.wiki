@@ -108,13 +108,13 @@ Timber-fied template:
 <p class="entry-meta">{{__('Posted on %s', 'my-text-domain')|format(posted_on_date)}}</p>
 ```
 
-#### Generating .po files using POEdit
+#### Generating .po files using Poedit
 
-Unfortunately, Twig files with the above functions are not automatically parsed by gettext in POEdit. The quick and dirty workaround is to start each .twig file with `{#<?php#}` (by doing this, gettext will interpret whatever comes next as php, and start looking for `__`).
+Unfortunately, Twig files with the above functions are not automatically parsed by gettext in Poedit. The quick and dirty workaround is to start each .twig file with `{#<?php#}` (by doing this, gettext will interpret whatever comes next as php, and start looking for `__`).
 
-A nicer solution is to add a special Twig parser to POEdit using the parser for Python. This will throw a warning or two, but your strings are extracted! To add the parser, follow these steps:
+A nicer solution is to add a special Twig parser to Poedit using the parser for Python. This will throw a warning or two, but your strings are extracted! To add the parser, follow these steps:
 
-1. Create a POEdit project for your theme if you haven't already, and make sure to add `__` on the _Sources keywords_ tab.
+1. Create a Poedit project for your theme if you haven't already, and make sure to add `__` on the _Sources keywords_ tab.
 2. Go to _Edit_->_Preferences_.
 3. On the _Parsers_ tab, add a new parser with these settings:
     * Language: `Timber`
