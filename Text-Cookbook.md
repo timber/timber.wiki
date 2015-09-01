@@ -112,7 +112,9 @@ Timber-fied template:
 
 Unfortunately, Twig files with the above functions are not automatically parsed by gettext in Poedit. The quick and dirty workaround is to start each .twig file with `{#<?php#}` (by doing this, gettext will interpret whatever comes next as php, and start looking for `__`).
 
-A nicer solution is to add a special Twig parser to Poedit using the parser for Python. This will throw a warning or two, but your strings are extracted! To add the parser, follow these steps:
+A nicer solution is to use [Twig-Gettext-Extractor](https://github.com/umpirsky/Twig-Gettext-Extractor), a special Twig parser to Poedit. The linked page contains instructions on how to set it up.
+
+Alternatively, you can use the parser for Python instead. This will throw a warning or two, but your strings are extracted! To add the parser, follow these steps:
 
 1. Create a Poedit project for your theme if you haven't already, and make sure to add `__` on the _Sources keywords_ tab.
 2. Go to _Edit_->_Preferences_.
