@@ -134,31 +134,6 @@ Displays a date in timeago format:
 <p class="entry-meta">Bruce Wayne's parents were shot outside the opera ...</p>
 ```
 
-
-* * * 
-### twitterfy  (deprecated)
-
-Adds links like a tweet for web links, emails, #tags and @names
-
-###### Twig:
-
-```
-<article class="tweet">
-	{{post.mytweet|twitterfy}}
-</article>
-```
-
-###### Output:
-```
-<article class="tweet">
-	Where can we get the right blueprint paper to design good logos? <a href="http://t.co/Gvj8tFmS0Q">http://t.co/Gvj8tFmS0Q</a> <a href="http://twitter.com/oatcreative">@oatcreative</a>
-</article>
-```
-
-### twitterify  (deprecated)
-Same thing, slight spelling variation
-
-
 * * *
 
 ### wpautop
