@@ -45,6 +45,14 @@ You can now use all the above functions to transform your custom images in the s
 ```
 
 * * * 
+### Gallery Field:
+
+```html+django
+{% for image in post.attraction_gallery %}
+    <img src="{{ TimberImage(image) }}" />
+{% endfor %}
+```
+* * * 
 
 ### Repeater field
 
