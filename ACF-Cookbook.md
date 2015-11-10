@@ -48,7 +48,7 @@ You can now use all the above functions to transform your custom images in the s
 ### Gallery Field:
 
 ```html+django
-{% for image in post.gallery %}
+{% for image in post.get_field('gallery') %}
     <img src="{{ TimberImage(image) }}" />
 {% endfor %}
 ```
