@@ -96,7 +96,7 @@ Nice! Any gotchas? Unfortunately yes. While the above example will totally work 
 
 You can also use `fn('my_function')` as an alias.
 
-For a less quick-and-dirty way, you can use the TimberFunctionWrapper. This class sets up your PHP functions as functions you can use in you Twig templates. It will execute them only when you actually call them in your template. You can quickly set up a TimberFunctionWrapper using `TimberHelper`:
+For a less quick-and-dirty way, you can use the TimberFunctionWrapper. This class sets up your PHP functions as functions you can use in your Twig templates. It will execute them only when you actually call them in your template. You can quickly set up a TimberFunctionWrapper using `TimberHelper`:
 
 ```php
 /**
