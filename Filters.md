@@ -1,6 +1,6 @@
 ## General Filters
 
-Twig offers a variety of [filters](http://twig.sensiolabs.org/doc/filters/index.html) to transform text and other information into the desired output. In addition, Timber has some valuable for your WP theme:
+Twig offers a variety of [filters](http://twig.sensiolabs.org/doc/filters/index.html) to transform text and other information into the desired output. In addition, Timber has added some valuable custom filters for your WP theme:
 
 ### excerpt
 When you need to trim text to a desired length (in words)
