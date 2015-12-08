@@ -155,3 +155,23 @@ Adds paragraph breaks to new lines
 	<p>"Oh, yeah," Sinatra said, "well I've seen it, and it's a piece of crap."</p>
 </div>
 ```
+
+* * *
+
+### list
+Converts an array of strings into a comma-separated list.
+
+###### PHP:
+```php
+$context['contributors'] = array('Blake Allen','Rachel White','Maddy May');
+```
+
+###### Twig:
+```twig
+Contributions made by {{contributors|list(',','&')}}
+```
+
+###### HTML:
+```html
+Contributions made by Blake Allen, Rachel White & Maddy May
+```
