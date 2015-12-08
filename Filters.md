@@ -171,7 +171,7 @@ $context['contributors'] = array('Blake Allen','Rachel White','Maddy May');
 Contributions made by {{contributors|list(',','&')}}
 ```
 
-###### HTML:
+###### Output:
 ```html
-Contributions made by Blake Allen, Rachel White & Maddy May
+Contributions made by Blake Allen, Rachel White &amp; Maddy May
 ```
