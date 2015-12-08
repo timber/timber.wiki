@@ -173,5 +173,5 @@ Contributions made by {{contributors|list(',','&')}}
 
 ###### Output:
 ```html
-Contributions made by Blake Allen, Rachel White &amp; Maddy May
+Contributions made by Blake Allen, Rachel White & Maddy May
 ```
