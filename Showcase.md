@@ -28,5 +28,5 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [International Press Agency](http://www.pressenza.com/) - **[Theme on GitHub](https://github.com/Pressenza/pressenza)**
 * [WBUR Learning Lab](http://learninglab.wbur.org/) - **[Theme on GitHub](https://github.com/LearningLab/learninglab-theme)**
 * [Walton Park Hotel](http://www.waltonparkhotel.co.uk/)
-* [Underwood Foundation Based Theme](http://underwood.justjibba.net/) - **[Theme on GitHub](https://github.com/jim-at-jibba/timber-foundation-theme)**
+* [Underwood Foundation Based Theme](http://getunderwood.co.uk/) - **[Theme on GitHub](https://github.com/jim-at-jibba/timber-foundation-theme)**
 * [Zero](https://github.com/gwa/zero) - **[Theme on GitHub](https://github.com/gwa/zero)**
