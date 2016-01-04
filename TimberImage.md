@@ -104,6 +104,7 @@ This will resize the image to 600 x 400 pixels. In cropping it will crop startin
 ###### Arguments
 `$width`
 Desired width of the image (required)
+If width is equal to `0` (or `false`) width will be ignored and resize will be based on height.
 
 `$height`
 Desired height of the image. Defaults to '0' which tells Timber to ignore and just resize based on width.
