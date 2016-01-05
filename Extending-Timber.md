@@ -107,7 +107,7 @@ add_filter('get_twig', 'add_to_twig');
 function add_to_twig($twig) {
 	/* this is where you can add your own fuctions to twig */
 	$twig->addExtension(new Twig_Extension_StringLoader());
-	$twig->addFilter('whatever', new Twig_Filter_Function('my_whatever'));
+	$twig->addFilter(new Twig_SimpleFilter('whatever', 'my_whatever'));
 	return $twig;
 }
 
