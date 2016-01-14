@@ -73,7 +73,7 @@ You can access repeater fields within in twig files:
 
 ##### Nested?
 
-When you run `get_field` on an outer ACF field, everything inside is ready to be traversed. You can refer to nested fields via outer_item.inner_repeater
+When you run `get_field` on an outer ACF field, everything inside is ready to be traversed. You can refer to nested fields via item_outer.inner_repeater
 
 ```html+django
 {% for item_outer in post.get_field('outer') %}
