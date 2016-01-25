@@ -17,7 +17,7 @@ You can just grab the all-things-included plugin at [WordPress.org](http://wordp
 
 * * *
 
-## Use the starter theme
+## [Use the starter theme](https://github.com/Upstatement/timber-starter-theme)
 This is for starting a project from scratch. You can also use Timber in an existing theme.
 
 ##### Navigate to your WordPress themes directory
