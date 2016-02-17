@@ -59,7 +59,7 @@ This means that `single.twig` is using `base.twig` as its parent template. That'
 What if you want modify `<head>`, etc? Read on to learn all about blocks.
 
 ### Blocks
-Blocks are the single most important and powerful concept in managing your templates. The [official Twig Documentationn](http://twig.sensiolabs.org/doc/templates.html#template-inheritance) has more details. Let's cover the basics.
+Blocks are the single most important and powerful concept in managing your templates. The [official Twig Documentation](http://twig.sensiolabs.org/doc/templates.html#template-inheritance) has more details. Let's cover the basics.
 
 In `single.twig` you see opening and closing block declarations that surround the main page contents.
 
