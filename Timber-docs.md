@@ -39,6 +39,8 @@ This is going to be your most-used method. It provides a myriad ways to get post
 
 ###### Grab posts from the_loop
 By not sending any arguments, get_posts will look in the current loop
+
+Note: `get_posts` will honour the default `Blog pages show at most` setting in Reading Settings in the admin, otherwise you can override it as you usually do in `WP_Query`.
 ```php
 /* home.php */
 $context['posts'] = Timber::get_posts();
