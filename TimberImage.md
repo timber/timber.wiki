@@ -99,7 +99,7 @@ This will resize the image to 600 pixels wide. The height will be determined nat
 <img src="{{post.get_thumbnail.get_src|resize(600, 400, 'top')}}" />
 ```
 
-This will resize the image to 600 x 400 pixels. In cropping it will crop starting from the top edge. The other cropping options are: `default`(which generally crops from the center, but in vertical situations has a bias toward preserving the top of the image), `center`, `top`, `bottom`, `left` and `right`.
+This will resize the image to 600 x 400 pixels. In cropping it will crop starting from the top edge. The other cropping options are: `default`(which generally crops from the center, but in vertical situations has a bias toward preserving the top of the image), `center`, `top`, 'top-center', `bottom`, 'bottom-center', `left` and `right`.
 
 ###### Arguments
 `$width`
