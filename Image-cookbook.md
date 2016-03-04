@@ -22,6 +22,8 @@ You can use WP's image sizes (including ones you register with your theme/plugin
 <img src="{{post.thumbnail.src('medium')}}" class="my-thumb-class" alt="Image for {{post.title}}" />
 ```
 
+Note: If the WP size (e.g medium) has not been generated, it will return an empty string.
+
 #### Arbitrary Resizing of Images
 
 Want to resize an image? Easy! Here we're going to use [Twig Filters](http://twig.sensiolabs.org/doc/filters/index.html).
