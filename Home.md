@@ -58,7 +58,7 @@ This is where the good stuff happens.
 ```html
 
 {% if post.thumbnail %}
-<img src="{{post.thumbnail.src | default(bloginfo('stylesheet_directory')~'/images/thumbnail-default.jpg')" />
+<img src="{{post.thumbnail.src | default(bloginfo('stylesheet_directory')~'/images/thumbnail-default.jpg') }}" />
 {% endif %}
 
 ```
