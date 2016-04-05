@@ -206,7 +206,7 @@ $args = array(
     'post_type' => 'post',
     'meta_key' => 'color',
     'meta_value' => 'red'
-));
+);
 $context['posts'] = Timber::get_posts($args);  
 ```
 * * *
