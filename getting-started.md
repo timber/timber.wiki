@@ -16,12 +16,12 @@ Brilliant! Open it up.
 {% extends "base.twig" %}
 {% block content %}
 	<div class="content-wrapper">
-		<article class="post-type-{{post.post_type}}" id="post-{{post.ID}}">
+		<article class="post-type-{{ post.post_type }}" id="post-{{ post.ID }}">
 			<section class="article-content">
-				<h1 class="article-h1">{{post.title}}</h1>
-				<h2 class="article-h2">{{post.subtitle}}</h2>
+				<h1 class="article-h1">{{ post.title }}</h1>
+				<h2 class="article-h2">{{ post.subtitle }}</h2>
 				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.post_date|date }}</p>
-				{{post.content}}
+				{{ post.content }}
 			</section>
 		</article>
 	</div> <!-- /content-wrapper -->
@@ -31,7 +31,7 @@ Brilliant! Open it up.
 #### This is the fun part.
 
 ```html
-<h1 class="article-h1">{{post.title}}</h1>
+<h1 class="article-h1">{{ post.title }}</h1>
 ```
 
 This is now how we now call stuff from the WordPress API. Instead of this familiar face:
@@ -46,7 +46,7 @@ This is how WordPress wants you to interact with its API. Which sucks. Because s
 ```
 Okay, not _too_ terrible, but doesn't this (Timber) way look so much nicer:
 ```html
-<h1 class="article-h1"><a href="{{post.permalink}}">{{post.title}}</a></h1>
+<h1 class="article-h1"><a href="{{ post.link }}">{{ post.title }}</a></h1>
 ```
 
 It gets better. Let's explain some other concepts.
@@ -78,14 +78,14 @@ For this demo let's assume that the name of the page is "All about Jared" (makin
 {% extends "base.twig" %}
 {% block content %}
 	<div class="content-wrapper">
-		<article class="post-type-{{post.post_type}}" id="post-{{post.ID}}">
+		<article class="post-type-{{ post.post_type }}" id="post-{{ post.ID }}">
 			<section class="article-content">
 				{% block headline %}
-					<h1 class="article-h1">{{post.title}}</h1>
-					<h2 class="article-h2">{{post.subtitle}}</h2>
+					<h1 class="article-h1">{{ post.title }}</h1>
+					<h2 class="article-h2">{{ post.subtitle }}</h2>
 				{% endblock %}
 				<p class="blog-author"><span>By</span> {{ post.author.name }} <span>&bull;</span> {{ post.post_date|date }}</p>
-				{{post.content}}
+				{{ post.content }}
 			</section>
 		</article>
 	</div> <!-- /content-wrapper -->
