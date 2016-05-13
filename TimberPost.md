@@ -94,7 +94,6 @@ Here's the list of the (built-in) methods you can run on a TimberPost
 ### Definitions
 
 - [author](TimberPost#author)
-- [category](TimberPost#category) / [categories](TimberPost#categories)
 - [children](TimberPost#children)
 - [comments](TimberPost#comments)
 - [content](TimberPost#content)
