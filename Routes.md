@@ -11,7 +11,7 @@ Routes::map('blog/:name', function($params){
 Routes::map('blog/:name/page/:pg', function($params){
     $query = 'posts_per_page=3&post_type='.$params['name'].'&paged='.$params['pg'];
     $params = array('thing' => 'foo', 'bar' => 'I dont even know');
-    Timber::load_template('archive.php', $params, $query);
+    Routes::load('archive.php', $params, $query);
 });
 ```
 
@@ -92,7 +92,7 @@ Timber::render('archive.twig', $context)
 ```
 
 `$query`
-The query you want to use, it can accept a string or array just like Timber::get_posts -- use the standard WP_Query syntax (or a WP_Query object too)
+The query you want to use, it can accept a string or array just like `Timber::get_posts` -- use the standard WP_Query syntax (or a WP_Query object too)
 
 `$status_code`
 Send an optional status code. Defaults to 200 for 'Success/OK'
