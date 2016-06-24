@@ -23,11 +23,11 @@ Timber::render('single.twig', $context);
 ##### `single.twig`
 ```html
 <article>
-	<img src="{{cover_image.get_url}}" class="cover-image" />
-	<h1 class="headline">{{post.post_title}}</h1>
-	<div class="body">
-		{{post.get_content}}
-	</div>
+    <img src="{{cover_image.get_url}}" class="cover-image" />
+    <h1 class="headline">{{post.post_title}}</h1>
+    <div class="body">
+        {{post.get_content}}
+    </div>
 </article>
 ```
 
@@ -45,16 +45,16 @@ Or send it a URL to an image
 It comes with all the fields you would expect from the WordPress database, all of which can be retrived in a twig template with {{my_image.whatever}}
 
 ```
-ID 					// ID of the attachment
-caption 			// text of caption
-width				// width of image file, in pixels
-height				// height of image file, in pixels
-post_author    		// ID of the post author
-post_date      		// timestamp in local time
-post_date_gmt  		// timestamp in gmt time
-post_parent    		// ID of the post that uses this image
-post_modified  		// timestamp in local time
-post_modified_gmt 	// timestatmp in gmt time
+ID                  // ID of the attachment
+caption             // text of caption
+width               // width of image file, in pixels
+height              // height of image file, in pixels
+post_author         // ID of the post author
+post_date           // timestamp in local time
+post_date_gmt       // timestamp in gmt time
+post_parent         // ID of the post that uses this image
+post_modified       // timestamp in local time
+post_modified_gmt   // timestatmp in gmt time
 ```
 
 A handy way to see what's stored is to do `{{my_image|print_r}}` which will give you a print_r on that object
@@ -62,15 +62,15 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 ## Methods
 
 ### Definitions
-- [get_src](TimberImage#get_src)
+- [src](TimberImage#src)
 - [get_path](TimberImage#get_path)
 
-#### get_src
+#### src
 
 ###### Usage
 ```
 <h1>{{post.post_title}}</h1>
-<img src="{{post.get_thumbnail.get_src}}" />
+<img src="{{post.get_thumbnail.src}}" />
 ```
 
 ###### Returns:
@@ -81,22 +81,22 @@ A handy way to see what's stored is to do `{{my_image|print_r}}` which will give
 These filters will help you get the most mileage out of TimberImage (though they can be performed on any valid image src). They use WordPress's built-in image resizing which will save the resulting image to your uploads directory. These are only processed once; subsequently the resize filter will see that the file exists in /uploads and use that file directly.
 
 #### resize
-##### `get_src|resize($width, $height = 0, $crop = 'default')`
+##### `src|resize($width, $height = 0, $crop = 'default')`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
 ###### Usage:
 ```html
-<img src="{{post.get_thumbnail.get_src|resize(600, 400)}}" />
+<img src="{{post.get_thumbnail.src|resize(600, 400)}}" />
 ```
 This will resize the image to 600 x 400 pixels.
 
 ```html
-<img src="{{post.get_thumbnail.get_src|resize(600)}}" />
+<img src="{{post.get_thumbnail.src|resize(600)}}" />
 ```
 This will resize the image to 600 pixels wide. The height will be determined naturally based on preserving the image's aspect ratio.
 
 ```html
-<img src="{{post.get_thumbnail.get_src|resize(600, 400, 'top')}}" />
+<img src="{{post.get_thumbnail.src|resize(600, 400, 'top')}}" />
 ```
 
 This will resize the image to 600 x 400 pixels. In cropping it will crop starting from the top edge. The other cropping options are: `default`(which generally crops from the center, but in vertical situations has a bias toward preserving the top of the image), `center`, `top`, 'top-center', `bottom`, 'bottom-center', `left` and `right`.
@@ -110,17 +110,17 @@ If width is equal to `0` (or `false`) width will be ignored and resize will be b
 Desired height of the image. Defaults to '0' which tells Timber to ignore and just resize based on width.
 
 #### letterbox
-##### `get_src|letterbox($width, $height, $fillColor = '#000000')`
+##### `src|letterbox($width, $height, $fillColor = '#000000')`
 This will resize your image to whatever you define. If you give it values that don't match the aspect ratio it will crop the image (as opposed to squish it).
 
 ###### Usage:
 ```
-<img src="{{post.get_thumbnail.get_src|letterbox(600, 400)}}" />
+<img src="{{post.get_thumbnail.src|letterbox(600, 400)}}" />
 ```
 This will resize the image to 600 x 400 pixels. No cropping on the image will be be performed. Instead it will fit into a 600x400 pixel canvas and fill the background in with #000000 (the default).
 
 ```
-<img src="{{cover_image.get_src|resize(600, 600, '#FFFFFF')}}" />
+<img src="{{cover_image.src|resize(600, 600, '#FFFFFF')}}" />
 ```
 This will resize the image to 600 pixels wide and tall. Similar to above, no cropping is preformed. The image will be set inside of a 600x600 box and scaled to be as large as possible without cropping. This time the background will be white (3rd argument)
 
@@ -140,8 +140,4 @@ Fill color to use, defaults to true black.
 
 ###### `get_path`
 
-Gets the path of the image's *permalink page.* If you want to get the path of the image's source, you should use [`get_src`](TimberImage#get_src)
-
-
-
-
+Gets the path of the image's *permalink page.* If you want to get the path of the image's source, you should use [`src`](TimberImage#src)
