@@ -44,6 +44,6 @@ slug                // Slug of the user
 ```
 
 ###### Returns:
-**String** absolute path to author profile http://example.org/author/lincoln
+**String** absolute path to author profile `http://example.org/author/lincoln`
 
 
