@@ -33,17 +33,17 @@ slug                // Slug of the user
 ## Methods
 
 ### Definitions
-- [get_link](TimberUser#get_link)
+- [link](TimberUser#link)
 
-#### get_link
-###### `get_link()`
+#### link
+###### `link()`
 
 ###### Usage:
 ```html
-<p>View author: <a href="{{user.get_link}}">{{user.name}}</a></p>
+<p>View author: <a href="{{user.link}}">{{user.name}}</a></p>
 ```
 
 ###### Returns:
-**String** of the relative link to an user/author profile (/author/jarednova)
+**String** absolute path to author profile http://example.org/author/lincoln
 
 
