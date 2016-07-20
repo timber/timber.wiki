@@ -56,7 +56,7 @@ You can now use all the above functions to transform your custom images in the s
 
 ### Repeater field
 
-You can access repeater fields within in twig files:
+You can access repeater fields within twig files:
 ```html+django
 {# single.twig #}
 <h2>{{post.title}}</h2>
