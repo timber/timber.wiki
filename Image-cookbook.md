@@ -62,7 +62,7 @@ You can use this in conjunction with other filters
 Filters are executed from left to right. You'll probably want to convert to JPG before running the resizing, etc.
 
 #### Generating Retina Sizes
-You can use Timber to generat @2x image sizes for retina devices. For example, using `srcset`:
+You can use Timber to generate @2x image sizes for retina devices. For example, using `srcset`:
 
 ```twig
 <img src="{{ post.thumbnail.src }}" srcset="{{ post.thumbnail.src | retina(1) }} 1x, 
