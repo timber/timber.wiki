@@ -49,6 +49,15 @@ To add arguments using the properties available to WordPress core's [get_terms](
 </ul>
 ```
 
+### Getting and Displaying single Term object inside *.twig
+set the term object
+
+`{% set category = TimberTerm(tax_id) %}`
+
+getting the term data
+
+`<a href="{{ category.link }}">{{ category.title }}</a>`
+
 ## Posts with Terms
 
 ### Displaying a term's associated posts
