@@ -195,7 +195,7 @@ Of course they do...
 $data['footer_widgets'] = Timber::get_widgets('footer_widgets');
 ```
 
-...where 'footer_widgets' is the registered name of the widgets you want to get(in twentythirteen these are called `sidebar-1` and `sidebar-2` )
+...where 'footer_widgets' is the registered name of the sidebar which widgets you want to get(in twentythirteen these are called `sidebar-1` and `sidebar-2` )
 
 Then use it in your template:
 
