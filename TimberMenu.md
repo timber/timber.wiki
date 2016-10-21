@@ -85,7 +85,7 @@ You pass it the slug of the menu you want to use.
 ```
 
 ###### Returns:
-**Array** of [TimberMenuItems](wiki/TimberMenuItem)
+**Array** of [TimberMenuItems](TimberMenuItem)
 
 ### Tips
 - [Add items dynamically](https://github.com/jarednova/timber/issues/200)
