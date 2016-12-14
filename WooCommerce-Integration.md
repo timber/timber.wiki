@@ -17,7 +17,7 @@ $context['sidebar'] = Timber::get_widgets('shop-sidebar');
 if (is_singular('product')) {
 
     $context['post']    = Timber::get_post();
-    $product            = get_product( $context['post']->ID );
+    $product            = wc_get_product( $context['post']->ID );
     $context['product'] = $product;
 
     Timber::render('views/woo/single-product.twig', $context);
