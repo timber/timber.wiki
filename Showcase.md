@@ -11,7 +11,7 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Beta Boston](http://betaboston.com)
 * [Mleczarnia](http://mleczarniajerozolimska.pl/)
 * [Upstatement](http://upstatement.com) - **[Theme on GitHub](https://github.com/upstatement/blades)**
-* [Solve](http://solvetogether.org)
+* [The Match](https://thematch.io)
 * [Powerhouse](http://powerhouse.no/en)
 * [Ron Burgandy](http://ronburgundybook.com)
 * [ABCNova](http://www.abcnova.nl/)
