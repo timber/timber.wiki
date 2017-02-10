@@ -384,7 +384,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 ... you can also retrieve the prior post from that same category.
 
 ```twig
-<h4>Next Entry:</h4>
+<h4>Prior Entry:</h4>
 <h3>{{post.prev('category').title}}</h3>
 <p>{{post.prev('category').get_preview(25)}}</p>
 ```
