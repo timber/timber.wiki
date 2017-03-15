@@ -395,7 +395,7 @@ In the future, other taxonomies should be supported but for now we're relying on
 
 #### get_preview
 
-###### `get_preview($len = 50, $force = false, $readmore = 'Read More', $strip = true)`
+###### `get_preview($len = 50, $force = false, $readmore = 'Read More', $strip = true, $end = "&hellip;")`
 
 This is a method you'll fall in love with for smartly displaying a preview of your post in a tease.
 
@@ -413,6 +413,8 @@ This is a method you'll fall in love with for smartly displaying a preview of yo
 `$readmore = 'Read More'` The text you want to use on the 'readmore' link
 
 `$strip = true` Strip tags? yes or no. tell me!
+
+`$end = "&hellip;"` The fragment you want to append to the text if it needed to be trim. By default, Timber uses the [ellipsis character](https://en.wikipedia.org/wiki/Ellipsis).
 
 ###### Returns
 **String** (of the post preview)
