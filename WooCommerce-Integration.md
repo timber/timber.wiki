@@ -167,7 +167,20 @@ Without this, some elements of the listed products would show the same informati
 
 *Note:* Some users reported issues with the loop context even when using the `timber_set_product` helper function. Turns out the default WooCommerce hooks interfere with the output of the aforementioned function. 
 
-One way to get around this is by building your own image calls, that means removing WooCommerce's default hooks and declare on your template the html to show the image:
+One way to (try to) get around this is additionally overwriting the global $post var:
+
+```php
+function timber_set_product( $this_post ) {
+    global $product;
+    global $post;
+    if ( is_woocommerce() ) {
+        $product = get_product($this_post->ID);
+        $post = get_post($this_post->ID);
+    }
+}
+```
+
+Another way to get around this is by building your own image calls, that means removing WooCommerce's default hooks and declare on your template the html to show the image:
 
 ```twig
 {% if post.thumbnail %}
