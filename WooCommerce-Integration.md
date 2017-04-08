@@ -158,7 +158,7 @@ For some reason products in the loop don't get the right context by default. Thi
 function timber_set_product( $post ) {
     global $product;
     if ( is_woocommerce() ) {
-        $product = get_product($post->ID);
+        $product = wc_get_product($post->ID);
     }
 }
 ```
