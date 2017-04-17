@@ -1,6 +1,6 @@
-<a href="http://imgur.com/gy169Po"><img src="http://i.imgur.com/gy169Po.jpg" title="Hosted by imgur.com"/></a>
+# _[Here is a link](http://timber.github.io/timber/) to the new documentation. This wiki is out of date and no longer maintained._
 
-# [New Docs](http://timber.github.io/timber/)
+<a href="http://imgur.com/gy169Po"><img src="http://i.imgur.com/gy169Po.jpg" title="Hosted by imgur.com"/></a>
 
 ## PHP file basics
 Before sending WordPress data to the `.twig` file (where the fun happens), you must set up the page's data inside of your normal theme files (like `index.php`, `single.php`, `archive.php`, etc.). Instead of holding your HTML, these now become configuration files for corresponding .twig templates.
