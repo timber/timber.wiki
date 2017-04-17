@@ -29,6 +29,7 @@ last_name	    // Last name of user
 name 		    // Name to display to users
 slug                // Slug of the user
 avatar              // URL of user's avatar
+description         // The user bio
 ```
 
 ## Methods
