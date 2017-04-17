@@ -1,3 +1,5 @@
+# _[Here is a link](http://timber.github.io/timber/) to the new documentation. This wiki is out of date and no longer maintained._
+
 ## Timber
 - [Overview](Timber-docs#overview)
 - [Methods](Timber-docs#methods)
