@@ -26,8 +26,9 @@ ID		    // ID of user
 first_name	    // First name of user
 last_name	    // Last name of user
 {{custom_field}}    // whatever custom field you've added (in the user_meta table)
-name 		    // name to display to users
+name 		    // Name to display to users
 slug                // Slug of the user
+avatar              // URL of user's avatar
 ```
 
 ## Methods
