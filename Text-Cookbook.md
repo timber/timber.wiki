@@ -35,11 +35,6 @@ There's tons of stuff you can do with Twig and Timber filters to make complex tr
 
 #### Standard transforms
 
-##### Automatically link URLs, email addresses, twitter @s and #s
-```html
-<p class="tweet">{{post.content|twitterify}}</p>
-```
-
 ##### Run WordPress's auto-paragraph filter
 ```html
 <p class="content">{{post.my_custom_text|wpautop}}</p>
