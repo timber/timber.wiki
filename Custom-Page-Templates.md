@@ -34,4 +34,5 @@ In the WordPress admin, this will now display in your page's list of available t
 
 ![wordpress custom page template chooser](http://codex.wordpress.org/images/thumb/a/a3/page-templates-pulldown-screenshot.png/180px-page-templates-pulldown-screenshot.png)
 
-I recommend naming it something like `/wp-content/themes/my-theme/template-my-custom-page.php`. Do NOT name it something beginning with `page-` or WP will get very confused. Here's [an example of what the PHP in this file](https://developer.wordpress.org/themes/template-files-section/page-template-files/page-templates/) looks like.
+I recommend naming it something like `/wp-content/themes/my-theme/template-my-custom-page.php`. Do NOT name it something beginning with `page-` or WP will get very confused. If you want to use the page prefix for what ever reason, use the underscore like so 'page_'. This way the Wordpress won't see it as standard page template or its flavour. If you use dash, it is used as delimiter even for custom post types which might create even more confusions on the way.
+ Here's [an example of what the PHP in this file](https://developer.wordpress.org/themes/basics/template-hierarchy/) looks like.
