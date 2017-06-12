@@ -26,7 +26,7 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Tune In: The Beatles, Vol. 1](http://tuneinbook.com)
 * [League of Denial](http://leagueofdenial.com/)
 * [Morgan Lake](http://www.morgan-lake.com/)
-* [International Press Agency](http://www.pressenza.com/) - **[Theme on GitHub](https://github.com/Pressenza/pressenza)**
+* [Pressenza International Press Agency](http://www.pressenza.com/) - **[Theme on GitHub](https://github.com/Pressenza/pressenza)**
 * [WBUR Learning Lab](http://learninglab.wbur.org/) - **[Theme on GitHub](https://github.com/LearningLab/learninglab-theme)**
 * [Walton Park Hotel](http://www.waltonparkhotel.co.uk/)
 * [Underwood Foundation Based Theme](http://getunderwood.co.uk/) - **[Theme on GitHub](https://github.com/jim-at-jibba/timber-foundation-theme)**
