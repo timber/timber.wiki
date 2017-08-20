@@ -1,1 +1,1 @@
-This page is deprecated. Check out the [Image Cookbook](http://localhost:1313/docs/guides/cookbook-images/) in the documentation instead.
+This page is deprecated. Check out the [Image Cookbook](https://timber.github.io/docs/guides/cookbook-images/) in the documentation instead.
