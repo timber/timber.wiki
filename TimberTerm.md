@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Timber\Term](https://timber.github.io/docs/reference/timber-term/) reference in the official documentation.**
+
+⚠️⚠️⚠️
+
 Here's some stuff Timber lets you do with Wordpress taxonomy terms.
 
 ### Getting Terms
