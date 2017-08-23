@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [WooCommerce Integration](https://timber.github.io/docs/guides/wp-integration/) guide in the official documentation.**
+
+⚠️⚠️⚠️
+
 Someone who has done Timber/WooCommerce integration: help us get this started!
 
 # Point of entry - main WooCommerce PHP file
