@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the [Timber\User](https://timber.github.io/docs/reference/timber-user/) reference in the official documentation.**
+
+⚠️⚠️⚠️
+
 - [Overview](TimberUser#overview)
 - [Initialize](TimberUser#initialize)
 - [Properties](TimberUser#properties)
