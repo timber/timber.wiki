@@ -1,6 +1,6 @@
 ⚠️⚠️⚠️
 
-**This page is deprecated! Check out the the [Timber\Term](https://timber.github.io/docs/reference/timber-term/) reference in the official documentation.**
+**This page is deprecated! Check out the [Timber\Term](https://timber.github.io/docs/reference/timber-term/) reference in the official documentation.**
 
 ⚠️⚠️⚠️
 
