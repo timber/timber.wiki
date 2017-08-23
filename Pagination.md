@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Pagination](https://timber.github.io/docs/guides/pagination/) guide in the official documentation.**
+
+⚠️⚠️⚠️
+
 Do you like pagination? Stupid question, of course you do. Well, here's how you do it.
 
 This will only work in a php file with an active query (like `archive.php` or `home.php`):
