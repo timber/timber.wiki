@@ -1,6 +1,6 @@
 ⚠️⚠️⚠️
 
-**This page is deprecated! Check out the the [Sidebars](https://timber.github.io/docs/guides/sidebars/) guide in the official documentation.**
+**This page is deprecated! Check out the [Sidebars](https://timber.github.io/docs/guides/sidebars/) guide in the official documentation.**
 
 ⚠️⚠️⚠️
 
