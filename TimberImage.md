@@ -1,6 +1,6 @@
 ⚠️⚠️⚠️
 
-**This page is deprecated! Check out the the [Timber\Image](https://timber.github.io/docs/reference/timber-image/) reference in the official documentation.**
+**This page is deprecated! Check out the [Timber\Image](https://timber.github.io/docs/reference/timber-image/) reference in the official documentation.**
 
 ⚠️⚠️⚠️
 
