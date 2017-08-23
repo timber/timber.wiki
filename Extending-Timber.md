@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Extending Timber](https://timber.github.io/docs/guides/extending-timber/) guide in the official documentation.**
+
+⚠️⚠️⚠️
+
 Myth: Timber is for making simple themes. Fact: It's for making incredibly complex themes _look_ easy. But yes, you can also make simple sites from it.
 
 ## Extending Objects
