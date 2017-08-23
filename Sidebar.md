@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Sidebars](https://timber.github.io/docs/guides/sidebars/) guide in the official documentation.**
+
+⚠️⚠️⚠️
+
 ## So you want a sidebar?
 
 ### Method 1: PHP file
