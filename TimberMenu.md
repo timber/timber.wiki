@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Timber\Menu](https://timber.github.io/docs/reference/timber-menu/) reference in the official documentation.**
+
+⚠️⚠️⚠️
+
 - [Overview](TimberMenu#overview)
 - [Initialize](TimberMenu#initialize)
 - [Properties](TimberMenu#properties)
