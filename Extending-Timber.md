@@ -1,6 +1,6 @@
 ⚠️⚠️⚠️
 
-**This page is deprecated! Check out the the [Extending Timber](https://timber.github.io/docs/guides/extending-timber/) guide in the official documentation.**
+**This page is deprecated! Check out the [Extending Timber](https://timber.github.io/docs/guides/extending-timber/) guide in the official documentation.**
 
 ⚠️⚠️⚠️
 
