@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [WordPress Integration](https://timber.github.io/docs/guides/wp-integration/) guide in the official documentation.**
+
+⚠️⚠️⚠️
+
 Timber plays nice with your existing WordPress setup. You can still use other plugins, etc. Here's a rundown of the key points:
 
 - [the_content](WP-Integration#the_content)
