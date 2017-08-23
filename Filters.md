@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the [Filters](https://timber.github.io/docs/guides/filters/) guide in the official documentation.**
+
+⚠️⚠️⚠️
+
 ## General Filters
 
 Twig offers a variety of [filters](http://twig.sensiolabs.org/doc/filters/index.html) to transform text and other information into the desired output. In addition, Timber has added some valuable custom filters for your WP theme:
