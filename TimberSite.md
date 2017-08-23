@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Timber\Site](https://timber.github.io/docs/reference/timber-site/) reference in the official documentation.**
+
+⚠️⚠️⚠️
+
 - [Overview](TimberSite#overview)
 - [Initialize](TimberSite#initialize)
 - [Properties](TimberSite#properties)
