@@ -1,6 +1,6 @@
 ⚠️⚠️⚠️
 
-**This page is deprecated! Check out the the [Timber\Post](https://timber.github.io/docs/reference/timber-post/) reference in the official documentation.**
+**This page is deprecated! Check out the [Timber\Post](https://timber.github.io/docs/reference/timber-post/) reference in the official documentation.**
 
 ⚠️⚠️⚠️
 
