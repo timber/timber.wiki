@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Timber\Post](https://timber.github.io/docs/reference/timber-post/) reference in the official documentation.**
+
+⚠️⚠️⚠️
+
 - [Overview](TimberPost#overview)
 - [Initialize](TimberPost#initialize)
 - [Properties](TimberPost#properties)
