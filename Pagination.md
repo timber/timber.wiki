@@ -1,6 +1,6 @@
 ⚠️⚠️⚠️
 
-**This page is deprecated! Check out the the [Pagination](https://timber.github.io/docs/guides/pagination/) guide in the official documentation.**
+**This page is deprecated! Check out the [Pagination](https://timber.github.io/docs/guides/pagination/) guide in the official documentation.**
 
 ⚠️⚠️⚠️
 
