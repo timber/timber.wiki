@@ -1,3 +1,9 @@
+⚠️⚠️⚠️
+
+**This page is deprecated! Check out the the [Timber\Image](https://timber.github.io/docs/reference/timber-image/) reference in the official documentation.**
+
+⚠️⚠️⚠️
+
 - [Overview](TimberImage#overview)
 - [Initialize](TimberImage#initialize)
 - [Properties](TimberImage#properties)
