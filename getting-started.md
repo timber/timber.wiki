@@ -1,1 +1,1 @@
-This page is deprecated. Check out the [Themeing](https://timber.github.io/docs/getting-started/themeing/) guide in the official documentation.
+This page is deprecated. Check out the [Theming](https://timber.github.io/docs/getting-started/theming/) guide in the official documentation.
