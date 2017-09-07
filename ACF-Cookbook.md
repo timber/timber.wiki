@@ -1,0 +1,1 @@
+This page is deprecated. Check out the [ACF Cookbook guide](https://timber.github.io/docs/guides/acf-cookbook/) in the documentation instead.
