@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Performance and Caching Guide](https://timber.github.io/docs/guides/performance/) in the documentation instead.
