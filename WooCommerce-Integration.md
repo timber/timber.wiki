@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [WooCommerce](https://timber.github.io/docs/guides/woocommerce/) guide in the official documentation.
