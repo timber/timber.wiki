@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Text Cookbook](https://timber.github.io/docs/guides/cookbook-text/) in the documentation instead.
