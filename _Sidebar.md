@@ -5,8 +5,6 @@
 * [[Tools for working with Twig]]
 
 ### Guides
-* [[ACF Cookbook|ACF-Cookbook]]
-* [[Caching|Performance]]
 * [[Configure Template Locations|Configure Template Locations]]
 * [[Custom Page Templates]]
 * [[Debugging]]
@@ -17,7 +15,6 @@
 * [[Performance & Caching|Performance]]
 * [[Routing|routes]]
 * [[Sidebars|sidebar]]
-* [[Text Manipulation|Text-Cookbook]]
 * [[Widgets (Dynamic Sidebar)|Sidebar#method-3-dynamic]]
 * [[WooCommerce Integration]]
 * [[WordPress Integration|WP-Integration]]
