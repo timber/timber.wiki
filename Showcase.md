@@ -21,8 +21,8 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Bennett Surf Co.](http://bennettsurfboards.com)
 * [Walter Walker](http://walterwalkerauthor.com)
 * [Ori Brafman](http://oribrafman.com/)
-* [Lara Schenck] (https://notlaura.com) - **[Theme on GitHub](https://github.com/laras126/notlaura.com/)**
-* [Yuling Designs] (http://yulingdesigns.com) - **[Theme on GitHub](https://github.com/laras126/yuling-theme/tree/master)**
+* [Lara Schenck](https://notlaura.com) - **[Theme on GitHub](https://github.com/laras126/notlaura.com/)**
+* [Yuling Designs](http://yulingdesigns.com) - **[Theme on GitHub](https://github.com/laras126/yuling-theme/tree/master)**
 * [Koren Zailckas](http://korenzailckas.com/)
 * [Tommy Doyle's Pub](http://www.tommydoylespub.com/)
 * [Tune In: The Beatles, Vol. 1](http://tuneinbook.com)
