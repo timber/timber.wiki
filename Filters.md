@@ -1,1 +1,0 @@
-This page is deprecated! Check out the [Filters](https://timber.github.io/docs/guides/filters/) guide in the official documentation.
