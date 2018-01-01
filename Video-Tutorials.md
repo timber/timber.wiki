@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Video Tutorials](https://timber.github.io/docs/getting-started/video-tutorials/) guide in the official documentation.
