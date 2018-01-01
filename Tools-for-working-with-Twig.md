@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Twig Tools](https://timber.github.io/docs/getting-started/twig-tools/) guide in the official documentation.
