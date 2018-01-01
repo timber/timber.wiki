@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Template Locations](https://timber.github.io/docs/guides/template-locations/) guide in the documentation instead.
