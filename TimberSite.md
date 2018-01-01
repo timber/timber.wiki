@@ -1,1 +1,0 @@
-This page is deprecated! Check out the [Timber\Site](https://timber.github.io/docs/reference/timber-site/) reference in the official documentation.
