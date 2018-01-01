@@ -1,1 +1,0 @@
-This page is deprecated! Check out the [Timber\User](https://timber.github.io/docs/reference/timber-user/) reference in the official documentation.
