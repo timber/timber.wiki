@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Theming](https://timber.github.io/docs/getting-started/theming/) guide in the official documentation.
