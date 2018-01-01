@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Debugging Guide](https://timber.github.io/docs/guides/debugging/) in the documentation instead.
