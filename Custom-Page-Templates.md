@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Custom Page Templates](https://timber.github.io/docs/guides/custom-page-templates/) guide in the documentation instead.
