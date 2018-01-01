@@ -1,1 +1,0 @@
-This page is deprecated! Check out the [WordPress Integration](https://timber.github.io/docs/guides/wp-integration/) guide in the official documentation.
