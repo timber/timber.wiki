@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Setup](https://timber.github.io/docs/getting-started/setup/) guide in the official documentation.
