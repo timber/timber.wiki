@@ -1,1 +1,0 @@
-This page is deprecated. Check out the [Image Cookbook](https://timber.github.io/docs/guides/cookbook-images/) in the documentation instead.
