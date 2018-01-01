@@ -1,1 +1,0 @@
-This page is deprecated! Check out the [Timber\Menu](https://timber.github.io/docs/reference/timber-menu/) reference in the official documentation.
