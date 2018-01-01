@@ -1,1 +1,0 @@
-This page is no longer active. [Here is a link](http://timber.github.io/timber/) to the new documentation.
