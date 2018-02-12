@@ -33,3 +33,8 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Walton Park Hotel](http://www.waltonparkhotel.co.uk/)
 * [Underwood Foundation Based Theme](http://getunderwood.co.uk/) - **[Theme on GitHub](https://github.com/jim-at-jibba/timber-foundation-theme)**
 * [Zero](https://github.com/gwa/zero) - **[Theme on GitHub](https://github.com/gwa/zero)**
+* [NatureCoaster.com](https://www.naturecoaster.com/)
+* [Stefen Phelps](https://www.stefenphelps.com/)
+* [Citrus Medical Weight Loss](https://www.citrusmedicalweightloss.com/)
+* [Rainmaker Builders](https://www.burkmoreland.com/)
+
