@@ -1,1 +1,0 @@
-[See official docs here](https://timber.github.io/docs/guides/custom-page-templates/)
