@@ -37,4 +37,5 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Stefen Phelps](https://www.stefenphelps.com/)
 * [Citrus Medical Weight Loss](https://www.citrusmedicalweightloss.com/)
 * [Rainmaker Builders](https://www.burkmoreland.com/)
+* [Fantassin](https://www.fantassin.fr/)
 
