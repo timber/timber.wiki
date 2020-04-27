@@ -38,5 +38,5 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Citrus Medical Weight Loss](https://www.citrusmedicalweightloss.com/)
 * [Rainmaker Builders](https://www.burkmoreland.com/)
 * [Fantassin](https://www.fantassin.fr/)
-* [Format'ciné](https://www.formatcine.fr/) - **[Theme on Github)(https://github.com/19h47/formatcine)
-* [Leagle Cup)(http://www.leaglecup.fr/) - ** [Theme on Github)(https://github.com/19h47/leaglecup)
+* [Format'ciné](https://www.formatcine.fr/) - **[Theme on Github](https://github.com/19h47/formatcine)
+* [Leagle Cup](http://www.leaglecup.fr/) - ** [Theme on Github](https://github.com/19h47/leaglecup)
