@@ -1,6 +1,3 @@
-### Articles about Timber
-* [Raster Blog Post](http://weareraster.com/blog/twig-timber-chainsawing-php-wordpress-templates/)
-
 ### Some Sites that use Timber
 Just a sampling, please add your own. Theme links are especially valuable to help share methods for using WordPress & Twig.
 * [The Aspen Institute](https://www.aspeninstitute.org)
