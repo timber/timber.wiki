@@ -36,4 +36,5 @@ Just a sampling, please add your own. Theme links are especially valuable to hel
 * [Rainmaker Builders](https://www.burkmoreland.com/)
 * [Fantassin](https://www.fantassin.fr/)
 * [Format'ciné](https://www.formatcine.fr/) - **[Theme on Github](https://github.com/19h47/formatcine)**
-* [Leagle Cup](http://www.leaglecup.fr/) - **[Theme on Github](https://github.com/19h47/leaglecup)**
+* [Leagle Cup](https://www.leaglecup.fr/) - **[Theme on Github](https://github.com/19h47/leaglecup)**
+* [UNI Habitat](https://www.uni-habitat.fr/) - **[WooCommerce and Timber 2, theme on GitHub](https://github.com/19h47/uni)**
